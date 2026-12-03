@@ -1,0 +1,4782 @@
+@use "../global" as *;
+
+$animation_delay_mvtitle01: 3.0s;//mv-title01のdelay値
+$animation_delay_mvtitle02: 3.05s;//mv-title02のdelay値
+$animation_delay_mvtitle03: 3.1s;//mv-title03のdelay値
+$animation_delay_mvtitle04: 3.15s;//mv-title04のdelay値
+$animation_delay_mvtitle05: 3.2s;//mv-title05のdelay値
+$animation_delay_mvtitle06: 3.25s;//mv-title06のdelay値
+$animation_delay_mvtitle07: 3.3s;//mv-title07のdelay値
+$animation_delay_mvtitle08: 3.35s;//mv-title08のdelay値
+$animation_delay_mvtitle09: 3.4s;//mv-title09のdelay値
+$animation_delay_mvtitle10: 3.45s;//mv-title10のdelay値
+$animation_delay_mvtitle11: 3.5s;//mv-title11のdelay値
+$animation_delay_mvtitle12: 3.55s;//mv-title12のdelay値
+$animation_delay_mvtitle13: 3.6s;//mv-title13のdelay値
+$animation_delay_mvtitle14: 3.65s;//mv-title14のdelay値
+$animation_delay_mvtitle15: 3.7s;//mv-title15のdelay値
+$animation_duration_mvtitle: 1s;//mv-title15のduration値
+$animation_delay_mvbk: 5.0s;//mv-bkのdelay値
+$animation_delay_mvcenter: 5.0s;//mv-centerのdelay値
+$animation_delay_mvsubtitle: 6.5s;//mv-subtitleのdelay値
+$animation_delay_mvsubtitle: 7.5s;//mv-menuのdelay値
+$animation_delay_decisionlogoparts: 0.5s;//decision-logobaseのdelay値
+$animation_delay_decisionlogobasee: 2.5s;//decision-logobaseのdelay値
+
+main {
+	overflow: hidden;
+}
+.mv {
+	width: 100%;
+	display: grid;
+	overflow: hidden;
+	position: relative;
+	place-items: start center;
+	@include sp {
+		height: vw_sp(1270);
+		padding-top: vw_sp(550);
+	}
+	@include tab-pc {
+		height: vw_tab(787);
+		padding-top: vw_tab(250);
+	}
+	.mv-bk {
+		width: 100%;
+		height: 100%;
+		position: absolute;
+		z-index: 1;
+		top: 0;
+		left: 0;
+		img {
+			width: 100%;
+			height: 100%;
+			object-fit: cover;
+			filter: grayscale(1);
+		}
+	}
+	.mv-center {
+		position: relative;
+		z-index: 2;
+		&__logo {
+			opacity: 0;
+			position: relative;
+			z-index: 2;
+			@include sp {
+				width: vw_sp(500);
+			}
+			@include tab-pc {
+				width: vw_tab(490);
+			}
+			figure {
+				width: 100%;
+				will-change: filter;
+				@include sp {
+					filter: drop-shadow(0 0 vw_sp(4) rgba(45,22,17,1)) drop-shadow(0 0 vw_sp(4) rgba(45,22,17,1));
+				}
+				@include tab-pc {
+					filter: drop-shadow(0 0 vw_tab(4) rgba(45,22,17,1)) drop-shadow(0 0 vw_tab(4) rgba(45,22,17,1));
+				}
+			}
+		}
+		&__ring {
+			position: absolute;
+			top: 50%;
+			left: 50%;
+			transform: translate(-50%,-50%)scale(0,0);
+			opacity: 0;
+			z-index: 1;
+			figure {
+				animation-name: rotatereverse;
+				animation-duration: 60s;
+				animation-delay: 0s;
+				animation-timing-function: linear;
+				animation-iteration-count: infinite;
+				@include sp {
+					width: vw_sp(682);
+				}
+				@include tab-pc {
+					width: vw_tab(568);
+				}
+			}
+		}
+	}
+	.mv-maintitle {
+		position: absolute;
+		top: 0;
+		left: 0;
+		width: 100%;
+		height: 100%;
+		z-index: 2;
+		@include tab-pc {
+			bottom: vw_tab(30);
+			left: vw_tab(25);
+		}
+		h1 {
+			font-weight: bold;
+			font-family: $font-yumincho;
+			font-feature-settings: 'palt';
+			line-height: 1;
+			@include sp {
+				font-size: vw_sp(83);
+			}
+			@include tab-pc {
+				font-size: vw_tab(102);
+			}
+			span {
+				position: absolute;
+				color: #fdc030;
+				transition: 0.3s;
+				@include sp {
+					 text-shadow: vw_sp(2) vw_sp(2) vw_sp(5) rgba(0, 0, 0, 0.4);
+				}
+				@include tab-pc {
+					 text-shadow: vw_tab(2) vw_tab(2) vw_tab(5) rgba(0, 0, 0, 0.4);
+				}
+				&:nth-of-type(1) {
+					@include sp {
+						top: vw_sp(545);
+						left: vw_sp(220);
+						// top: vw_sp(1060);
+						// left: vw_sp(25);
+					}
+					@include tab-pc {
+						top: vw_tab(290);
+						left: vw_tab(495);
+						// top: vw_tab(550);
+						// left: vw_tab(24);
+					}
+				}
+				&:nth-of-type(2) {
+					@include sp {
+						top: vw_sp(545);
+						left: vw_sp(310);
+						// top: vw_sp(1060);
+						// left: vw_sp(110);
+					}
+					@include tab-pc {
+						top: vw_tab(290);
+						left: vw_tab(605);
+						// top: vw_tab(550);
+						// left: vw_tab(135);
+					}
+				}
+				&:nth-of-type(3) {
+					@include sp {
+						top: vw_sp(545);
+						left: vw_sp(392);
+						// top: vw_sp(1060);
+						// left: vw_sp(195);
+					}
+					@include tab-pc {
+						top: vw_tab(290);
+						left: vw_tab(695);
+						// top: vw_tab(550);
+						// left: vw_tab(225);
+					}
+				}
+				&:nth-of-type(4) {
+					@include sp {
+						top: vw_sp(545);
+						left: vw_sp(425);
+						// top: vw_sp(1060);
+						// left: vw_sp(230);
+					}
+					@include tab-pc {
+						top: vw_tab(290);
+						left: vw_tab(740);
+						// top: vw_tab(550);
+						// left: vw_tab(270);
+					}
+				}
+				&:nth-of-type(5) {
+					@include sp {
+						top: vw_sp(545);
+						left: vw_sp(500);
+						// top: vw_sp(1060);
+						// left: vw_sp(305);
+					}
+					@include tab-pc {
+						top: vw_tab(290);
+						left: vw_tab(830);
+						// top: vw_tab(550);
+						// left: vw_tab(360);
+					}
+				}
+				&:nth-of-type(6) {
+					@include sp {
+						top: vw_sp(650);
+						left: vw_sp(40);
+						// top: vw_sp(1155);
+						// left: vw_sp(25);
+					}
+					@include tab-pc {
+						top: vw_tab(400);
+						left: vw_tab(260);
+						// top: vw_tab(655);
+						// left: vw_tab(24);
+					}
+				}
+				&:nth-of-type(7) {
+					@include sp {
+						top: vw_sp(650);
+						left: vw_sp(120);
+						// top: vw_sp(1155);
+						// left: vw_sp(105);
+					}
+					@include tab-pc {
+						top: vw_tab(400);
+						left: vw_tab(350);
+						// top: vw_tab(655);
+						// left: vw_tab(125);
+					}
+				}
+				&:nth-of-type(8) {
+					@include sp {
+						top: vw_sp(650);
+						left: vw_sp(200);
+						// top: vw_sp(1155);
+						// left: vw_sp(190);
+					}
+					@include tab-pc {
+						top: vw_tab(400);
+						left: vw_tab(440);
+						// top: vw_tab(655);
+						// left: vw_tab(230);
+					}
+				}
+				&:nth-of-type(9) {
+					@include sp {
+						top: vw_sp(650);
+						left: vw_sp(285);
+						// top: vw_sp(1155);
+						// left: vw_sp(280);
+					}
+					@include tab-pc {
+						top: vw_tab(400);
+						left: vw_tab(545);
+						// top: vw_tab(655);
+						// left: vw_tab(330);
+					}
+				}
+				&:nth-of-type(10) {
+					@include sp {
+						top: vw_sp(650);
+						left: vw_sp(370);
+						// top: vw_sp(1155);
+						// left: vw_sp(370);
+					}
+					@include tab-pc {
+						top: vw_tab(400);
+						left: vw_tab(650);
+						// top: vw_tab(655);
+						// left: vw_tab(430);
+					}
+				}
+				&:nth-of-type(11) {
+					@include sp {
+						top: vw_sp(650);
+						left: vw_sp(440);
+						// top: vw_sp(1155);
+						// left: vw_sp(445);
+					}
+					@include tab-pc {
+						top: vw_tab(400);
+						left: vw_tab(740);
+						// top: vw_tab(655);
+						// left: vw_tab(525);
+					}
+				}
+				&:nth-of-type(12) {
+					@include sp {
+						top: vw_sp(650);
+						left: vw_sp(525);
+						// top: vw_sp(1155);
+						// left: vw_sp(530);
+					}
+					@include tab-pc {
+						top: vw_tab(400);
+						left: vw_tab(850);
+						// top: vw_tab(655);
+						// left: vw_tab(630);
+					}
+				}
+				&:nth-of-type(13) {
+					@include sp {
+						top: vw_sp(650);
+						left: vw_sp(595);
+						// top: vw_sp(1155);
+						// left: vw_sp(595);
+					}
+					@include tab-pc {
+						top: vw_tab(400);
+						left: vw_tab(940);
+						// top: vw_tab(655);
+						// left: vw_tab(720);
+					}
+				}
+				&:nth-of-type(14) {
+					@include sp {
+						top: vw_sp(650);
+						left: vw_sp(680);
+						// top: vw_sp(1155);
+						// left: vw_sp(680);
+					}
+					@include tab-pc {
+						top: vw_tab(400);
+						left: vw_tab(1040);
+						// top: vw_tab(655);
+						// left: vw_tab(830);
+					}
+				}
+				&:nth-of-type(15) {
+					@include sp {
+						top: vw_sp(650);
+						left: vw_sp(750);
+						// top: vw_sp(1155);
+						// left: vw_sp(755);
+					}
+					@include tab-pc {
+						top: vw_tab(400);
+						left: vw_tab(1130);
+						// top: vw_tab(655);
+						// left: vw_tab(910);
+					}
+				}
+			}
+		}
+	}
+	.mv-subtitle {
+		position: absolute;
+		z-index: 2;
+		opacity: 0;
+		@include sp {
+			width: vw_sp(105);
+			top: vw_sp(120);
+			left: vw_sp(50);
+		}
+		@include tab-pc {
+			width: vw_tab(105);
+			top: vw_tab(140);
+			left: vw_tab(60);
+		}
+		figure {
+			width: 100%;
+		}
+	}
+	&.active {
+		.mv-bk {
+			img {
+				animation-name: mv_bk;
+				animation-duration: 3s;
+				animation-delay: $animation_delay_mvbk;
+				animation-timing-function: linear;
+				animation-fill-mode: forwards;
+			}
+		}
+		.mv-center {
+			&__logo {
+				animation-name: fadein;
+				animation-duration: 3s;
+				animation-delay: $animation_delay_mvcenter;
+				animation-timing-function: linear;
+				animation-fill-mode: forwards;
+			}
+			&__ring {
+				animation-name: mv_ring;
+				animation-duration: 2s;
+				animation-delay: $animation_delay_mvcenter;
+				animation-timing-function: ease-in-out;
+				animation-fill-mode: forwards;
+			}
+		}
+		.mv-maintitle {
+			h1 {
+				span {
+					&:nth-of-type(1) {
+						animation-duration: $animation_duration_mvtitle;
+						animation-delay: $animation_delay_mvtitle01;
+						animation-timing-function: ease-in-out;
+						animation-fill-mode: forwards;
+						@include sp {
+							animation-name: mv_maintitle_sp01;
+						}
+						@include tab-pc {
+							animation-name: mv_maintitle_pc01;
+						}
+					}
+					&:nth-of-type(2) {
+						animation-duration: $animation_duration_mvtitle;
+						animation-delay: $animation_delay_mvtitle02;
+						animation-timing-function: ease-in-out;
+						animation-fill-mode: forwards;
+						@include sp {
+							animation-name: mv_maintitle_sp02;
+						}
+						@include tab-pc {
+							animation-name: mv_maintitle_pc02;
+						}
+					}
+					&:nth-of-type(3) {
+						animation-duration: $animation_duration_mvtitle;
+						animation-delay: $animation_delay_mvtitle03;
+						animation-timing-function: ease-in-out;
+						animation-fill-mode: forwards;
+						@include sp {
+							animation-name: mv_maintitle_sp03;
+						}
+						@include tab-pc {
+							animation-name: mv_maintitle_pc03;
+						}
+					}
+					&:nth-of-type(4) {
+						animation-duration: $animation_duration_mvtitle;
+						animation-delay: $animation_delay_mvtitle04;
+						animation-timing-function: ease-in-out;
+						animation-fill-mode: forwards;
+						@include sp {
+							animation-name: mv_maintitle_sp04;
+						}
+						@include tab-pc {
+							animation-name: mv_maintitle_pc04;
+						}
+					}
+					&:nth-of-type(5) {
+						animation-duration: $animation_duration_mvtitle;
+						animation-delay: $animation_delay_mvtitle05;
+						animation-timing-function: ease-in-out;
+						animation-fill-mode: forwards;
+						@include sp {
+							animation-name: mv_maintitle_sp05;
+						}
+						@include tab-pc {
+							animation-name: mv_maintitle_pc05;
+						}
+					}
+					&:nth-of-type(6) {
+						animation-duration: $animation_duration_mvtitle;
+						animation-delay: $animation_delay_mvtitle06;
+						animation-timing-function: ease-in-out;
+						animation-fill-mode: forwards;
+						@include sp {
+							animation-name: mv_maintitle_sp06;
+						}
+						@include tab-pc {
+							animation-name: mv_maintitle_pc06;
+						}
+					}
+					&:nth-of-type(7) {
+						animation-duration: $animation_duration_mvtitle;
+						animation-delay: $animation_delay_mvtitle07;
+						animation-timing-function: ease-in-out;
+						animation-fill-mode: forwards;
+						@include sp {
+							animation-name: mv_maintitle_sp07;
+						}
+						@include tab-pc {
+							animation-name: mv_maintitle_pc07;
+						}
+					}
+					&:nth-of-type(8) {
+						animation-duration: $animation_duration_mvtitle;
+						animation-delay: $animation_delay_mvtitle08;
+						animation-timing-function: ease-in-out;
+						animation-fill-mode: forwards;
+						@include sp {
+							animation-name: mv_maintitle_sp08;
+						}
+						@include tab-pc {
+							animation-name: mv_maintitle_pc08;
+						}
+					}
+					&:nth-of-type(9) {
+						animation-duration: $animation_duration_mvtitle;
+						animation-delay: $animation_delay_mvtitle09;
+						animation-timing-function: ease-in-out;
+						animation-fill-mode: forwards;
+						@include sp {
+							animation-name: mv_maintitle_sp09;
+						}
+						@include tab-pc {
+							animation-name: mv_maintitle_pc09;
+						}
+					}
+					&:nth-of-type(10) {
+						animation-duration: $animation_duration_mvtitle;
+						animation-delay: $animation_delay_mvtitle10;
+						animation-timing-function: ease-in-out;
+						animation-fill-mode: forwards;
+						@include sp {
+							animation-name: mv_maintitle_sp10;
+						}
+						@include tab-pc {
+							animation-name: mv_maintitle_pc10;
+						}
+					}
+					&:nth-of-type(11) {
+						animation-duration: $animation_duration_mvtitle;
+						animation-delay: $animation_delay_mvtitle11;
+						animation-timing-function: ease-in-out;
+						animation-fill-mode: forwards;
+						@include sp {
+							animation-name: mv_maintitle_sp11;
+						}
+						@include tab-pc {
+							animation-name: mv_maintitle_pc11;
+						}
+					}
+					&:nth-of-type(12) {
+						animation-duration: $animation_duration_mvtitle;
+						animation-delay: $animation_delay_mvtitle12;
+						animation-timing-function: ease-in-out;
+						animation-fill-mode: forwards;
+						@include sp {
+							animation-name: mv_maintitle_sp12;
+						}
+						@include tab-pc {
+							animation-name: mv_maintitle_pc12;
+						}
+					}
+					&:nth-of-type(13) {
+						animation-duration: $animation_duration_mvtitle;
+						animation-delay: $animation_delay_mvtitle13;
+						animation-timing-function: ease-in-out;
+						animation-fill-mode: forwards;
+						@include sp {
+							animation-name: mv_maintitle_sp13;
+						}
+						@include tab-pc {
+							animation-name: mv_maintitle_pc13;
+						}
+					}
+					&:nth-of-type(14) {
+						animation-duration: $animation_duration_mvtitle;
+						animation-delay: $animation_delay_mvtitle14;
+						animation-timing-function: ease-in-out;
+						animation-fill-mode: forwards;
+						@include sp {
+							animation-name: mv_maintitle_sp14;
+						}
+						@include tab-pc {
+							animation-name: mv_maintitle_pc14;
+						}
+					}
+					&:nth-of-type(15) {
+						animation-duration: $animation_duration_mvtitle;
+						animation-delay: $animation_delay_mvtitle15;
+						animation-timing-function: ease-in-out;
+						animation-fill-mode: forwards;
+						@include sp {
+							animation-name: mv_maintitle_sp15;
+						}
+						@include tab-pc {
+							animation-name: mv_maintitle_pc15;
+						}
+					}
+				}
+			}
+		}
+		.mv-subtitle {
+			animation-name: fadein;
+			animation-duration: 2s;
+			animation-delay: $animation_delay_mvsubtitle;
+			animation-timing-function: linear;
+			animation-fill-mode: forwards;
+		}
+	}
+}
+.servicebannerline {
+	background-color: #dddddd;
+	overflow: hidden;
+	position: relative;
+	@include sp {
+		padding: vw_sp(40) 0 vw_sp(40);
+	}
+	@include tab-pc {
+		padding: vw_tab(40) 0 vw_tab(25);
+	}
+	.bannerlist {
+		margin: 0 auto;
+		position: relative;
+		z-index: 2;
+		@include sp {
+			width: vw_sp(653);
+			margin-bottom: vw_sp(30);
+		}
+		@include tab-pc {
+			display: flex;
+			flex-wrap: nowrap;
+			justify-content: space-between;
+			width: vw_tab(1200);
+			margin-bottom: vw_tab(20);
+		}
+		.bannerlist-element {
+			will-change: filter;
+			transition: 0.3s;
+			overflow: hidden;
+			@include sp {
+				width: 100%;
+				height: vw_sp(86);
+				filter: drop-shadow(vw_sp(5) vw_sp(5) vw_sp(5) rgba(0,0,0,0.6));
+			}
+			@include tab-pc {
+				width: vw_tab(593);
+				height: vw_tab(78);
+				filter: drop-shadow(vw_tab(5) vw_tab(5) vw_tab(5) rgba(0,0,0,0.6));
+			}
+			.bannerlist-btn {
+				background-color: #fff;
+				display: flex;
+				flex-wrap: nowrap;
+				align-items: center;
+				overflow: hidden;
+				width: 100%;
+				height: 100%;
+				@include sp {
+					border-radius: vw_sp(10);
+					padding-right: vw_sp(20);
+				}
+				@include tab-pc {
+					border-radius: vw_tab(10);
+					padding-right: vw_tab(15);
+				}
+				&__icon {
+					display: grid;
+					place-items: center;
+					@include sp {
+						width: vw_sp(120);
+					}
+					@include tab-pc {
+						width: vw_tab(90);
+					}
+				}
+				&__title {
+					@include sp {
+						width: calc( 100% - (vw_sp(120) + vw_sp(125)) );//100% - (icon横幅 + 矢印横幅)
+					}
+					@include tab-pc {
+						width: calc( 100% - (vw_tab(90) + vw_tab(85)) );//100% - (icon横幅 + 矢印横幅)
+					}
+					p {
+						text-align: center;
+						font-family: $font-yumincho;
+						font-feature-settings: 'palt';
+						line-height: 1;
+						@include sp {
+							font-size: vw_sp(30);
+						}
+						@include tab-pc {
+							font-size: vw_tab(28);
+						}
+						span {
+							font-size: 0.78em;
+						}
+					}
+				}
+				.arrowicon {
+					@include sp {
+						width: vw_sp(125);
+					}
+					@include tab-pc {
+						width: vw_tab(85);
+					}
+					&__circle {
+						position: relative;
+						background-color: #fff;
+						z-index: 2;
+					}
+					&__arrow {
+						z-index: 2;
+					}
+					&::after {
+						content: '';
+						display: block;
+						position: absolute;
+						background-color: #94a1a7;
+						z-index: 0;
+						top: 50%;
+						transform: translateY(-50%)rotate(40deg);
+						z-index: 1;
+						transform-origin: center left;
+						transition: 0.3s;
+						height: 100%;
+						@include sp {
+							width: vw_sp(100);
+							right: vw_sp(-65);
+						}
+						@include tab-pc {
+							width: vw_tab(100);
+							right: vw_tab(-75);
+						}
+					}
+				}
+				&:hover {
+					.arrowicon {
+						&::after {
+							@include tab-pc {
+								transform: translateY(-50%)rotate(40deg)scale(1.2);
+							}
+						}
+					}
+				}
+			}
+			&--01 {
+				.bannerlist-btn {
+					&__icon {
+						figure {
+							@include sp {
+								width: vw_sp(39);
+							}
+							@include tab-pc {
+								width: vw_tab(35);
+							}
+						}
+					}
+				}
+			}
+			&--02 {
+				.bannerlist-btn {
+					&__icon {
+						figure {
+							@include sp {
+								width: vw_sp(49);
+							}
+							@include tab-pc {
+								width: vw_tab(45);
+							}
+						}
+					}
+				}
+			}
+			&:hover {
+				@include tab-pc {
+					transform: translate(vw_tab(3),vw_tab(3));
+					filter: drop-shadow(vw_tab(1) vw_tab(1) vw_tab(2) rgba(0,0,0,0.6));
+				}
+			}
+			&:not(:last-of-type) {
+				@include sp {
+					margin-bottom: vw_sp(30);
+				}
+			}
+		}
+	}
+	.read {
+		position: relative;
+		z-index: 2;
+		p {
+			font-family: $font-yumincho;
+			text-align: center;
+			@include sp {
+				line-height: 1.6;
+				font-size: vw_sp(28);
+			}
+			@include tab-pc {
+				line-height: 1;
+				font-size: vw_tab(21);
+			}
+		}
+	}
+	.decoration {
+		position: absolute;
+		left: 50%;
+		transform: translateX(-50%);
+		z-index: 1;
+		@include sp {
+			width: vw_sp(640);
+			height: vw_sp(640);
+			bottom: vw_sp(-70);
+		}
+		@include tab-pc {
+			width: vw_tab(1534);
+			height: vw_tab(1534);
+			bottom: vw_tab(-150);
+			// width: vw_tab(100);
+			// height: vw_tab(100);
+			// bottom: 0;
+			// z-index: 100;
+		}
+		.rotatecircle {
+			border-style: solid;
+			border-color: #000;
+			border-radius: 50%;
+			animation-name: rotatereverse;
+			animation-duration: 30s;
+			animation-delay: 0s;
+			animation-timing-function: linear;
+			animation-iteration-count: infinite;
+			width: 100%;
+			height: 100%;
+			@include sp {
+				border-width: vw_sp(2);
+			}
+			@include tab-pc {
+				border-width: vw_tab(1);
+			}
+			&__dot {
+				background-color: #fdc030;
+				border-radius: 50%;
+				position: absolute;
+				@include sp {
+					width: vw_sp(30);
+					height: vw_sp(30);
+				}
+				@include tab-pc {
+					width: vw_tab(15);
+					height: vw_tab(15);
+				}
+				&--01 {
+					top: 50%;
+					transform: translateY(-50%);
+					@include sp {
+						left: calc( (vw_sp(-30) / 2) - vw_sp(3) );//(dot横幅/2) - border幅分調整
+					}
+					@include tab-pc {
+						left: calc( (vw_tab(-10) / 2) - vw_tab(3) );//(dot横幅/2) - border幅分調整
+					}
+				}
+				&--02 {
+					top: 50%;
+					transform: translateY(-50%);
+					@include sp {
+						right: calc( (vw_sp(-30) / 2) - vw_sp(3) );//(dot横幅/2) - border幅分調整
+					}
+					@include tab-pc {
+						right: calc( (vw_tab(-10) / 2) - vw_tab(3) );//(dot横幅/2) - border幅分調整
+					}
+				}
+				&--03 {
+					@include tab-pc {
+						left: 50%;
+						transform: translateX(-50%);
+						top: calc( (vw_tab(-10) / 2) - vw_tab(3) );//(dot横幅/2) - border幅分調整
+					}
+				}
+				&--04 {
+					@include tab-pc {
+						left: 50%;
+						transform: translateX(-50%);
+						bottom: calc( (vw_tab(-10) / 2) - vw_tab(3) );//(dot横幅/2) - border幅分調整
+					}
+				}
+			}
+		}
+	}
+}
+.decision {
+	width: 100%;
+	position: relative;
+	@include sp {
+		padding: vw_sp(50) 0;
+		height: vw_sp(1380);
+	}
+	@include tab-pc {
+		height: vw_tab(790);
+	}
+	.decoration {
+		width: 100%;
+		height: 100%;
+		position: absolute;
+		z-index: 0;
+		top: 0;
+		left: 0;
+		&__element {
+			position: absolute;
+			@include sp {
+				top: 50%;
+				transform: translateY(-50%);
+			}
+			@include tab-pc {
+				left: 50%;
+				transform: translateX(-50%);
+			}
+			&--decision {
+				@include sp {
+					left: 0;
+					width: vw_sp(160);
+				}
+				@include tab-pc {
+					top: 0;
+					width: vw_tab(1300);
+				}
+			}
+			&--studies {
+				@include sp {
+					right: 0;
+					width: vw_sp(107);
+				}
+				@include tab-pc {
+					bottom: 0;
+					width: vw_tab(1280);
+				}
+			}
+		}
+	}
+	.decision-contents {
+		width: 100%;
+		height: 100%;
+		position: relative;
+		z-index: 1;
+		@include tab-pc {
+			display: flex;
+			flex-wrap: nowrap;
+			justify-content: center;
+			align-items: center;
+		}
+		.sectiontitleline {
+			@include sp {
+				width: vw_sp(122);
+				margin: 0 auto vw_sp(40);
+			}
+			@include tab-pc {
+				width: vw_tab(122);
+				order: 2;
+			}
+			h2 {
+				img {
+					@include sp {
+						width: 100%;
+						margin-bottom: vw_sp(20);
+					}
+					@include tab-pc {
+						width: 100%;
+						margin-bottom: vw_tab(20);
+					}
+				}
+			}
+			p {
+				-ms-writing-mode: tb-rl;
+				writing-mode: vertical-rl;
+				font-family: $font-yumincho;
+				font-weight: bold;
+				@include sp {
+					margin: 0 auto;
+					font-size: vw_sp(80);
+				}
+				@include tab-pc {
+					font-size: vw_tab(80);
+				}
+			}
+		}
+		.readline {
+			@include sp {
+				width: vw_sp(400);
+				margin: 0 auto vw_sp(30);
+				white-space: nowrap;
+			}
+			@include tab-pc {
+				width: calc( (100% - vw_tab(122)) / 2);//(100% - タイトルライン横幅) / 2
+				order: 3;
+				padding-left: vw_tab(100);
+			}
+			p {
+				font-weight: bold;
+				font-family: $font-yumincho;
+				line-height: 2.2;
+				@include sp {
+					font-size: vw_sp(25);
+				}
+				@include tab-pc {
+					font-size: vw_tab(25);
+				}
+			}
+		}
+		.logoline {
+			position: relative;
+			@include sp {
+				width: 100%;
+				height: vw_sp(200);
+				display: grid;
+				place-items: center;
+			}
+			@include tab-pc {
+				width: calc( (100% - vw_tab(122)) / 2);//(100% - タイトルライン横幅) / 2
+				height: 100%;
+				order: 1;
+				display: grid;
+				place-items: center;
+			}
+			.logo {
+				@include sp {
+					width: vw_sp(300);
+					margin: 0 auto;
+				}
+				@include tab-pc {
+					width: vw_tab(300);
+				}
+				.logobase {
+					width: 100%;
+					opacity: 0;
+				}
+				.logoparts {
+					position: absolute;
+					opacity: 0.3;
+					&--ke {
+						@include sp {
+							width: vw_sp(159);
+							top: vw_sp(20);
+							left: vw_sp(250);
+							// width: vw_sp(86);
+							// top: vw_sp(88);
+							// left: vw_sp(262);
+						}
+						@include tab-pc {
+							top: vw_tab(300);
+							left: vw_tab(120);
+							width: vw_tab(237);
+							// top: vw_tab(381);
+							// left: vw_tab(181);
+							// width: vw_tab(86);
+						}
+					}
+					&--tsu {
+						transform: rotate(0deg);
+						// transform: rotate(-12deg);
+						@include sp {
+							top: 0;
+							left: vw_sp(400);
+							width: vw_sp(82);
+							// width: vw_sp(50);
+							// top: vw_sp(64);
+							// left: vw_sp(374);
+						}
+						@include tab-pc {
+							top: vw_tab(270);
+							left: vw_tab(350);
+							width: vw_tab(123);
+							// top: vw_tab(359);
+							// left: vw_tab(295);
+							// width: vw_tab(50);
+						}
+					}
+					&--da {
+						@include sp {
+							top: vw_sp(100);
+							left: vw_sp(300);
+							width: vw_sp(170);
+							// top: vw_sp(50);
+							// left: vw_sp(444);
+							// width: vw_sp(105);
+						}
+						@include tab-pc {
+							top: vw_tab(420);
+							left: vw_tab(200);
+							width: vw_tab(254);
+							// top: vw_tab(346);
+							// left: vw_tab(365);
+							// width: vw_tab(105);
+						}
+					}
+					&--n {
+						transform: rotate(45deg);
+						@include sp {
+							top: vw_sp(80);
+							left: vw_sp(460);
+							width: vw_sp(77);
+							// top: vw_sp(106);
+							// left: vw_sp(460);
+							// width: vw_sp(47);
+							// transform: rotate(0deg);
+						}
+						@include tab-pc {
+							top: vw_tab(390);
+							left: vw_tab(420);
+							width: vw_tab(115);
+							// top: vw_tab(400);
+							// left: vw_tab(382);
+							// width: vw_tab(47);
+							// transform: rotate(0deg);
+						}
+					}
+				}
+			}
+		}
+	}
+	&.scrollactive {
+		.decision-contents {
+			.logoline {
+				.logo {
+					.logobase {
+						animation-name: fadein;
+						animation-duration: 2s;
+						animation-delay: $animation_delay_decisionlogobasee;
+						animation-timing-function: linear;
+						animation-fill-mode: forwards;
+					}
+					.logoparts {
+						animation-duration: 4s;
+						animation-delay: $animation_delay_decisionlogoparts;
+						animation-timing-function: linear;
+						animation-fill-mode: forwards;
+						&--ke {
+							@include sp {
+								animation-name: decision_ke_sp;
+							}
+							@include tab-pc {
+								animation-name: decision_ke_pc;
+							}
+						}
+						&--tsu {
+							@include sp {
+								animation-name: decision_tsu_sp;
+							}
+							@include tab-pc {
+								animation-name: decision_tsu_pc;
+							}
+						}
+						&--da {
+							@include sp {
+								animation-name: decision_da_sp;
+							}
+							@include tab-pc {
+								animation-name: decision_da_pc;
+							}
+						}
+						&--n {
+							@include sp {
+								animation-name: decision_n_sp;
+							}
+							@include tab-pc {
+								animation-name: decision_n_pc;
+							}
+						}
+					}
+				}
+			}
+		}
+	}
+}
+.concepts {
+	background-color: #dee8ee;
+	.concepts-contents {
+		width: 100%;
+		@include sp {
+			padding: vw_sp(80) 0 vw_sp(60);
+		}
+		@include tab-pc {
+			padding: vw_tab(70) 0 vw_tab(30);
+			display: flex;
+			flex-wrap: nowrap;
+			align-items: center;
+		}
+		.concepts-details {
+			@include sp {
+				width: 100%;
+				padding: 0 vw_sp(100);
+			}
+			@include tab-pc {
+				width: vw_tab(650);
+				padding-left: vw_tab(60);
+			}
+			.concepts-titleline {
+				@include sp {
+					margin-bottom: vw_sp(40);
+				}
+				@include tab-pc {
+					margin-bottom: vw_tab(60);
+				}
+				h2 {
+					font-weight: bold;
+					font-family: $font-yumincho;
+					white-space: nowrap;
+					line-height: 1.2;
+					@include sp {
+						font-size: vw_sp(79);
+					}
+					@include tab-pc {
+						font-size: vw_tab(79);
+					}
+				}
+			}
+			.concepts-readline {
+				@include sp {
+					margin-bottom: vw_sp(50);
+				}
+				@include tab-pc {
+					margin-bottom: vw_tab(50);
+				}
+				p {
+					font-weight: bold;
+					font-family: $font-yumincho;
+					line-height: 2;
+					@include sp {
+						font-size: vw_sp(28);
+					}
+					@include tab-pc {
+						font-size: vw_tab(25);
+					}
+				}
+			}
+			.concepts-logo {
+				figure {
+					@include sp {
+						width: vw_sp(193);
+					}
+					@include tab-pc {
+						width: vw_tab(193);
+					}
+				}
+			}
+		}
+		.concepts-graphline {
+			@include sp {
+				width: 100%;
+			}
+			@include tab-pc {
+				width: calc(100% - vw_tab(650));
+			}
+			.graph {
+				position: relative;
+				@include sp {
+					width: vw_sp(653);
+					height: vw_sp(632);
+					margin: 0 auto vw_sp(20);
+				}
+				@include tab-pc {
+					width: vw_tab(653);
+					height: vw_tab(632);
+					margin-bottom: vw_tab(20);
+				}
+				.graph-bk {
+					figure {
+						width: 100%;
+						transform: rotate(0deg);
+					}
+				}
+				.graph-title {
+					position: absolute;
+					left: 50%;
+					transform: translateX(-50%);
+					@include sp {
+						top: vw_sp(280);
+					}
+					@include tab-pc {
+						top: vw_tab(280);
+					}
+					p {
+						font-weight: bold;
+						font-family: $font-yumincho;
+						line-height: 1.2;
+						text-align: center;
+						@include sp {
+							font-size: vw_sp(45);
+						}
+						@include tab-pc {
+							font-size: vw_tab(45);
+						}
+					}
+				}
+				.gtaph-details {
+					width: 100%;
+					height: 100%;
+					position: absolute;
+					top: 0;
+					left: 0;
+					.gtaph-details-element {
+						background-color: #fff;
+						border-radius: 50%;
+						position: absolute;
+						@include sp {
+							width: vw_sp(190);
+							height: vw_sp(190);
+						}
+						@include tab-pc {
+							width: vw_tab(190);
+							height: vw_tab(190);
+						}
+						.graph-element-icon {
+							display: grid;
+							place-items: end center;
+							width: 100%;
+							@include sp {
+								height: vw_sp(92);
+								padding-bottom: vw_sp(15);
+							}
+							@include tab-pc {
+								height: vw_tab(92);
+								padding-bottom: vw_tab(10);
+							}
+						}
+						.graph-element-title {
+							p {
+								line-height: 1;
+								font-weight: bold;
+								white-space: nowrap;
+								text-align: center;
+								font-feature-settings: 'palt';
+								@include sp {
+									font-size: vw_sp(26);
+								}
+								@include tab-pc {
+									font-size: vw_tab(24);
+								}
+								span {
+									font-size: 0.56em;
+								}
+							}
+						}
+						&--01 {
+							@include sp {
+								top: vw_sp(10);
+								left: vw_sp(232);
+							}
+							@include tab-pc {
+								top: vw_tab(10);
+								left: vw_tab(232);
+							}
+							.graph-element-icon {
+								figure {
+									@include sp {
+										width: vw_sp(47);
+									}
+									@include tab-pc {
+										width: vw_tab(47);
+									}
+								}
+							}
+						}
+						&--02 {
+							@include sp {
+								top: vw_sp(171);
+								left: vw_sp(12);
+							}
+							@include tab-pc {
+								top: vw_tab(171);
+								left: vw_tab(12);
+							}
+							.graph-element-icon {
+								figure {
+									@include sp {
+										width: vw_sp(45);
+									}
+									@include tab-pc {
+										width: vw_tab(45);
+									}
+								}
+							}
+						}
+						&--03 {
+							@include sp {
+								top: vw_sp(171);
+								left: vw_sp(451);
+							}
+							@include tab-pc {
+								top: vw_tab(171);
+								left: vw_tab(451);
+							}
+							.graph-element-icon {
+								figure {
+									@include sp {
+										width: vw_sp(44);
+									}
+									@include tab-pc {
+										width: vw_tab(44);
+									}
+								}
+							}
+						}
+						&--04 {
+							@include sp {
+								top: vw_sp(431);
+								left: vw_sp(96);
+							}
+							@include tab-pc {
+								top: vw_tab(431);
+								left: vw_tab(96);
+							}
+							.graph-element-icon {
+								figure {
+									@include sp {
+										width: vw_sp(80);
+									}
+									@include tab-pc {
+										width: vw_tab(80);
+									}
+								}
+							}
+						}
+						&--05 {
+							@include sp {
+								top: vw_sp(431);
+								left: vw_sp(367);
+							}
+							@include tab-pc {
+								top: vw_tab(431);
+								left: vw_tab(367);
+							}
+							.graph-element-icon {
+								figure {
+									@include sp {
+										width: vw_sp(50);
+									}
+									@include tab-pc {
+										width: vw_tab(50);
+									}
+								}
+							}
+						}
+					}
+				}
+			}
+			.graphshadow {
+				background-image: radial-gradient(#999999, transparent 70% 100%);
+				border-radius: 50%;
+				@include sp {
+					width: vw_sp(614);
+					height: vw_sp(27);
+					margin: 0 auto;
+				}
+				@include tab-pc {
+					width: vw_tab(614);
+					height: vw_tab(27);
+				}
+			}
+		}
+	}
+	&.scrollactive {
+		.concepts-contents {
+			.concepts-graphline {
+				.graph {
+					.graph-bk {
+						figure {
+							animation-name: rotate;
+							animation-duration: 2s;
+							animation-delay: 0.3s;
+							animation-timing-function: ease-in-out;
+							animation-fill-mode: forwards;
+							transform: rotate(0deg);
+						}
+					}
+				}
+			}
+		}
+	}
+}
+.raise {
+	background-size: cover;
+	@include sp {
+		padding: vw_sp(160) 0 vw_sp(70);
+		background-image: url(../../img/top/raise/raise_bk_sp.jpg);
+	}
+	@include tab-pc {
+		padding: vw_tab(120) 0 vw_tab(130);
+		background-image: url(../../img/top/raise/raise_bk_pc.jpg);
+	}
+	.raise-contents {
+		@include sp {
+			position: relative;
+			width: 100%;
+			padding-left: vw_sp(60);
+		}
+		@include tab-pc {
+			display: flex;
+			flex-wrap: nowrap;
+			justify-content: center;
+			width: vw_tab(1280);
+			margin: 0 auto;
+		}
+		.raise-titleline {
+			@include sp {
+				position: absolute;
+				top: 0;
+				right: vw_sp(35);
+				height: vw_sp(800);
+				width: vw_sp(220);
+			}
+			@include tab-pc {
+				order: 2;
+				width: vw_tab(390);
+				display: grid;
+				place-items: start center;
+			}
+			h2 {
+				-ms-writing-mode: tb-rl;
+				writing-mode: vertical-rl;
+				font-weight: bold;
+				font-family: $font-yumincho;
+				color: #fff;
+				@include sp {
+					font-size: vw_sp(79);
+					line-height: 1.4;
+				}
+				@include tab-pc {
+					font-size: vw_tab(79);
+					line-height: 1.2;
+				}
+			}
+		}
+		.raise-list {
+			@include sp {
+				width: vw_sp(444);
+			}
+			@include tab-pc {
+				width: calc( (100% - vw_tab(390)) / 2);// (100% - titleline横幅) / 2
+			}
+			.raise-list-element {
+				border-color: #fff;
+				border-style: solid;
+				width: 100%;
+				@include sp {
+					border-width: vw_sp(2);
+					padding: vw_sp(30);
+					border-radius: vw_sp(10);
+				}
+				@include tab-pc {
+					border-width: vw_tab(1);
+					padding: vw_tab(25) vw_tab(35);
+					border-radius: vw_tab(5);
+				}
+				p {
+					color: #fff;
+					font-weight: bold;
+					width: 100%;
+					font-family: $font-yumincho;
+					white-space: nowrap;
+					@include sp {
+						font-size: vw_sp(26);
+						line-height: 1.8;
+					}
+					@include tab-pc {
+						font-size: vw_tab(25);
+						line-height: 1.6;
+					}
+				}
+				&:not(:last-of-type) {
+					@include sp {
+						margin-bottom: vw_sp(20);
+					}
+					@include tab-pc {
+						margin-bottom: vw_tab(20);
+					}
+				}
+			}
+			.raise-list-logo {
+				@include sp {
+					padding-top: vw_sp(40);
+				}
+				figure {
+					@include sp {
+						width: vw_sp(165);
+					}
+					@include tab-pc {
+						width: vw_tab(141);
+						margin-left: auto;
+					}
+				}
+			}
+			&--01 {
+				@include sp {
+					margin-bottom: vw_sp(20);
+					padding-top: vw_sp(80);
+				}
+				@include tab-pc {
+					order: 1;
+				}
+			}
+			&--02 {
+				@include tab-pc {
+					order: 3;
+				}
+			}
+		}
+	}
+}
+.pickup {
+	background-color: #dddddd;
+	position: relative;
+	overflow: hidden;
+	@include sp {
+		padding: vw_sp(150) 0 vw_tab(210);
+	}
+	@include tab-pc {
+		padding: vw_tab(30) 0;
+	}
+	.pickup-ring {
+		position: absolute;
+		left: 50%;
+		top: 50%;
+		transform: translate(-50%,-50%);
+		aspect-ratio: 1/1;
+		z-index: 0;
+		background-color: #fff;
+		border-radius: 50%;
+		@include sp {
+			width: vw_sp(1250);
+		}
+		@include tab-pc {
+			width: vw_tab(963);
+		}
+		&__element {
+			position: absolute;
+			top: 50%;
+			left: 50%;
+			transform: translate(-50%,-50%);
+			span {
+				display: block;
+				width: 100%;
+				height: 100%;
+				border-style: solid;
+				border-color: #fff;
+				border-radius: 50%;
+				opacity: 0;
+				animation-name: ripples1;
+				animation-duration: 10s;
+				animation-timing-function: ease;
+				animation-fill-mode: forwards;
+				animation-iteration-count: infinite;
+				transform-origin: center;
+				@include sp {
+					border-width: vw_sp(2);
+				}
+				@include tab-pc {
+					border-width: vw_tab(1);
+				}
+			}
+			&--01 {
+				width: 110%;
+				height: 110%;
+				animation-delay: 1s;
+			}
+			&--02 {
+				width: 120%;
+				height: 120%;
+				animation-delay: 2s;
+			}
+			&--03 {
+				width: 130%;
+				height: 130%;				
+				animation-delay: 3s;
+			}
+		}
+	}
+	.pickup-maintitle {
+		display: flex;
+		flex-wrap: nowrap;
+		justify-content: center;
+		position: relative;
+		z-index: 1;
+		@include sp {
+			column-gap: vw_sp(10);
+			margin-bottom: vw_sp(20);
+		}
+		@include tab-pc {
+			column-gap: vw_tab(10);
+			margin-bottom: vw_tab(20);
+		}
+		h2 {
+			-ms-writing-mode: tb-rl;
+			writing-mode: vertical-rl;
+			font-weight: bold;
+			line-height: 1;
+			order: 2;
+			font-family: $font-futura_pt;
+			@include sp {
+				font-size: vw_sp(43);
+			}
+			@include tab-pc {
+				font-size: vw_tab(43);
+			}
+		}
+		p {
+			-ms-writing-mode: tb-rl;
+			writing-mode: vertical-rl;
+			font-weight: bold;
+			line-height: 1;
+			order: 1;
+			@include sp {
+				font-size: vw_sp(32);
+			}
+			@include tab-pc {
+				font-size: vw_tab(32);
+			}
+		}
+	}
+	.pickup-slide {
+		width: 100%;
+		position: relative;
+		z-index: 1;
+		@include sp {
+			margin-bottom: vw_sp(80);
+		}
+		@include tab-pc {
+			margin-bottom: vw_tab(20);
+		}
+		.pickup-list {
+			position: relative;
+			// display: flex;
+			// flex-wrap: nowrap;
+			// justify-content: center;
+			.slide-arrow {
+				@include sp {
+					width: vw_sp(75);
+					height: vw_sp(75);
+					top: vw_sp(160);
+					border-color: #fff;
+				}
+				@include tab-pc {
+					width: vw_tab(50);
+					height: vw_tab(50);
+					top: vw_tab(-110);
+				}
+				.triangle {
+					@include sp {
+						width: vw_sp(11);
+						height: vw_sp(13);
+						background-color: #fff;
+					}
+					@include tab-pc {
+						width: vw_tab(8);
+						height: vw_tab(9);
+					}
+				}
+				&--prev {
+					@include sp {
+						left: vw_sp(30);
+					}
+					@include tab-pc {
+						right: vw_tab(140);
+					}
+				}
+				&--next {
+					@include sp {
+						right: vw_sp(30);
+					}
+					@include tab-pc {
+						right: vw_tab(70);
+					}
+				}
+			}
+		}
+	}
+	.pickup-archiveline {
+		position: relative;
+		z-index: 2;
+		@include sp {
+			text-align: center;
+		}
+		@include tab-pc {
+			text-align: right;
+			padding-right: vw_tab(60);
+		}
+		.linkbtn {
+			display: inline-flex;
+			flex-wrap: nowrap;
+			align-items: center;
+			@include sp {
+				column-gap: vw_sp(30);
+			}
+			@include tab-pc {
+				column-gap: vw_tab(15);
+			}
+			p {
+				line-height: 1;
+				font-weight: bold;
+				@include sp {
+					font-size: vw_sp(34);
+				}
+				@include tab-pc {
+					font-size: vw_tab(23);
+				}
+			}
+		}
+	}
+}
+.profile {
+	.profile-contents {
+		width: 100%;
+		background-size: cover;
+		position: relative;
+		@include sp {
+			height: vw_sp(1380);
+			background-image: url(../../img/top/profile/bk_sp.jpg);
+		}
+		@include tab-pc {
+			height: vw_tab(780);
+			background-image: url(../../img/top/profile/bk_pc.jpg);
+			display: flex;
+			flex-wrap: nowrap;
+			align-items: center;
+		}
+		.menu {
+			z-index: 3;
+			transition: 0.3s;
+			@include sp {
+				position: absolute;
+				left: 0;
+				bottom: vw_sp(60);
+				width: vw_sp(736);
+			}
+			@include tab-pc {
+				width: 50%;
+				position: relative;
+			}
+			.menu-list {
+				@include sp {
+					width: 100%;
+				}
+				@include tab-pc {
+					width: vw_tab(580);
+				}
+				.list-element {
+					display: flex;
+					flex-wrap: nowrap;
+					align-items: center;
+					justify-content: flex-end;
+					width: 100%;
+					background-color: #231815;
+					@include sp {
+						column-gap: vw_sp(20);
+						height: vw_sp(52);
+						// padding: 0 vw_sp(10);
+						padding: 0 vw_sp(60);
+					}
+					@include tab-pc {
+						column-gap: vw_tab(15);
+						height: vw_tab(35);
+						// padding: 0 vw_tab(10);
+						padding: 0 vw_tab(30);
+					}
+					.list-element-title {
+						display: grid;
+						text-align: right;
+						@include sp {
+							width: calc( 100% - (vw_sp(106) + vw_sp(20)) );//100% - (リンクアイコン横幅 + gap)
+						}
+						@include tab-pc {
+							width: calc( 100% - (vw_tab(71) + vw_tab(15)) );//100% - (リンクアイコン横幅 + gap)
+						}
+						p {
+							line-height: 1;
+							font-weight: bold;
+							color: #fff;
+							white-space: nowrap;
+							@include sp {
+								font-size: vw_sp(26);
+							}
+							@include tab-pc {
+								font-size: vw_tab(17);
+							}
+						}
+					}
+					.arrowicon {
+						@include sp {
+							width: vw_sp(106);
+						}
+						@include tab-pc {
+							width: vw_tab(71);
+						}
+						&__circle {
+							border-color: #fff;
+							@include sp {
+								width: vw_sp(39);
+								height: vw_sp(39);
+							}
+							@include tab-pc {
+								width: vw_tab(26);
+								height: vw_tab(26);
+							}
+						}
+						&__arrow {
+							background-color: #fff;
+							@include sp {
+								width: vw_sp(87);
+							}
+							@include tab-pc {
+								width: vw_tab(58);
+							}
+							&:after {
+								background-color: #fff;
+								@include sp {
+									width: vw_sp(10);
+								}
+								@include tab-pc {
+									width: vw_tab(8);
+								}
+							}
+						}
+					}
+					&:not(:last-of-type) {
+						@include sp {
+							margin-bottom: vw_sp(10);
+						}
+						@include tab-pc {
+							margin-bottom: vw_tab(5);
+						}
+					}
+				}
+			}
+		}
+		.profile-details {
+			background-color: rgba(255, 255, 255, 0.5);
+			position: relative;
+			z-index: 2;
+			height: 100%;
+			@include sp {
+				width: vw_sp(552);
+				margin-left: auto;
+				padding: vw_sp(70) 0 0 vw_sp(60);
+			}
+			@include tab-pc {
+				width: 50%;
+				padding: vw_tab(80) vw_tab(100) 0;
+			}
+			.profile-head {
+				position: relative;
+				display: flex;
+				flex-wrap: nowrap;
+				align-items: center;
+				@include sp {
+					column-gap: vw_sp(30);
+					margin-bottom: vw_sp(50);
+				}
+				@include tab-pc {
+					column-gap: vw_tab(30);
+					margin-bottom: vw_tab(30);
+				}
+				.profile-title {
+					display: flex;
+					flex-wrap: nowrap;
+					align-items: center;
+					position: relative;
+					@include sp {
+						column-gap: vw_sp(10);
+						// margin-bottom: vw_sp(50);
+					}
+					@include tab-pc {
+						column-gap: vw_tab(5);
+						width: vw_tab(55);
+						// column-gap: vw_tab(10);
+						// margin-bottom: vw_tab(30);
+					}
+					h2 {
+						-ms-writing-mode: tb-rl;
+						writing-mode: vertical-rl;
+						font-weight: bol;
+						line-height: 1;
+						@include sp {
+							font-size: vw_sp(41);
+						}
+						@include tab-pc {
+							font-size: vw_tab(32);
+						}
+					}
+					p {
+						-ms-writing-mode: tb-rl;
+						writing-mode: vertical-rl;
+						font-weight: bold;
+						line-height: 1;
+						font-family: $font-futura_pt;
+						@include sp {
+							font-size: vw_sp(20);
+						}
+						@include tab-pc {
+							font-size: vw_tab(12);
+						}
+					}
+					&::after {
+						content: '';
+						display: block;
+						position: absolute;
+						border-top-style: solid;
+						border-top-color: #000;
+						border-left-style: solid;
+						border-left-color: #000;
+						top: 50%;
+						@include sp {
+							border-left-width: vw_sp(2);
+							border-top-width: vw_sp(2);
+							width: vw_sp(106);
+							height: vw_sp(365);
+							left: vw_sp(-60);//details padding-left
+						}
+						@include tab-pc {
+							border-left-width: vw_tab(2);
+							border-top-width: vw_tab(2);
+							width: vw_tab(82);
+							height: vw_tab(143);
+							left: vw_tab(-100);
+						}
+					}
+				}
+				.profile-position {
+					overflow: hidden;
+					@include tab-pc {
+						width: calc(100% - (vw_tab(30) + vw_tab(55)) );
+					}
+					.profile-position-element {
+						transition: 0.3s;
+						transform: translateX(-100%);
+						p {
+							line-height: 1;
+							font-weight: bold;
+							white-space: nowrap;
+							@include sp {
+								font-size: vw_sp(24);
+							}
+							@include tab-pc {
+								font-size: vw_tab(20);
+							}
+						}
+						&:not(:last-of-type) {
+							@include sp {
+								margin-bottom: vw_sp(10);
+							}
+							@include tab-pc {
+								margin-bottom: vw_tab(10);
+							}
+						}
+					}
+				}
+			}
+			.profile-body {
+				@include sp {
+					margin-bottom: vw_sp(40);
+				}
+				@include tab-pc {
+					margin-bottom: vw_tab(50);
+				}
+				&--before {
+					.profile-subtitle {
+						@include sp {
+							margin-bottom: vw_sp(40);
+						}
+						@include tab-pc {
+							margin-bottom: vw_tab(40);
+						}
+						p {
+							font-weight: bold;
+							@include sp {
+								line-height: 1.4;
+								font-size: vw_sp(30);
+							}
+							@include tab-pc {
+								line-height: 1.6;
+								font-size: vw_tab(30);
+							}
+						}
+					}
+					.profile-read {
+						p {
+							font-weight: bold;
+							@include sp {
+								line-height: 1.6;
+								font-size: vw_sp(26);
+							}
+							@include tab-pc {
+								line-height: 2;
+								font-size: vw_tab(17)
+							}
+						}
+					}
+				}
+				&--after {
+					display: none;
+					.profile-aboutperson {
+						@include sp {
+							padding-right: vw_sp(30);
+						}
+						p {
+							font-weight: bold;
+							@include sp {
+								line-height: 1.6;
+								font-size: vw_sp(26);
+							}
+							@include tab-pc {
+								line-height: 1.8;
+								font-size: vw_tab(14);
+							}
+						}
+					}
+				}
+			}
+			.profile-archiveline {
+				position: relative;
+				z-index: 2;
+				@include tab-pc {
+					padding-right: vw_tab(60);
+				}
+				.profile-trigger {
+					display: flex;
+					flex-wrap: nowrap;
+					align-items: center;
+					@include sp {
+						column-gap: vw_sp(30);
+					}
+					@include tab-pc {
+						column-gap: vw_tab(15);
+					}
+					p {
+						line-height: 1;
+						font-weight: bold;
+						@include sp {
+							font-size: vw_sp(34);
+						}
+						@include tab-pc {
+							font-size: vw_tab(23);
+						}
+					}
+					&:hover {
+						@include tab-pc {
+							cursor: pointer;
+						}
+					}
+				}
+			}
+		}
+		&.open {
+			.menu {
+				transform: translateX(-100%);
+			}
+			.profile-details {
+				.profile-head {
+					.profile-position {
+						.profile-position-element {
+							transform: translateX(0);
+						}
+					}
+				}
+			}
+		}
+	}
+	.profile-slide {
+		width: 100%;
+		@include sp {
+			padding: vw_sp(30) 0;
+		}
+		@include tab-pc {
+			padding: vw_tab(40) 0;
+		}
+		.profile-slide-element {
+			@include sp {
+				width: calc(vw_sp(250) + vw_sp(10));//デザイン上の横幅 + padding
+				padding: 0 vw_sp(10);
+			}
+			@include tab-pc {
+				width: calc(vw_tab(250) + vw_tab(10));//デザイン上の横幅 + padding
+				padding: 0 vw_tab(10);
+			}
+			figure {
+				width: 100%;
+				aspect-ratio: 250/150;
+				img {
+					width: 100%;
+					height: 100%;
+					object-fit: cover;
+				}
+			}
+		}
+	}
+}
+.field {
+	@include tab-pc {
+		display: flex;
+		flex-wrap: nowrap;
+	}
+	.titleline {
+		background-size: cover;
+		@include sp {
+			width: 100%;
+			height: vw_sp(200);
+			background-image: url(../../img/top/field/bk_sp.jpg);
+			padding: 0 vw_sp(40);
+			display: grid;
+			align-items: center;
+		}
+		@include tab-pc {
+			width: vw_tab(480);
+			background-image: url(../../img/top/field/bk_pc.jpg);
+			background-position: 50% 100%;
+			padding: vw_tab(30);
+		}
+		h2 {
+			color: #fff;
+			font-weight: bold;
+			@include sp {
+				text-align: right;
+				font-size: vw_sp(60);
+				line-height: 1.2;
+			}
+			@include tab-pc {
+				margin-left: auto;
+				line-height: 1.4;
+				-ms-writing-mode: tb-rl;
+				writing-mode: vertical-rl;
+				font-size: vw_tab(71);
+			}
+		}
+	}
+	.field-contents {
+		@include sp {
+			width: 100%;
+		}
+		@include tab-pc {
+			width: calc(100% - vw_tab(480));//100% - titleline横幅
+		}
+		.field-decoration {
+			position: absolute;
+			z-index: 0;
+			@include sp {
+				right: 0;
+				top: 50%;
+				transform: translateY(-50%);
+			}
+			@include tab-pc {
+				bottom: vw_tab(20);
+				left: calc(vw_tab(-480) + vw_tab(20));//タイトルライン横幅 + 左余白
+			}
+			figure {
+				@include sp {
+					width: vw_sp(81);
+				}
+				@include tab-pc {
+					width: vw_tab(769);
+				}
+			}
+		}
+		.field-listtab {
+			@include sp {
+				padding-top: vw_sp(10);
+			}
+			@include tab-pc {
+				padding-top: vw_tab(10);
+			}
+			.slide-arrow {
+				top: calc(50% + vw_tab(10));//100% + listtab padding-top
+				transform: translateY(-50%);
+				transform-origin: top;
+				border-color: #000;
+				@include sp {
+					width: vw_sp(75);
+					height: vw_sp(75);
+				}
+				@include tab-pc {
+					width: vw_tab(50);
+					height: vw_tab(50);
+				}
+				.triangle {
+					background-color: #000;
+					@include sp {
+						width: vw_sp(11);
+						height: vw_sp(13);
+					}
+					@include tab-pc {
+						width: vw_tab(8);
+						height: vw_tab(9);
+					}
+				}
+				&--prev {
+					@include sp {
+						left: vw_sp(110);
+					}
+					@include tab-pc {
+						left: vw_tab(200);
+					}
+				}
+				&--next {
+					@include sp {
+						right: vw_sp(110);
+					}
+					@include tab-pc {
+						right: vw_tab(200);
+					}
+				}
+				&:hover {
+					cursor: pointer;
+					@include tab-pc {
+						transform: scale(1.2)translateY(-50%);
+					}
+				}
+			}
+			.listtab-element {
+				display: grid;
+				place-items: center;
+				overflow: hidden;
+				transition: 0.3s;
+				@include sp {
+					width: vw_sp(395);
+					height: vw_sp(117);
+					border-top-left-radius: vw_sp(20);
+					border-top-right-radius: vw_sp(20);
+				}
+				@include tab-pc {
+					width: vw_tab(395);
+					height: vw_tab(117);
+					border-top-left-radius: vw_tab(20);
+					border-top-right-radius: vw_tab(20);
+				}
+				figure {
+					transition: 0.3s;
+					img {
+						filter: brightness(0) saturate(100%) invert(96%) sepia(0%) saturate(761%) hue-rotate(295deg) brightness(93%) contrast(94%);
+					}
+				}
+				&--craftart {
+					figure {
+						@include sp {
+							width: vw_sp(255);
+						}
+						@include tab-pc {
+							width: vw_tab(255);
+						}
+					}
+				}
+				&--kodate {
+					figure {
+						@include sp {
+							width: vw_sp(286);
+						}
+						@include tab-pc {
+							width: vw_tab(286);
+						}
+					}
+				}
+				&--senoise {
+					figure {
+						@include sp {
+							width: vw_sp(231);
+						}
+						@include tab-pc {
+							width: vw_tab(231);
+						}
+					}
+				}
+				&--budbrand {
+					figure {
+						@include sp {
+							width: vw_sp(202);
+						}
+						@include tab-pc {
+							width: vw_tab(202);
+						}
+					}
+				}
+				&.slick-active {
+					background-color: #000;
+					figure {
+						img {
+							filter: brightness(0) saturate(100%) invert(100%) sepia(0%) saturate(7498%) hue-rotate(169deg) brightness(115%) contrast(101%);
+						}
+					}
+					& + .listtab-element {//アクティブの次の要素
+						figure {
+							@include sp {
+								transform: translateX(vw_sp(60));//ページ送り分スペースを空ける
+							}
+							@include tab-pc {
+								transform: translateX(vw_tab(60));//ページ送り分スペースを空ける
+							}
+						}
+					}
+				}
+				&:has(+ .slick-active) {//アクティブの前の要素
+					figure {
+						@include sp {
+								transform: translateX(vw_sp(-60));//ページ送り分スペースを空ける
+							}
+						@include tab-pc {
+							transform: translateX(vw_tab(-60));//ページ送り分スペースを空ける
+						}
+					}
+				}
+			}
+		}
+		.field-slideline {
+			background-color: #000;
+			width: 100%;
+			position: relative;
+			@include sp {
+				padding-top: vw_tab(30);
+			}
+			@include tab-pc {
+				padding-top: vw_tab(30);
+			}
+			.field-mainslide {
+				width: 100%;
+				.field-mainslide-element {
+					.mainslide-read {
+						margin: 0 auto;
+						@include sp {
+							margin-bottom: vw_sp(50);
+							width: vw_sp(660);
+							display: grid;
+							place-items: center;
+							height: vw_sp(250);
+						}
+						@include tab-pc {
+							margin-bottom: vw_tab(20);
+							width: vw_tab(810);
+						}
+						p {
+							font-weight: bold;
+							color: #fff;
+							line-height: 1.6;
+							@include sp {
+								font-size: vw_sp(25);
+							}
+							@include tab-pc {
+								font-size: vw_tab(16);
+							}
+						}
+					}
+					.field-subslide {
+						position: relative;
+						display: flex;
+						flex-wrap: nowrap;
+						justify-content: center;
+						@include tab-pc {
+							margin: 0 auto;
+							width: vw_tab(810);
+						}
+						.slick-list {
+							width: 100%;
+						}
+						.commonslide-element {
+							.commonslide-category {
+								p {
+									border-color: #fff;
+								}
+							}
+							.commonslide-title {
+								.commonslide-title-txt {
+									color: #fff;
+								}
+							}
+						}
+						.slide-arrow {
+							border-color: #fff;
+							@include sp {
+								width: vw_sp(75);
+								height: vw_sp(75);
+								top: vw_sp(150);
+							}
+							@include tab-pc {
+								width: vw_tab(50);
+								height: vw_tab(50);
+								top: vw_tab(-80);
+							}
+							.triangle {
+								background-color: #fff;
+								@include sp {
+									width: vw_sp(11);
+									height: vw_sp(13);
+								}
+								@include tab-pc {
+									width: vw_tab(8);
+									height: vw_tab(9);
+								}
+								span {
+									background-color: #000;
+								}
+							}
+							&--prev {
+								@include sp {
+									left: vw_sp(20);
+								}
+								@include tab-pc {
+									right: vw_tab(100);
+								}
+							}
+							&--next {
+								@include sp {
+									right: vw_sp(20);
+								}
+								@include tab-pc {
+									right: vw_tab(30);
+								}
+							}
+						}
+					}
+					.field-archiveline {
+						position: relative;
+						z-index: 2;
+						width: 100%;
+						@include sp {
+							text-align: center;
+							padding: vw_sp(30);
+						}
+						@include tab-pc {
+							text-align: right;
+							padding: vw_tab(30) vw_tab(60);
+						}
+						.linkbtn {
+							display: inline-flex;
+							flex-wrap: nowrap;
+							align-items: center;
+							@include sp {
+								column-gap: vw_sp(30);
+							}
+							@include tab-pc {
+								column-gap: vw_tab(15);
+							}
+							p {
+								line-height: 1;
+								font-weight: bold;
+								color: #fff;
+								@include sp {
+									font-size: vw_sp(34);
+								}
+								@include tab-pc {
+									font-size: vw_tab(23);
+								}
+							}
+						}
+					}
+				}
+			}
+		}
+	}
+}
+.world {
+	background-size: cover;
+	background-position: center top;
+	@include sp {
+		padding: vw_sp(180) 0 vw_sp(50);
+		background-image: url(../../img/top/world/bk_sp.jpg);
+	}
+	@include tab-pc {
+		padding: vw_tab(110) 0 vw_tab(30);
+		background-image: url(../../img/top/world/bk_pc.jpg);
+	}
+	.world-titleline {
+		@include sp {
+			margin-bottom: vw_sp(20);
+		}
+		@include tab-pc {
+			margin-bottom: vw_tab(20);
+		}
+		h2 {
+			font-weight: bold;
+			font-family: $font-yumincho;
+			text-align: center;
+			@include sp {
+				line-height: 1.2;
+				font-size: vw_sp(50);
+			}
+			@include tab-pc {
+				line-height: 1;
+				font-size: vw_tab(40);
+			}
+		}
+	}
+	.world-slide {
+		width: 100%;
+		position: relative;
+		z-index: 1;
+		@include sp {
+			margin-bottom: vw_sp(80);
+		}
+		@include tab-pc {
+			margin-bottom: vw_tab(20);
+		}
+		.world-list {
+			position: relative;
+			display: flex;
+			flex-wrap: nowrap;
+			justify-content: center;
+			margin: 0 auto;
+			@include sp {
+				width: 100%;
+			}
+			@include tab-pc {
+				width: vw_tab(1280);
+			}
+			.commonslide-element {
+				@include tab-pc {
+					// width: calc(100% / 3);
+				}
+				.commonslide-element-contents {
+					.commonslide-img {
+						background-color: #fff;
+						display: grid;
+						place-items: center;
+						border-radius: 0;
+						@include sp {
+							margin-bottom: vw_sp(40);
+							box-shadow: 0 vw_sp(15) vw_sp(20) vw_sp(1) rgba(0, 0, 0, 0.45);
+						}
+						@include tab-pc {
+							margin-bottom: vw_tab(20);
+							box-shadow: 0 vw_tab(15) vw_tab(15) vw_tab(1) rgba(0, 0, 0, 0.45);
+						}
+						figure {
+							overflow: hidden;
+							aspect-ratio: 1/1;
+							@include sp {
+								width: calc(100% - vw_sp(60));//100% - 左右余白
+								height: calc(100% - vw_sp(60));//100% - 上下余白
+								// width: vw_sp(510);
+								// height: vw_sp(510);
+							}
+							@include tab-pc {
+								width: vw_tab(340);
+								height: vw_tab(340);
+							}
+						}
+					}
+					.commonslide-day {
+						@include sp {
+							margin-bottom: vw_sp(10);
+						}
+					}
+					.commonslide-tag {
+						@include tab-pc {
+							padding: vw_tab(1) 0;
+						}
+					}
+				}
+				&--imgblank {
+					.commonslide-element-contents {
+						.commonslide-img {
+							background-color: #fff;
+							position: relative;
+							figure {
+								display: grid;
+								place-items: center;
+								position: relative;
+								z-index: 1;
+							}
+							&::after {
+								content: '';
+								display: block;
+								position: absolute;
+								top: 50%;
+								left: 50%;
+								transform: translate(-50%,-50%);
+								z-index: 0;
+								background-color: #807f80;
+								aspect-ratio: 1/1;
+								@include sp {
+									width: calc(100% - vw_sp(60));//100% - 左右余白
+									height: calc(100% - vw_sp(60));//100% - 左右余白
+								}
+								@include tab-pc {
+									width: vw_tab(340);
+									height: vw_tab(340);
+								}
+							}
+						}
+					}
+				}
+			}
+			.slide-arrow {
+				@include sp {
+					width: vw_sp(75);
+					height: vw_sp(75);
+					top: vw_sp(270);
+				}
+				@include tab-pc {
+					width: vw_tab(50);
+					height: vw_tab(50);
+					top: vw_tab(-60);
+				}
+				.triangle {
+					@include sp {
+						width: vw_sp(11);
+						height: vw_sp(13);
+					}
+					@include tab-pc {
+						width: vw_tab(8);
+						height: vw_tab(9);
+					}
+				}
+				&--prev {
+					@include sp {
+						left: vw_sp(30);
+					}
+					@include tab-pc {
+						right: vw_tab(140);
+					}
+				}
+				&--next {
+					@include sp {
+						right: vw_sp(30);
+					}
+					@include tab-pc {
+						right: vw_tab(70);
+					}
+				}
+			}
+		}
+	}
+	.world-archiveline {
+		position: relative;
+		z-index: 2;
+		@include sp {
+			text-align: center;
+		}
+		@include tab-pc {
+			text-align: right;
+			padding-right: vw_tab(60);
+			
+		}
+		.linkbtn {
+			display: inline-flex;
+			flex-wrap: nowrap;
+			align-items: center;
+			@include sp {
+				column-gap: vw_sp(30);
+			}
+			@include tab-pc {
+				column-gap: vw_tab(15);
+			}
+			p {
+				line-height: 1;
+				font-weight: bold;
+				@include sp {
+					font-size: vw_sp(34);
+				}
+				@include tab-pc {
+					font-size: vw_tab(23);
+				}
+			}
+		}
+	}
+}
+.budbrand {
+	position: relative;
+	.budbrand-brandname {
+		position: absolute;
+		z-index: 1;
+		@include sp {
+			width: vw_sp(235);
+			top: vw_sp(20);
+			left: vw_sp(20);
+		}
+		@include tab-pc {
+			width: vw_tab(801);
+			top: 0;
+			left: vw_tab(60);
+		}
+	}
+	.budbrand-intro {
+		position: relative;
+		z-index: 2;
+		@include tab-pc {
+			display: flex;
+			flex-wrap: nowrap;
+		}
+		.budbrand-raise {
+			@include sp {
+				height: vw_sp(944);
+				padding-right: vw_sp(30);
+				margin-bottom: vw_sp(30);
+			}
+			@include tab-pc {
+				order: 2;
+				height: vw_tab(790);
+				width: calc(100% - vw_tab(950));//100% - txt横幅
+			}
+			.budbrand-raiselist {
+				display: flex;
+				flex-wrap: nowrap;
+				overflow: hidden;
+				height: 100%;
+				@include sp {
+					column-gap: vw_sp(15);
+					justify-content: flex-end;
+				}
+				@include tab-pc {
+					column-gap: vw_tab(10);
+				}
+				.budbrand-raiselist-element {
+					background-color: #000;
+					height: 100%;
+					display: grid;
+					place-items: start center;
+					@include sp {
+						width: vw_sp(60);
+						padding: vw_sp(20) 0;
+					}
+					@include tab-pc {
+						width: vw_tab(50);
+						padding: vw_tab(10) 0;
+					}
+					p {
+						color: #fff;
+						font-weight: bold;
+						-ms-writing-mode: tb-rl;
+						writing-mode: vertical-rl;
+						line-height: 1;
+						@include sp {
+							font-size: vw_sp(26);
+						}
+						@include tab-pc {
+							font-size: vw_tab(22);
+						}
+						span {
+							color: #dcc77e;
+						}
+					}
+				}
+			}
+		}
+		.budbrand-intro-text {
+			@include tab-pc {
+				position: relative;
+				order: 1;
+				padding-left: vw_tab(70);
+				padding-top: vw_tab(40);
+				width: vw_tab(950);
+			}
+			.budbrand-intro-titleline {
+				@include sp {
+					position: absolute;
+					top: vw_sp(40);
+					left: vw_sp(70);
+				}
+				@include tab-pc {
+					margin-bottom: vw_tab(30);
+				}
+				h2 {
+					font-family: $font-yumincho;
+					@include sp {
+						-ms-writing-mode: tb-rl;
+						writing-mode: vertical-rl;
+						font-family: vw_sp(157);
+						line-height: 1.2;
+					}
+					@include tab-pc {
+						font-size: vw_tab(79);
+						line-height: 1.4;
+					}
+				}
+			}
+			.budbrand-intro-readline {
+				@include sp {
+					margin: 0 auto;
+					width: vw_sp(680);
+				}
+				p {
+					font-weight: bold;
+					font-family: $font-yumincho;
+					@include sp {
+						font-size: vw_sp(28);
+						line-height: 2;
+					}
+					@include tab-pc {
+						font-size: vw_tab(25);
+						line-height: 2;
+					}
+				}
+			}
+			.budbrand-intro-archiveline {
+				z-index: 2;
+				text-align: right;
+				@include sp {
+					position: relative;
+					margin-bottom: vw_sp(20);
+					padding-right: vw_sp(30);
+				}
+				@include tab-pc {
+					position: absolute;
+					padding-right: vw_tab(60);
+					right: vw_tab(80);
+					bottom: vw_tab(20);
+					
+				}
+				.linkbtn {
+					display: inline-flex;
+					flex-wrap: nowrap;
+					align-items: center;
+					@include sp {
+						column-gap: vw_sp(30);
+					}
+					@include tab-pc {
+						column-gap: vw_tab(15);
+					}
+					p {
+						line-height: 1;
+						font-weight: bold;
+						@include sp {
+							font-size: vw_sp(34);
+						}
+						@include tab-pc {
+							font-size: vw_tab(23);
+						}
+					}
+				}
+			}
+		}
+	}
+	.roop-slide {
+		width: 100%;
+		position: relative;
+		z-index: 1;
+		border-top-style: solid;
+		border-bottom-style: solid;
+		border-top-color: #000;
+		border-bottom-color: #000;
+		display: flex;
+		flex-wrap: nowrap;
+		@include sp {
+			border-top-width: vw_sp(2);
+			border-bottom-width: vw_sp(2);
+		}
+		@include tab-pc {
+			border-top-width: vw_tab(1);
+			border-bottom-width: vw_tab(1);
+		}
+		.roop-slide-element {
+			@include sp {
+				width: vw_sp(140);
+			}
+			@include tab-pc {
+				width: vw_tab(140);
+			}
+			figure {
+				width: 100%;
+			}
+		}
+	}
+	.budbrand-details {
+		position: relative;
+		z-index: 1;
+		@include sp {
+			padding-top: vw_sp(30);
+		}
+		@include tab-pc {
+			display: flex;
+			flex-wrap: nowrap;
+		}
+		.budbrand-details-bk {
+			position: absolute;
+			z-index: 1;
+			top: 0;
+			@include sp {
+				left: vw_sp(370);
+			}
+			@include tab-pc {
+				left: vw_tab(30);
+			}
+			figure {
+				@include sp {
+					width: vw_sp(362);
+				}
+				@include tab-pc {
+					width: vw_tab(390);
+				}
+			}
+		}
+		.budbrand-subtitle {
+			position: relative;
+			z-index: 2;
+			display: grid;
+			@include sp {
+				margin-bottom: vw_sp(30);
+				place-items: center;
+			}
+			@include tab-pc {
+				width: vw_tab(480);
+				padding: vw_tab(30) vw_tab(50);
+				place-items: end top;
+			}
+			h3 {
+				font-weight: bold;
+				font-family: $font-yumincho;
+				-ms-writing-mode: tb-rl;
+				writing-mode: vertical-rl;
+				line-height: 1.4;
+				@include sp {
+					font-size: vw_sp(40);
+				}
+				@include tab-pc {
+					font-size: vw_tab(40);
+				}
+			}
+		}
+		.budbrand-detailslist {
+			@include tab-pc {
+				padding: vw_tab(130) 0 vw_tab(30);
+				width: calc(100% - vw_tab(480));//100% - subtitle横幅
+			}
+			.budbrand-detailslist-slide {
+				position: relative;
+				display: flex;
+				flex-wrap: nowrap;
+				justify-content: center;
+				z-index: 3;
+				@include sp {
+					margin-bottom: vw_sp(30);
+				}
+				@include tab-pc {
+					margin: 0 auto vw_tab(30);
+					width: vw_tab(810);
+				}
+				.slide-arrow {
+					@include sp {
+						width: vw_sp(75);
+						height: vw_sp(75);
+						top: vw_sp(150);
+					}
+					@include tab-pc {
+						width: vw_tab(50);
+						height: vw_tab(50);
+						top: vw_tab(-80);
+					}
+					.triangle {
+						background-color: #000;
+						@include sp {
+							width: vw_sp(11);
+							height: vw_sp(13);
+						}
+						@include tab-pc {
+							width: vw_tab(8);
+							height: vw_tab(9);
+						}
+						span {
+							background-color: #fff;
+						}
+					}
+					&--prev {
+						@include sp {
+							left: vw_sp(20);
+						}
+						@include tab-pc {
+							right: vw_tab(100);
+						}
+					}
+					&--next {
+						@include sp {
+							right: vw_sp(20);
+						}
+						@include tab-pc {
+							right: vw_tab(30);
+						}
+					}
+				}
+			}
+			.budbrand-intro-archiveline {
+				z-index: 2;
+				text-align: right;
+				position: relative;
+				@include sp {
+					margin-bottom: vw_sp(20);
+					padding-right: vw_sp(60);
+				}
+				@include tab-pc {
+					padding-right: vw_tab(60);
+					
+				}
+				.linkbtn {
+					display: inline-flex;
+					flex-wrap: nowrap;
+					align-items: center;
+					@include sp {
+						column-gap: vw_sp(30);
+					}
+					@include tab-pc {
+						column-gap: vw_tab(15);
+					}
+					p {
+						line-height: 1;
+						font-weight: bold;
+						@include sp {
+							font-size: vw_sp(34);
+						}
+						@include tab-pc {
+							font-size: vw_tab(23);
+						}
+					}
+				}
+			}
+		}
+	}
+	&::after {
+		content: '';
+		display: block;
+		position: absolute;
+		left: 0;
+		top: 0;
+		height: 100%;
+		background-color: rgba(221, 221, 221, 0.55);
+		z-index: 0;
+		@include sp {
+			width: vw_sp(275);
+		}
+		@include tab-pc {
+			width: vw_tab(480);
+		}
+	}
+}
+.service {
+	border-top-style: solid;
+	border-top-color: #000;
+	border-bottom-style: solid;
+	border-bottom-color: #000;
+	background-color: #fff;
+	position: relative;
+	z-index: 3;
+	@include sp {
+		border-top-width: vw_tab(2);
+		border-bottom-width: vw_tab(2);
+		padding-top: vw_sp(30);
+	}
+	@include tab-pc {
+		display: flex;
+		flex-wrap: nowrap;
+		border-top-width: vw_tab(1);
+		border-bottom-width: vw_tab(1);
+		height: vw_tab(790);
+	}
+	.service-intro {
+		@include sp {
+			width: 100%;
+		}
+		@include tab-pc {
+			height: 100%;
+			width: vw_tab(480);
+		}
+		.service-title {
+			display: flex;
+			flex-wrap: nowrap;
+			justify-content: center;
+			@include sp {
+				column-gap: vw_sp(15);
+				margin-bottom: vw_sp(30);
+			}
+			@include tab-pc {
+				column-gap: vw_tab(10);
+				padding-top: vw_tab(90);
+				height: calc(100% - vw_tab(380));
+			}
+			h2 {
+				-ms-writing-mode: tb-rl;
+				writing-mode: vertical-rl;
+				font-weight: bold;
+				line-height: 1;
+				font-family: $font-futura_pt;
+				@include sp {
+					font-size: vw_sp(43);
+				}
+				@include tab-pc {
+					font-size: vw_tab(43);
+				}
+			}
+			p {
+				-ms-writing-mode: tb-rl;
+				writing-mode: vertical-rl;
+				font-weight: bold;
+				line-height: 1;
+				white-space: nowrap;
+				@include sp {
+					font-size: vw_sp(32);
+				}
+				@include tab-pc {
+					font-size: vw_tab(32);
+				}
+			}
+		}
+		.service-okumura {
+			position: relative;
+			@include tab-pc {
+				height: vw_tab(380);
+				display: grid;
+				place-items: end center;
+			}
+			figure {
+				position: relative;
+				z-index: 1;
+				@include sp {
+					margin: 0 auto;
+					width: vw_sp(130);
+				}
+				@include tab-pc {
+					width: vw_tab(110);
+				}
+			}
+			&::after {
+				content: '';
+				display: block;
+				position: absolute;
+				left: 0;
+				width: 100%;
+				background-color: #87a3c2;
+				z-index: 0;
+				bottom: 0;
+				@include sp {
+					height: vw_sp(25);
+				}
+				@include tab-pc {
+					height: vw_tab(25);
+				}
+			}
+		}
+	}
+	.service-details {
+		position: relative;
+		@include sp {
+			width: 100%;
+			display: flex;
+			flex-wrap: nowrap;
+		}
+		@include tab-pc {
+			width: calc(100% - vw_tab(480));//100% - intro横幅
+			padding-top: vw_tab(90);
+			height: 100%;
+		}
+		.service-list-arrows {
+			@include sp {
+				width: vw_sp(100);
+				position: relative;
+			}
+			.service-list-arrows-element {
+				position: absolute;
+				display: grid;
+				place-items: center;
+				border-style: solid;
+				border-radius: 50%;
+				z-index: 10;
+				transition: 0.3s;
+				transform-origin: center;
+				border-color: #000;
+				@include sp {
+					width: vw_sp(75);
+					height: vw_sp(75);
+					border-width: vw_sp(2);
+					left: 50%;
+					transform: translateX(-50%);
+				}
+				@include tab-pc {
+					width: vw_tab(50);
+					height: vw_tab(50);
+					border-width: vw_tab(1);
+					left: vw_tab(-60);
+				}
+				.triangle {
+					display: grid;
+					place-items: center;
+					position: relative;
+					background-color: #000;
+					@include sp {
+						width: vw_sp(11);
+						height: vw_sp(13);
+					}
+					@include tab-pc {
+						width: vw_tab(8);
+						height: vw_tab(9);
+					}
+					span {
+						content: '';
+						display: block;
+						transition: 0.3s;
+						background-color: #dddddd;
+						@include sp {
+							width: calc(100% - vw_sp(4));//100% - 線の太さ
+							height: calc(100% - vw_sp(4));//100% - 線の太さ
+						}
+						@include tab-pc {
+							width: calc(100% - vw_tab(2));//100% - 線の太さ
+							height: calc(100% - vw_tab(2));//100% - 線の太さ
+						}
+					}
+				}
+				&--prev {
+					@include sp {
+						top: vw_sp(80);
+					}
+					@include tab-pc {
+						top: vw_tab(90);
+					}
+					.triangle {
+						clip-path: polygon(50% 0%, 0% 100%, 100% 100%);
+						span {
+							clip-path: polygon(50% 0%, 0% 100%, 100% 100%);
+						}
+					}
+				}
+				&--next {
+					@include sp {
+						top: vw_sp(180);
+					}
+					@include tab-pc {
+						top: vw_tab(160);
+					}
+					.triangle {
+						clip-path: polygon(50% 100%, 0 0, 100% 0);
+						span {
+							clip-path: polygon(50% 100%, 0 0, 100% 0);
+						}
+					}
+				}
+				&:hover {
+					cursor: pointer;
+					@include tab-pc {
+						transform: scale(1.2);
+					}
+				}
+			}
+		}
+		.service-list {
+			border-left-style: solid;
+			border-left-color: #000;
+			overflow: scroll;
+			-ms-overflow-style: none;
+			scrollbar-width: none;
+			position: relative;
+			@include sp {
+				width: calc(100% - vw_sp(100));//100% - arrow横幅
+				height: vw_sp(700);
+				border-left-width: vw_sp(2);
+			}
+			@include tab-pc {
+				width: 100%;
+				height: 100%;
+				border-left-width: vw_tab(1);
+			}
+			&::-webkit-scrollbar {
+				display: none;
+			}
+			.service-list-element {
+				display: flex;
+				flex-wrap: nowrap;
+				align-items: center;
+				width: 100%;
+				@include sp {
+					padding: vw_sp(40) vw_sp(20) vw_sp(40) 0;
+				}
+				@include tab-pc {
+					padding: vw_tab(30) 0;
+				}
+				.service-list-element-index {
+					display: grid;
+					place-items: center;
+					@include sp {
+						width: vw_sp(130);
+					}
+					@include tab-pc {
+						width: vw_tab(130);
+					}
+					p {
+						line-height: 1;
+						font-weight: normal;
+						@include sp {
+							font-size: vw_sp(125);
+						}
+						@include tab-pc {
+							font-size: vw_tab(125);
+						}
+					}
+				}
+				.service-list-element-txt {
+					@include sp {
+						width: calc(100% - (vw_sp(130) + vw_sp(150)));//100% - (index横幅 + icon横幅)
+						// width: calc(100% - vw_sp(130));//100% - index横幅
+						padding-right: vw_sp(30);
+					}
+					@include tab-pc {
+						width: calc(100% - (vw_tab(130) + vw_tab(240)));//100% - (index横幅 + icon横幅)
+						// width: calc(100% - vw_tab(130));//100% - index横幅
+						padding-right: vw_tab(60);
+						// padding-right: vw_tab(100);
+					}
+					&__title {
+						@include sp {
+							margin-bottom: vw_sp(20);
+						}
+						@include tab-pc {
+							margin-bottom: vw_tab(20);
+						}
+						h3 {
+							font-weight: bold;
+							line-height: 1.4;
+							@include sp {
+								line-height: 1.4;
+								font-size: vw_sp(34);
+							}
+							@include tab-pc {
+								line-height: 1.2;
+								font-size: vw_tab(30);
+							}
+						}
+					}
+					&__read {
+						p {
+							font-weight: bold;
+							color: #717071;
+							line-height: 1.6;
+							@include sp {
+								font-size: vw_sp(26);
+							}
+							@include tab-pc {
+								font-size: vw_tab(14);
+							}
+						}
+					}
+				}
+				.service-archiveline {
+					z-index: 2;
+					position: relative;
+					@include sp {
+						width: vw_sp(150);
+					}
+					@include tab-pc {
+						width: vw_tab(240);
+						
+					}
+					.linkbtn {
+						display: inline-flex;
+						flex-wrap: nowrap;
+						align-items: center;
+						@include sp {
+							column-gap: vw_sp(10);
+							width: 100%;
+							justify-content: space-between;
+						}
+						@include tab-pc {
+							column-gap: vw_tab(15);
+						}
+						p {
+							line-height: 1;
+							font-weight: bold;
+							white-space: nowrap;
+							@include sp {
+								font-size: vw_sp(24);
+								width: vw_sp(70);
+							}
+							@include tab-pc {
+								font-size: vw_tab(23);
+							}
+						}
+						.arrowicon {
+							@include sp {
+								width: calc( 100% - (vw_sp(10) + vw_sp(70)) );//100% (columgap + p横幅)
+							}
+							&__circle {
+								@include sp {
+									width: vw_sp(50);
+									height: vw_sp(50);
+								}
+							}
+							&__arrow {
+								@include sp {
+									width: vw_sp(50);
+								}
+							}
+						}
+					}
+				}
+				&:not(:last-of-type) {
+					border-bottom-style: solid;
+					border-bottom-color: #000;
+					@include sp {
+						border-bottom-width: vw_sp(2);
+					}
+					@include tab-pc {
+						border-bottom-width: vw_tab(1);
+					}
+				}
+			}
+		}
+	}
+}
+.books {
+	position: relative;
+	z-index: 1;
+	.books-list {
+		width: 100%;
+		position: relative;
+		.books-list-element {
+			width: 100%;
+			position: relative;
+			@include sp {
+				height: vw_sp(1450);
+			}
+			@include tab-pc {
+				height: vw_tab(790);
+			}
+			.books-list-element-title {
+				display: grid;
+				place-items: center;
+				position: relative;
+				z-index: 2;
+				@include sp {
+					height: vw_sp(265);
+				}
+				@include tab-pc {
+					height: vw_tab(170);
+				}
+				h2 {
+					font-weight: bold;
+					font-family: $font-yumincho;
+					text-align: center;
+					@include sp {
+						line-height: 1.2;
+						font-size: vw_sp(71);
+					}
+					@include tab-pc {
+						line-height: 1;
+						font-size: vw_tab(71);
+					}
+				}
+			}
+			.books-list-element-image {
+				position: relative;
+				z-index: 2;
+				@include sp {
+					margin: 0 auto;
+					width: vw_sp(760);
+				}
+				@include tab-pc {
+					position: absolute;
+					width: vw_tab(1000);
+					height: vw_tab(470);
+					left: 50%;
+					transform: translateX(-50%);
+					top: vw_tab(160);
+				}
+				.books-list-element-image-book {
+					margin: 0 auto;
+					position: relative;
+					z-index: 1;
+					@include sp {
+						width: vw_sp(376);
+					}
+					@include tab-pc {
+						width: vw_tab(284);
+						height: vw_tab(425);
+					}
+					&__visual {
+						width: 100%;
+						height: 100%;
+						z-index: 1;
+						img {
+							width: 100%;
+							height: 100%;
+							object-fit: cover;
+						}
+					}
+					&__shadow {
+						position: absolute;
+						top: 0;
+						height: 100%;
+						left: 100%;
+						z-index: 0;
+						img {
+							height: 100%;
+							width: auto;
+						}
+					}
+					&::before {
+						content: '';
+						display: block;
+						position: absolute;
+						top: 0;
+						height: 100%;
+						background-image: linear-gradient(90deg, rgba(240, 240, 240, 1), rgba(197, 197, 197, 1));
+						z-index: 0;
+						@include sp {
+							width: vw_sp(10);
+							left: vw_sp(-10);
+						}
+  						@include tab-pc {
+							width: vw_tab(5);
+							left: vw_tab(-5);
+						}
+					}
+				}
+				.books-list-element-image-table {
+					position: relative;
+					z-index: 0;
+					@include sp {
+						margin-top: vw_sp(-15);
+					}
+					@include tab-pc {
+						margin-top: vw_tab(-15);
+					}
+					&__visual {
+						position: relative;
+						z-index: 1;
+						@include sp {
+							width: 100%;
+						}
+						@include tab-pc {
+							width: vw_tab(997);
+						}
+					}
+					&:after {
+						content: '';
+						display: block;
+						position: absolute;
+						left: 50%;
+						transform: translateX(-50%);
+						background-image: linear-gradient(180deg, rgba(0, 0, 0, 1), rgba(0, 0, 0, 0));
+						will-change: filter;
+						opacity: 0.1;
+						clip-path: polygon(8% 0%, 92% 0%, 100% 100%, 0% 100%);
+						z-index: -1;
+						top: 0;
+						width: 100%;
+						height: 160%;
+						@include sp {
+							filter: blur(vw_sp(20));
+						}
+						@include tab-pc {
+							filter: blur(vw_tab(20));
+						}
+					}
+				}
+			}
+			.books-details {
+				display: flex;
+				flex-wrap: nowrap;
+				justify-content: center;
+				margin: 0 auto;
+				z-index: 2;
+				position: relative;
+				@include sp {
+					width: 100%;
+					column-gap: vw_sp(50);
+					align-items: center;
+				}
+				@include tab-pc {
+					width: 100%;
+					height: vw_tab(398);
+					column-gap: vw_tab(300);
+				}
+				.books-release {
+					position: relative;
+					display: grid;
+					@include sp {
+						position: absolute;
+						left: vw_sp(50);
+						width: vw_sp(329);
+						height: vw_sp(296);
+					}
+					@include tab-pc {
+						place-items: end;
+						width: calc( (100% - vw_tab(300)) / 2 );// (100% - columgap) / 2
+						padding-right: vw_tab(30);
+					}
+					.books-release-circle {
+						position: relative;
+						display: grid;
+						place-items: center;
+						@include sp {
+							width: 100%;
+						}
+						@include tab-pc {
+							width: vw_tab(329);
+							height: vw_tab(296);
+						}
+						.books-release-bk {
+							position: absolute;
+							left: 50%;
+							transform: translateX(-50%);
+							bottom: 0;
+							width: 100%;
+							figure {
+								width: 100%;
+							}
+						}
+					}
+				}
+				.books-read {
+					@include sp {
+						width: 100%;
+					}
+					@include tab-pc {
+						width: calc( (100% - vw_tab(300)) / 2 );// (100% - columgap) / 2
+						padding-left: vw_tab(60);
+					}
+					.books-read-title {
+						@include sp {
+							padding-left: vw_sp(440);
+							margin-bottom: vw_sp(30);
+						}
+						@include tab-pc {
+							margin-bottom: vw_tab(30);
+						}
+						h3 {
+							font-weight: bold;
+							font-family: $font-futura_pt;
+							@include sp {
+								line-height: 1.4;
+								font-size: vw_sp(30);
+							}
+							@include tab-pc {
+								line-height: 1.2;
+								font-size: vw_tab(28);
+							}
+						}
+					}
+					.books-read-list {
+						@include sp {
+							padding-left: vw_sp(440);
+							margin-bottom: vw_sp(40);
+						}
+						@include tab-pc {
+							margin-bottom: vw_tab(40);
+						}
+						.books-read-list-element {
+							p {
+								line-height: 1;
+								@include sp {
+									font-size: vw_sp(26);
+								}
+								@include tab-pc {
+									font-size: vw_tab(17);
+								}
+							}
+							&:not(:last-of-type) {
+								@include sp {
+									margin-bottom: vw_sp(15);
+								}
+								@include tab-pc {
+									margin-bottom: vw_tab(15);
+								}
+							}
+						}
+					}
+					.books-buy {
+						.books-buy-btn {
+							display: flex;
+							flex-wrap: nowrap;
+							align-items: center;
+							justify-content: center;
+							background-color: #d88e00;
+							will-change: filter;
+							transition: 0.3s;
+							@include sp {
+								column-gap: vw_sp(10);
+								width: vw_sp(510);
+								height: vw_sp(120);
+								border-radius: vw_sp(10);
+								filter: drop-shadow(vw_sp(7) vw_sp(7) vw_sp(5) rgba(0,0,0,0.4));
+								margin: 0 auto;
+							}
+							@include tab-pc {
+								column-gap: vw_tab(5);
+								width: vw_tab(340);
+								height: vw_tab(80);
+								border-radius: vw_tab(10);
+								filter: drop-shadow(vw_tab(7) vw_tab(7) vw_tab(5) rgba(0,0,0,0.4));
+							}
+							&__icon {
+								@include sp {
+									width: vw_sp(71);
+								}
+								@include tab-pc {
+									width: vw_tab(47);
+								}
+							}
+							&__place {
+								font-weight: bold;
+								color: #fff;
+								line-height: 1;
+								@include sp {
+									font-size: vw_sp(61);
+								}
+								@include tab-pc {
+									font-size: vw_tab(41);
+								}
+							}
+							&__txt {
+								font-weight: bold;
+								color: #fff;
+								line-height: 1;
+								@include sp {
+									font-size: vw_sp(36);
+								}
+								@include tab-pc {
+									font-size: vw_tab(25);
+								}
+							}
+							&:hover {
+								@include tab-pc {
+									transform: translate(vw_tab(5),vw_tab(5));
+									filter: drop-shadow(vw_tab(0) vw_tab(0) vw_tab(5) rgba(0,0,0,0.4));
+								}
+							}
+						}
+					}
+				}
+			}
+			&--trueidentity {
+				.books-list-element-image {
+					@include sp {
+						margin-bottom: vw_sp(80);
+					}
+				}
+				.books-details {
+					.books-release {
+						@include sp {
+							top: vw_sp(-60);
+						}
+						.books-release-circle {
+							.books-release-read {
+								.books-release-read-core {
+									&__day {
+										line-height: 1;
+										font-weight: bold;
+										text-align: center;
+										font-family: $font-futura_pt;
+										@include sp {
+											font-size: vw_sp(82);
+											margin-bottom: vw_sp(5);
+										}
+										@include tab-pc {
+											font-size: vw_tab(82);
+											margin-bottom: vw_tab(3);
+										}
+									}
+									&__txt {
+										line-height: 1;
+										font-weight: bold;
+										text-align: center;
+										@include sp {
+											font-size: vw_sp(55);
+										}
+										@include tab-pc {
+											font-size: vw_tab(55);
+										}
+									}
+								}
+							}
+						}
+					}
+				}
+			}
+			&--branding {
+				background-size: cover;
+				@include sp {
+					background-image: url(../../img/top/books/branding/book_branding_bk_sp.jpg);
+				}
+				@include tab-pc {
+					background-image: url(../../img/top/books/branding/book_branding_bk_pc.jpg);
+				}
+				.books-list-element-title {
+					h2 {
+						color: #fff;
+					}
+				}
+				.books-list-element-image {
+					@include sp {
+						margin-bottom: vw_sp(50);
+					}
+				}
+				.books-details {
+					.books-release {
+						@include sp {
+							top: vw_sp(-40);
+						}
+						.books-release-circle {
+							.books-release-read {
+								.books-release-read-core {
+									&__day {
+										line-height: 1;
+										font-weight: bold;
+										text-align: center;
+										font-family: $font-futura_pt;
+										color: #fff;
+										@include sp {
+											font-size: vw_sp(42);
+											margin-bottom: vw_sp(5);
+										}
+										@include tab-pc {
+											font-size: vw_tab(42);
+											margin-bottom: vw_tab(3);
+										}
+									}
+									&__txt {
+										line-height: 1;
+										font-weight: bold;
+										text-align: center;
+										color: #fff;
+										@include sp {
+											font-size: vw_sp(72);
+										}
+										@include tab-pc {
+											font-size: vw_tab(72);
+										}
+									}
+								}
+							}
+						}
+					}
+					.books-read {
+						.books-read-title {
+							h3 {
+								color: #fff;
+							}
+						}
+						.books-read-list {
+							.books-read-list-element {
+								p {
+									color: #fff;
+								}
+							}
+						}
+					}
+				}
+			}
+		}
+		.slide-arrow {
+			top: 50%;
+			transform: translateY(-50%);
+			transition: 0.3s;
+			@include sp {
+				width: vw_sp(75);
+				height: vw_sp(75);
+			}
+			@include tab-pc {
+				width: vw_tab(50);
+				height: vw_tab(50);
+			}
+			.triangle {
+				background-color: #000;
+				@include sp {
+					width: vw_sp(11);
+					height: vw_sp(13);
+				}
+				@include tab-pc {
+					width: vw_tab(8);
+					height: vw_tab(9);
+				}
+				span {
+					background-color: #fff;
+				}
+			}
+			&--prev {
+				@include sp {
+					left: vw_sp(20);
+				}
+				@include tab-pc {
+					left: vw_tab(60);
+				}
+			}
+			&--next {
+				@include sp {
+					right: vw_sp(20);
+				}
+				@include tab-pc {
+					right: vw_tab(60);
+				}
+			}
+			&:hover {
+				@include tab-pc {
+					transform: translateY(-50%)scale(1.2);
+				}
+			}
+		}
+		&.slide0 {
+			.slide-arrow {
+				border-color: #000;
+			}
+		}
+		&.slide1 {
+			.slide-arrow {
+				border-color: #fff;
+			}
+		}
+	}
+}
+.reader {
+	background-color: #fdc030;
+	position: relative;
+	z-index: 2;
+	@include sp {
+		padding: vw_sp(150) 0 vw_sp(100);
+	}
+	@include tab-pc {
+		padding: vw_tab(60) 0;
+	}
+	.reader-title {
+		position: relative;
+		@include sp {
+			padding-bottom: vw_sp(30);
+			margin-bottom: vw_sp(30);
+		}
+		@include tab-pc {
+			padding-bottom: vw_tab(20);
+			margin-bottom: vw_tab(20);
+		}
+		h2 {
+			line-height: 1;
+			text-align: center;
+			font-weight: bold;
+			font-feature-settings: 'palt';
+			@include sp {
+				font-size: vw_sp(40);
+			}
+			@include tab-pc {
+				font-size: vw_tab(30);
+			}
+		}
+		&::after {
+			content: '';
+			display: block;
+			position: absolute;
+			bottom: 0;
+			left: 50%;
+			transform: translateX(-50%);
+			background-color: #000;
+			@include sp {
+				height: vw_sp(2);
+				width: vw_sp(500);
+			}
+			@include tab-pc {
+				height: vw_tab(1);
+				width: vw_tab(500);
+			}
+		}
+	}
+	.reader-read {
+		@include sp {
+			margin-bottom: vw_sp(40);
+		}
+		@include tab-pc {
+			margin-bottom: vw_tab(50);
+		}
+		p {
+			text-align: center;
+			font-family: $font-yumincho;
+			@include sp {
+				line-height: 1.8;
+				font-size: vw_sp(28);
+			}
+			@include tab-pc {
+				line-height: 1.6;
+				font-size: vw_tab(22);
+			}
+		}
+	}
+	.bannerlist {
+		margin: 0 auto;
+		position: relative;
+		z-index: 2;
+		@include sp {
+			width: vw_sp(653);
+			margin-bottom: vw_sp(30);
+		}
+		@include tab-pc {
+			display: flex;
+			flex-wrap: nowrap;
+			justify-content: space-between;
+			width: vw_tab(1200);
+			margin-bottom: vw_tab(20);
+		}
+		.bannerlist-element {
+			will-change: filter;
+			transition: 0.3s;
+			overflow: hidden;
+			@include sp {
+				width: 100%;
+				height: vw_sp(86);
+				filter: drop-shadow(vw_sp(5) vw_sp(5) vw_sp(5) rgba(0,0,0,0.6));
+			}
+			@include tab-pc {
+				width: vw_tab(593);
+				height: vw_tab(78);
+				filter: drop-shadow(vw_tab(5) vw_tab(5) vw_tab(5) rgba(0,0,0,0.6));
+			}
+			.bannerlist-btn {
+				background-color: #fff;
+				display: flex;
+				flex-wrap: nowrap;
+				align-items: center;
+				overflow: hidden;
+				width: 100%;
+				height: 100%;
+				@include sp {
+					border-radius: vw_sp(10);
+					padding-right: vw_sp(20);
+				}
+				@include tab-pc {
+					border-radius: vw_tab(10);
+					padding-right: vw_tab(15);
+				}
+				&__icon {
+					display: grid;
+					place-items: center;
+					@include sp {
+						width: vw_sp(120);
+					}
+					@include tab-pc {
+						width: vw_tab(90);
+					}
+				}
+				&__title {
+					@include sp {
+						width: calc( 100% - (vw_sp(120) + vw_sp(125)) );//100% - (icon横幅 + 矢印横幅)
+					}
+					@include tab-pc {
+						width: calc( 100% - (vw_tab(90) + vw_tab(85)) );//100% - (icon横幅 + 矢印横幅)
+					}
+					p {
+						text-align: center;
+						font-family: $font-yumincho;
+						font-feature-settings: 'palt';
+						line-height: 1;
+						@include sp {
+							font-size: vw_sp(30);
+						}
+						@include tab-pc {
+							font-size: vw_tab(28);
+						}
+						span {
+							font-size: 0.78em;
+						}
+					}
+				}
+				.arrowicon {
+					@include sp {
+						width: vw_sp(125);
+					}
+					@include tab-pc {
+						width: vw_tab(85);
+					}
+					&__circle {
+						position: relative;
+						background-color: #fff;
+						z-index: 2;
+					}
+					&__arrow {
+						z-index: 2;
+					}
+					&::after {
+						content: '';
+						display: block;
+						position: absolute;
+						background-color: #000;
+						z-index: 0;
+						top: 50%;
+						transform: translateY(-50%)rotate(40deg);
+						z-index: 1;
+						transform-origin: center left;
+						transition: 0.3s;
+						height: 100%;
+						@include sp {
+							width: vw_sp(100);
+							right: vw_sp(-65);
+						}
+						@include tab-pc {
+							width: vw_tab(100);
+							right: vw_tab(-75);
+						}
+					}
+				}
+				&:hover {
+					.arrowicon {
+						&::after {
+							@include tab-pc {
+								transform: translateY(-50%)rotate(40deg)scale(1.2);
+							}
+						}
+					}
+				}
+			}
+			&--01 {
+				.bannerlist-btn {
+					&__icon {
+						figure {
+							@include sp {
+								width: vw_sp(39);
+							}
+							@include tab-pc {
+								width: vw_tab(35);
+							}
+						}
+					}
+				}
+			}
+			&--02 {
+				.bannerlist-btn {
+					&__icon {
+						figure {
+							@include sp {
+								width: vw_sp(49);
+							}
+							@include tab-pc {
+								width: vw_tab(45);
+							}
+						}
+					}
+				}
+			}
+			&:hover {
+				@include tab-pc {
+					transform: translate(vw_tab(3),vw_tab(3));
+					filter: drop-shadow(vw_tab(1) vw_tab(1) vw_tab(2) rgba(0,0,0,0.6));
+				}
+			}
+			&:not(:last-of-type) {
+				@include sp {
+					margin-bottom: vw_sp(30);
+				}
+			}
+		}
+	}
+	&::after {
+		content: '';
+		display: block;
+		position: absolute;
+		left: 50%;
+		transform: translateX(-50%);
+		border-radius: 50%;
+		background-color: rgba(0, 0, 0, 0.1);
+		z-index: 0;
+		pointer-events: none;
+		@include sp {
+			width: vw_sp(1500);
+			height: vw_sp(1500);
+			top: vw_sp(-1480);
+		}
+		@include tab-pc {
+			width: vw_tab(1155);
+			height: vw_tab(1155);
+			top: vw_tab(-1000);
+		}
+	}
+}
+
+@keyframes mv_bk {
+	0% {
+		filter: grayscale(1);
+	}
+	100% {
+		filter: grayscale(0);
+	}
+}
+@keyframes mv_ring {
+	0% {
+		opacity: 0;
+		transform: translate(-50%,-50%)scale(0,0);
+	}
+	100% {
+		opacity: 1;
+		transform: translate(-50%,-50%)scale(1,1);
+	}
+}
+@keyframes mv_maintitle_pc01 {
+	0% {
+		color: #fdc030;
+		top: vw_tab(290);
+		left: vw_tab(495);
+	}
+	100% {
+		color: #fff;
+		top: vw_tab(550);
+		left: vw_tab(24);
+	}
+}
+@keyframes mv_maintitle_pc02 {
+	0% {
+		color: #fdc030;
+		top: vw_tab(290);
+		left: vw_tab(605);
+	}
+	100% {
+		color: #fff;
+		top: vw_tab(550);
+		left: vw_tab(135);
+	}
+}
+@keyframes mv_maintitle_pc03 {
+	0% {
+		color: #fdc030;
+		top: vw_tab(290);
+		left: vw_tab(695);
+	}
+	100% {
+		color: #fff;
+		top: vw_tab(550);
+		left: vw_tab(225);
+	}
+}
+@keyframes mv_maintitle_pc04 {
+	0% {
+		color: #fdc030;
+		top: vw_tab(290);
+		left: vw_tab(740);
+	}
+	100% {
+		color: #fff;
+		top: vw_tab(550);
+		left: vw_tab(270);
+	}
+}
+@keyframes mv_maintitle_pc05 {
+	0% {
+		color: #fdc030;
+		top: vw_tab(290);
+		left: vw_tab(830);
+	}
+	100% {
+		color: #fff;
+		top: vw_tab(550);
+		left: vw_tab(360);
+	}
+}
+@keyframes mv_maintitle_pc06 {
+	0% {
+		color: #fdc030;
+		top: vw_tab(400);
+		left: vw_tab(260);
+	}
+	100% {
+		color: #fff;
+		top: vw_tab(655);
+		left: vw_tab(24);
+	}
+}
+@keyframes mv_maintitle_pc07 {
+	0% {
+		color: #fdc030;
+		top: vw_tab(400);
+		left: vw_tab(350);
+	}
+	100% {
+		color: #fff;
+		top: vw_tab(655);
+		left: vw_tab(125);
+	}
+}
+@keyframes mv_maintitle_pc08 {
+	0% {
+		color: #fdc030;
+		top: vw_tab(400);
+		left: vw_tab(440);
+	}
+	100% {
+		color: #fff;
+		top: vw_tab(655);
+		left: vw_tab(230);
+	}
+}
+@keyframes mv_maintitle_pc09 {
+	0% {
+		color: #fdc030;
+		top: vw_tab(400);
+		left: vw_tab(545);
+	}
+	100% {
+		color: #fff;
+		top: vw_tab(655);
+		left: vw_tab(330);
+	}
+}
+@keyframes mv_maintitle_pc10 {
+	0% {
+		color: #fdc030;
+		top: vw_tab(400);
+		left: vw_tab(650);
+	}
+	100% {
+		color: #fff;
+		top: vw_tab(655);
+		left: vw_tab(430);
+}
+}
+@keyframes mv_maintitle_pc11 {
+	0% {
+		color: #fdc030;
+		top: vw_tab(400);
+		left: vw_tab(740);
+	}
+	100% {
+		color: #fff;
+		top: vw_tab(655);
+		left: vw_tab(525);
+}
+}
+@keyframes mv_maintitle_pc12 {
+	0% {
+		color: #fdc030;
+		top: vw_tab(400);
+		left: vw_tab(850);
+	}
+	100% {
+		color: #fff;
+		top: vw_tab(655);
+		left: vw_tab(630);
+}
+}
+@keyframes mv_maintitle_pc13 {
+	0% {
+		color: #fdc030;
+		top: vw_tab(400);
+		left: vw_tab(940);
+	}
+	100% {
+		color: #fff;
+		top: vw_tab(655);
+		left: vw_tab(720);
+}
+}
+@keyframes mv_maintitle_pc14 {
+	0% {
+		color: #fdc030;
+		top: vw_tab(400);
+		left: vw_tab(1040);
+	}
+	100% {
+		color: #fff;
+		top: vw_tab(655);
+		left: vw_tab(830);
+}
+}
+@keyframes mv_maintitle_pc15 {
+	0% {
+		color: #fdc030;
+		top: vw_tab(400);
+		left: vw_tab(1130);
+	}
+	100% {
+		color: #fff;
+		top: vw_tab(655);
+		left: vw_tab(910);
+}
+}
+@keyframes mv_maintitle_sp01 {
+	0% {
+		color: #fdc030;
+		top: vw_sp(545);
+		left: vw_sp(220);
+	}
+	100% {
+		color: #fff;
+		top: vw_sp(1060);
+		left: vw_sp(25);
+	}
+}
+@keyframes mv_maintitle_sp02 {
+	0% {
+		color: #fdc030;
+		top: vw_sp(545);
+		left: vw_sp(310);
+		}
+	100% {
+		color: #fff;
+		top: vw_sp(1060);
+		left: vw_sp(110);
+	}
+}
+@keyframes mv_maintitle_sp03 {
+	0% {
+		color: #fdc030;
+		top: vw_sp(545);
+		left: vw_sp(392);
+	}
+	100% {
+		color: #fff;
+		top: vw_sp(1060);
+		left: vw_sp(195);
+	}
+}
+@keyframes mv_maintitle_sp04 {
+	0% {
+		color: #fdc030;
+		top: vw_sp(545);
+		left: vw_sp(425);
+	}
+	100% {
+		color: #fff;
+		top: vw_sp(1060);
+		left: vw_sp(230);
+	}
+}
+@keyframes mv_maintitle_sp05 {
+	0% {
+		color: #fdc030;
+		top: vw_sp(545);
+		left: vw_sp(500);
+	}
+	100% {
+		color: #fff;
+		top: vw_sp(1060);
+		left: vw_sp(305);
+	}
+}
+@keyframes mv_maintitle_sp06 {
+	0% {
+		color: #fdc030;
+		top: vw_sp(650);
+		left: vw_sp(40);
+	}
+	100% {
+		color: #fff;
+		top: vw_sp(1155);
+		left: vw_sp(25);
+	}
+}
+@keyframes mv_maintitle_sp07 {
+	0% {
+		color: #fdc030;
+		top: vw_sp(650);
+		left: vw_sp(120);
+	}
+	100% {
+		color: #fff;
+		top: vw_sp(1155);
+		left: vw_sp(105);
+	}
+}
+@keyframes mv_maintitle_sp08 {
+	0% {
+		color: #fdc030;
+		top: vw_sp(650);
+		left: vw_sp(200);
+	}
+	100% {
+		color: #fff;
+		top: vw_sp(1155);
+		left: vw_sp(190);
+	}
+}
+@keyframes mv_maintitle_sp09 {
+	0% {
+		color: #fdc030;
+		top: vw_sp(650);
+		left: vw_sp(285);
+	}
+	100% {
+		color: #fff;
+		top: vw_sp(1155);
+		left: vw_sp(280);
+	}
+}
+@keyframes mv_maintitle_sp10 {
+	0% {
+		color: #fdc030;
+		top: vw_sp(650);
+		left: vw_sp(370);
+	}
+	100% {
+		color: #fff;
+		top: vw_sp(1155);
+		left: vw_sp(370);
+	}
+}
+@keyframes mv_maintitle_sp11 {
+	0% {
+		color: #fdc030;
+		top: vw_sp(650);
+		left: vw_sp(440);
+	}
+	100% {
+		color: #fff;
+		top: vw_sp(1155);
+		left: vw_sp(445);
+	}
+}
+@keyframes mv_maintitle_sp12 {
+	0% {
+		color: #fdc030;
+		top: vw_sp(650);
+		left: vw_sp(525);
+	}
+	100% {
+		color: #fff;
+		top: vw_sp(1155);
+		left: vw_sp(530);
+	}
+}
+@keyframes mv_maintitle_sp13 {
+	0% {
+		color: #fdc030;
+		top: vw_sp(650);
+		left: vw_sp(595);
+	}
+	100% {
+		color: #fff;
+		top: vw_sp(1155);
+		left: vw_sp(595);
+	}
+}
+@keyframes mv_maintitle_sp14 {
+	0% {
+		color: #fdc030;
+		top: vw_sp(650);
+		left: vw_sp(680);
+	}
+	100% {
+		color: #fff;
+		top: vw_sp(1155);
+		left: vw_sp(680);
+	}
+}
+@keyframes mv_maintitle_sp15 {
+	0% {
+		color: #fdc030;
+		top: vw_sp(650);
+		left: vw_sp(750);
+	}
+	100% {
+		color: #fff;
+		top: vw_sp(1155);
+		left: vw_sp(755);
+	}
+}
+@keyframes decision_ke_pc {
+	0% {
+		top: vw_tab(300);
+		left: vw_tab(120);
+		width: vw_tab(237);
+		opacity: 0.3;
+	}
+	50% {
+		top: vw_tab(381);
+		left: vw_tab(181);
+		width: vw_tab(86);
+		opacity: 1;
+	}
+	100% {
+		top: vw_tab(381);
+		left: vw_tab(181);
+		width: vw_tab(86);
+		opacity: 0;
+	}
+}
+@keyframes decision_ke_sp {
+	0% {
+		width: vw_sp(159);
+		top: vw_sp(20);
+		left: vw_sp(250);
+		opacity: 0.3;
+	}
+	50% {
+		width: vw_sp(86);
+		top: vw_sp(88);
+		left: vw_sp(262);
+		opacity: 1;
+	}
+	100% {
+		width: vw_sp(86);
+		top: vw_sp(88);
+		left: vw_sp(262);
+		opacity: 0;
+	}
+}
+@keyframes decision_tsu_pc {
+	0% {
+		top: vw_tab(270);
+		left: vw_tab(350);
+		width: vw_tab(123);
+		transform: rotate(0deg);
+		opacity: 0.3;
+	}
+	50% {
+		top: vw_tab(359);
+		left: vw_tab(295);
+		width: vw_tab(50);
+		transform: rotate(-12deg);
+		opacity: 1;
+	}
+	100% {
+		top: vw_tab(359);
+		left: vw_tab(295);
+		width: vw_tab(50);
+		transform: rotate(-12deg);
+		opacity: 0;
+	}
+}
+@keyframes decision_tsu_sp {
+	0% {
+		top: 0;
+		left: vw_sp(400);
+		width: vw_sp(82);
+		transform: rotate(0deg);
+		opacity: 0.3;
+	}
+	50% {
+		width: vw_sp(50);
+		top: vw_sp(64);
+		left: vw_sp(374);
+		transform: rotate(-12deg);
+		opacity: 1;
+	}
+	100% {
+		width: vw_sp(50);
+		top: vw_sp(64);
+		left: vw_sp(374);
+		transform: rotate(-12deg);
+		opacity: 0;
+	}
+}
+@keyframes decision_da_pc {
+	0% {
+		top: vw_tab(420);
+		left: vw_tab(200);
+		width: vw_tab(254);
+		opacity: 0.3;
+	}
+	50% {
+		top: vw_tab(346);
+		left: vw_tab(365);
+		width: vw_tab(105);
+		opacity: 1;
+	}
+	100% {
+		top: vw_tab(346);
+		left: vw_tab(365);
+		width: vw_tab(105);
+		opacity: 0;
+	}
+}
+@keyframes decision_da_sp {
+	0% {
+		top: vw_sp(100);
+		left: vw_sp(300);
+		width: vw_sp(170);
+		opacity: 0.3;
+	}
+	50% {
+		top: vw_sp(50);
+		left: vw_sp(444);
+		width: vw_sp(105);
+		opacity: 1;
+	}
+	100% {
+		top: vw_sp(50);
+		left: vw_sp(444);
+		width: vw_sp(105);
+		opacity: 0;
+	}
+}
+@keyframes decision_n_pc {
+	0% {
+		top: vw_tab(390);
+		left: vw_tab(420);
+		width: vw_tab(115);
+		transform: rotate(45deg);
+		opacity: 0.3;
+	}
+	50% {
+		top: vw_tab(390);
+		top: vw_tab(400);
+		left: vw_tab(382);
+		width: vw_tab(47);
+		transform: rotate(0deg);
+		opacity: 1;
+	}
+	100% {
+		top: vw_tab(390);
+		top: vw_tab(400);
+		left: vw_tab(382);
+		width: vw_tab(47);
+		transform: rotate(0deg);
+		opacity: 0;
+	}
+}
+@keyframes decision_n_sp {
+	0% {
+		top: vw_sp(80);
+		left: vw_sp(460);
+		width: vw_sp(77);
+		transform: rotate(45deg);
+		opacity: 0.3;
+	}
+	50% {
+		top: vw_sp(106);
+		left: vw_sp(460);
+		width: vw_sp(47);
+		transform: rotate(0deg);
+		opacity: 1;
+	}
+	100% {
+		top: vw_sp(106);
+		left: vw_sp(460);
+		width: vw_sp(47);
+		transform: rotate(0deg);
+		opacity: 0;
+	}
+}

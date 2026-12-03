@@ -1,0 +1,177 @@
+@use "../../global" as *;
+
+// リンク矢印
+.linkbtn {
+    .arrowicon {
+        position: relative;
+        @include sp {
+            width: vw_sp(125);
+        }
+        @include tab-pc {
+            width: vw_tab(85);
+        }
+        &__circle {
+            border-style: solid;
+            border-color: #000;
+            border-radius: 50%;
+            margin-left: auto;
+            transition: 0.3s;
+            @include sp {
+                width: vw_sp(76);
+                height: vw_sp(76);
+                border-width: vw_sp(2);
+            }
+            @include tab-pc {
+                width: vw_tab(51);
+                height: vw_tab(51);
+                border-width: vw_tab(1);
+            }
+        }
+        &__arrow {
+            background-color: #000;
+            position: absolute;
+            left: 0;
+            top: 50%;
+            transform: translateY(-50%);
+            transition: 0.3s;
+            @include sp {
+                width: vw_sp(87);
+                height: vw_sp(2);
+            }
+            @include tab-pc {
+                width: vw_tab(58);
+                height: vw_tab(1);
+            }
+            &:after {
+                content: '';
+                display: block;
+                background-color: #000;
+                transform-origin: right center;
+                transform: rotate(45deg);
+                position: absolute;
+                right: 0;
+                top: 0;
+                @include sp {
+                    height: vw_sp(2);
+                    width: vw_sp(16);
+                }
+                @include tab-pc {
+                    height: vw_tab(1);
+                    width: vw_tab(8);
+                }
+            }
+        }
+        &--white {
+            .arrowicon__circle {
+                border-color: #fff;
+            }
+            .arrowicon__arrow {
+                background-color: #fff;
+                &::after {
+                    background-color: #fff;
+                }
+            }
+        }
+    }
+    &:hover {
+        .arrowicon {
+            &__circle {
+                @include tab-pc {
+                    transform: scale(1.2);
+                }
+            }
+            &__arrow {
+                @include tab-pc {
+                    transform: translateX(vw_tab(10)); 
+                }
+            }
+        }
+    }
+}
+
+// スライドページ送り
+.slide-arrow {
+    position: absolute;
+    display: grid;
+    place-items: center;
+    border-style: solid;
+    border-radius: 50%;
+    z-index: 10;
+    transition: 0.3s;
+    transform-origin: center;
+    border-color: #000;
+    @include sp {
+        // width: vw_sp(75);
+        // height: vw_sp(75);
+        border-width: vw_sp(2);
+        // top: vw_sp(160);
+    }
+    @include tab-pc {
+        // width: vw_tab(50);
+        // height: vw_tab(50);
+        border-width: vw_tab(1);
+        // top: vw_tab(-110);
+    }
+    .triangle {
+        display: grid;
+        place-items: center;
+        position: relative;
+        background-color: #000;
+        @include sp {
+            // width: vw_sp(11);
+            // height: vw_sp(13);
+        }
+        @include tab-pc {
+            // width: vw_tab(8);
+            // height: vw_tab(9);
+        }
+        span {
+            content: '';
+            display: block;
+            transition: 0.3s;
+            background-color: #dddddd;
+            @include sp {
+                width: calc(100% - vw_sp(4));//100% - 線の太さ
+                height: calc(100% - vw_sp(4));//100% - 線の太さ
+            }
+            @include tab-pc {
+                width: calc(100% - vw_tab(2));//100% - 線の太さ
+                height: calc(100% - vw_tab(2));//100% - 線の太さ
+            }
+        }
+    }
+    &--prev {
+        @include sp {
+            // left: vw_sp(30);
+        }
+        @include tab-pc {
+            // right: vw_tab(140);
+        }
+        .triangle {
+            clip-path: polygon(100% 0, 100% 100%, 0 50%);
+            span {
+                clip-path: polygon(100% 0, 100% 100%, 0 50%);
+            }
+        }
+    }
+    &--next {
+        @include sp {
+            // right: vw_sp(30);
+        }
+        @include tab-pc {
+            // right: vw_tab(70);
+        }
+        .triangle {
+            clip-path: polygon(0 1%, 0% 100%, 100% 50%);
+            span {
+                clip-path: polygon(0 1%, 0% 100%, 100% 50%);
+            }
+        }
+    }
+    &:hover {
+        cursor: pointer;
+        @include tab-pc {
+            transform: scale(1.2);
+        }
+    }
+}
