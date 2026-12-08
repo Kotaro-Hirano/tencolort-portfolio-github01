@@ -1,0 +1,96 @@
+@use "../global" as *;
+
+.animated {
+  animation-duration: 1s;
+  animation-fill-mode: both;
+}
+.animated.hinge {
+  animation-duration: 2s;
+}
+
+@keyframes fadein {
+	0% {
+		opacity: 0;
+	}
+	100% {
+		opacity: 1;
+	}
+}
+@keyframes rotate {
+	0% {
+		transform: rotate(0deg);
+	}
+	100% {
+		transform: rotate(360deg);
+	}
+}
+@keyframes rotatereverse {
+	0% {
+		transform: rotate(0deg);
+	}
+	100% {
+		transform: rotate(-360deg);
+	}
+}
+@keyframes letter_open_pc {
+	0% {
+		transform: scale(1,0.98);
+	}
+	100% {
+		transform: scale(1,-0.5);
+	}
+}
+@keyframes letter_open_shadow_pc {
+	0% {
+		transform: scale(1,1.02);
+		opacity: 1;
+	}
+	20% {
+		transform: scale(1,1.05);
+		opacity: 0.5;
+	}
+	100% {
+		transform: scale(1,0.2);
+		opacity: 0.2;
+	}
+}
+@keyframes letter_open_sp {
+	0% {
+		transform: scale(1,1);
+	}
+	100% {
+		transform: scale(1,-0.5);
+	}
+}
+@keyframes letter_open_shadow_sp {
+	0% {
+		transform: scale(1,1);
+		opacity: 1;
+	}
+	20% {
+		transform: scale(1,1.05);
+		opacity: 0.5;
+	}
+	100% {
+		transform: scale(1,0.2);
+		opacity: 0.2;
+	}
+}
+//波紋
+@keyframes ripples1 {
+	0% {
+		opacity: 0;
+		transform: scale(0);
+	}
+	50% {
+		opacity: 1;
+	}
+	70% {
+		opacity: 0;
+		transform: scale(1);
+	}
+	100% {
+		opacity: 0;
+		transform: scale(1);
+	}
+}

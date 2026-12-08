@@ -1,0 +1,58 @@
+@charset "utf-8";
+
+//フォント
+$font-yugo:"Yu Gothic", "游ゴシック", YuGothic, "游ゴシック体", "ヒラギノ角ゴ Pro W3", "メイリオ", sans-serif;
+$font-yumincho:"游明朝体", "Yu Mincho", YuMincho, fot-udmincho-pr6n, "ヒラギノ明朝 Pro", "Hiragino Mincho Pro", "MS P明朝", "MS PMincho", serif;
+$font-udshingo: "a-otf-ud-shin-go-pr6n", sans-serif;
+$font-futura_pt: "futura-pt", sans-serif;
+$font-futura_pt_bold: "futura-pt-bold", sans-serif;
+$font-futura_pt_cond: "futura-pt-condensed", sans-serif;
+
+//配色
+$color-base: #231815;
+
+//デザイン横幅（サイズをvwに変換するための数字でデザインの横幅を入力）
+$size_pc: 1400;//PC用デザイン横幅(px)
+$size_sp: 800;//SP用デザイン横幅(px)
+
+//サイズ用関数
+//$pixelsVw:サイズ
+//$baseWidth:ベースとなる画面横幅
+
+@function vw($pixelsVw,$baseWidth) {
+  @return calc($pixelsVw / $baseWidth * 100vw);
+}
+
+//スマホ用（スマホデザインの実寸を入力/縦横比を維持する）
+@function vw_sp($pixelsVw) {
+  @return calc($pixelsVw / $size_sp * 100vw);
+}
+
+//タブレット用（PCデザインの実寸を入力/PCおよびタブレットにおいて縦横比を維持する）
+@function vw_tab($pixelsVw) {
+  @return calc($pixelsVw / $size_pc * 100vw);
+}
+
+//PC用（PCデザインの実寸を入力/PCでは入力サイズで固定し、タブレットでは縦横比を維持）
+@function vw_pc($pixelsVw) {
+  @return min(calc($pixelsVw / $size_pc * 100vw), $pixelsVw * 1px);
+}
+
+//PCマイナスの値用（PCデザインの実寸を入力/PCでは入力サイズで固定し、タブレットでは縦横比を維持）
+@function vw_pc-($pixelsVw) {
+	@return max(calc($pixelsVw / $size_pc * 100vw), $pixelsVw * 1px);
+}
+
+//SAMPLE
+//font-size: vw(30,400);
+//height: calc(100vh - #{vw(88,400)});
+
+//SAMPLE
+//font-size: vw(30,400);
+//height: calc(100vh - #{vw(88,400)});
+
+//remベースの場合
+//@function rem($pixelsVw) {
+//  @return min(calc($pixelsVw / 1260 * 100vw), $pixelsVw * 1px);
+//}
+

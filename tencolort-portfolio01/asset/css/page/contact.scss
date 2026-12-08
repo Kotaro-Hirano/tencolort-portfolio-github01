@@ -1,0 +1,822 @@
+@use "../global" as *;
+
+.mainnav {
+	.mainmenu {
+		.mainmenu-element {
+			&--contact {
+				a {
+					pointer-events: none;
+					.jp {
+						color: #fdc030;
+					}
+					.en {
+						color: #fdc030;
+					}
+				}
+			}
+		}
+
+	}
+}
+.fixbanner-project {
+	visibility: hidden;
+}
+footer {
+	.footer-menuline {
+		.footer-menuline-banner {
+			@include sp {
+				display: none;
+			}
+			@include tab-pc {
+				visibility: hidden;
+			}
+		}
+	}
+}
+body {
+	.common-mv {
+		@include sp {
+			background-image: url(../../img/contact/mv_sp.jpg);
+		}
+		@include tab-pc {
+			background-image: url(../../img/contact/mv_pc.jpg);
+		}
+	}
+	&.contact {
+		.intro {
+			@include sp {
+				padding: vw_sp(60) 0 vw_sp(120);
+			}
+			@include tab-pc {
+				display: flex;
+				flex-wrap: nowrap;
+				padding: vw_tab(50) 0 vw_tab(100);
+			}
+			.readline {
+				@include sp {
+					margin: 0 auto vw_sp(60);
+					width: vw_sp(600);
+				}
+				@include tab-pc {
+					order: 2;
+					width: calc(100% - vw_tab(610));//100% - imgline横幅
+					padding-left: vw_tab(100);
+				}
+				.titleline {
+					@include sp {
+						margin-bottom: vw_sp(60);
+					}
+					@include tab-pc {
+						margin-bottom: vw_tab(50);
+					}
+					h2 {
+						font-family: $font-yumincho;
+						@include sp {
+							line-height: 1.1;
+							font-size: vw_sp(94);
+						}
+						@include tab-pc {
+							line-height: 1.2;
+							font-size: vw_tab(94);
+						}
+						span {
+							color: #957b67;
+						}
+					}
+				}
+				.txtline {
+					p {
+						font-family: $font-yumincho;
+						white-space: nowrap;
+						@include sp {
+							line-height: 2;
+							font-size: vw_sp(28);
+						}
+						@include tab-pc {
+							line-height: 2;
+							font-size: vw_tab(25);
+						}
+						span {
+							color: #957b67;
+						}
+					}
+				}
+			}
+			.imgline {
+				@include sp {
+					margin: 0 auto;
+					width: vw_sp(600);
+				}
+				@include tab-pc {
+					order: 1;
+					width: vw_tab(610);
+				}
+				figure {
+					width: 100%;
+				}
+			}
+		}
+		.programs {
+			position: relative;
+			width: 100%;
+			@include sp {
+				padding-bottom: vw_sp(150);
+			}
+			@include tab-pc {
+				padding-bottom: vw_tab(80);
+			}
+			.programs-title {
+				h3 {
+					font-family: $font-yumincho;
+					text-align: center;
+					@include sp {
+						line-height: 1.4;
+						font-size: vw_sp(28);
+						margin-bottom: vw_sp(50);
+					}
+					@include tab-pc {
+						line-height: 1.4;
+						font-size: vw_tab(25);
+						margin-bottom: vw_tab(60);
+					}
+				}
+			}
+			.programsimage {
+				@include sp {
+					width: vw_sp(340);
+					margin: 0 auto vw_sp(40);
+					box-shadow: vw_sp(6) vw_sp(6) vw_sp(11) 0 rgba(0, 0, 0, 0.2);
+				}
+				@include tab-pc {
+					position: absolute;
+					left: 50%;
+					top: 50%;
+					transform: translate(-50%,-50%);
+					width: vw_tab(340);
+					box-shadow: vw_tab(6) vw_tab(6) vw_tab(11) 0 rgba(0, 0, 0, 0.2);
+				}
+				figure {
+					width: 100%;
+				}
+			}
+			.programslist {
+				margin: 0 auto;
+				display: flex;
+				flex-wrap: wrap;
+				@include sp {
+					width: vw_sp(672);
+				}
+				@include tab-pc {
+					width: vw_tab(1200);
+				}
+				.programslist-line {
+					width: 50%;
+					.programslist-element {
+						@include sp {
+							width: vw_sp(315);
+						}
+						@include tab-pc {
+							width: vw_tab(360);
+						}
+						.programslist-banner {
+							display: flex;
+							flex-wrap: nowrap;
+							align-items: center;
+							margin: 0 auto;
+							position: relative;
+							@include sp {
+								width: 100%;
+								height: vw_sp(117);
+								margin-bottom: vw_sp(20);
+							}
+							@include tab-pc {
+								width: vw_tab(315);
+								height: vw_tab(117);
+								margin-bottom: vw_tab(20);
+							}
+							.programslist-banner-icon {
+								@include sp {
+									width: vw_sp(110);
+								}
+								@include tab-pc {
+									width: vw_tab(85);
+								}
+								figure {
+									margin: 0 auto;
+								}
+							}
+							.programslist-banner-title {
+								@include sp {
+									width: calc(100% - vw_sp(110));//100% - icon横幅
+								}
+								@include tab-pc {
+									width: calc(100% - vw_tab(85));//100% - icon横幅
+								}
+								p {
+									font-family: $font-futura_pt;
+									color: #fff;
+									text-align: center;
+									font-weight: bold;
+									white-space: nowrap;
+									@include sp {
+										line-height: 1.2;
+										font-size: vw_sp(32);
+									}
+									@include tab-pc {
+										line-height: 1;
+										font-size: vw_tab(35);
+									}
+								}
+							}
+							&::after {
+								@include tab-pc {
+									content: '';
+									display: block;
+									position: absolute;
+									top: 50%;
+									transform: translateY(-50%);
+									height: vw_tab(2);
+									width: vw_tab(70);
+								}
+							}
+							&::before {
+								@include tab-pc {
+									content: '';
+									display: block;
+									position: absolute;
+									top: 50%;
+									height: vw_tab(2);
+									width: vw_tab(80);
+								}
+							}
+						}
+						.programslist-read {
+							p {
+								text-align: center;
+								white-space: nowrap;
+								font-weight: bold;
+								@include sp {
+									line-height: 1.4;
+									font-size: vw_sp(26);
+								}
+								@include tab-pc {
+									line-height: 1;
+									font-size: vw_tab(22);
+								}
+							}
+						}
+						&--01 {
+							.programslist-banner {
+								background-color: #0b6e88;
+								.programslist-banner-icon {
+									figure {
+										@include sp {
+											width: vw_sp(53);
+										}
+										@include tab-pc {
+											width: vw_tab(53);
+										}
+									}
+								}
+								&::after {
+									@include tab-pc {
+										background-color: #0b6e88;
+										left: calc(100% + vw_tab(20));
+									}
+								}
+								&::before {
+									@include tab-pc {
+										background-color: #0b6e88;
+										left: calc( 100% + (vw_tab(20) + vw_tab(70)) );
+										transform: translateY(-50%)rotate(30deg);
+										transform-origin: left;
+									}
+								}
+							}
+						}
+						&--02 {
+							.programslist-banner {
+								background-color: #807f80;
+								.programslist-banner-icon {
+									figure {
+										@include sp {
+											width: vw_sp(64);
+										}
+										@include tab-pc {
+											width: vw_tab(48);
+										}
+									}
+								}
+								&::after {
+									@include tab-pc {
+										background-color: #807f80;
+										left: calc(100% + vw_tab(20));
+									}
+								}
+								&::before {
+									@include tab-pc {
+										display: none;
+									}
+								}
+							}
+						}
+						&--03 {
+							.programslist-banner {
+								background-color: #c5b29a;
+								.programslist-banner-icon {
+									figure {
+										@include sp {
+											width: vw_sp(65);
+										}
+										@include tab-pc {
+											width: vw_tab(65);
+										}
+									}
+								}
+								&::after {
+									@include tab-pc {
+										background-color: #c5b29a;
+										left: calc(100% + vw_tab(20));
+									}
+								}
+								&::before {
+									@include tab-pc {
+										background-color: #c5b29a;
+										left: calc( 100% + (vw_tab(20) + vw_tab(70)) );
+										transform: translateY(-50%)rotate(-30deg);
+										transform-origin: left;
+									}
+								}
+							}
+						}
+						&--04 {
+							.programslist-banner {
+								background-color: #000;
+								.programslist-banner-icon {
+									figure {
+										@include sp {
+											width: vw_sp(48);
+										}
+										@include tab-pc {
+											width: vw_tab(48);
+										}
+									}
+								}
+								&::after {
+									@include tab-pc {
+										background-color: #000;
+										right: calc(100% + vw_tab(20));
+									}
+								}
+								&::before {
+									@include tab-pc {
+										background-color: #000;
+										right: calc( 100% + (vw_tab(20) + vw_tab(70)) );
+										transform: translateY(-50%)rotate(-30deg);
+										transform-origin: right;
+									}
+								}
+							}
+						}
+						&--05 {
+							.programslist-banner {
+								background-color: #656e70;
+								.programslist-banner-icon {
+									figure {
+										@include sp {
+											width: vw_sp(58);
+										}
+										@include tab-pc {
+											width: vw_tab(58);
+										}
+									}
+								}
+								&::after {
+									@include tab-pc {
+										background-color: #656e70;
+										right: calc(100% + vw_tab(20));
+									}
+								}
+								&::before {
+									@include tab-pc {
+										display: none;
+									}
+								}
+							}
+						}
+						&--06 {
+							.programslist-banner {
+								background-color: #957b67;
+								.programslist-banner-icon {
+									figure {
+										@include sp {
+											width: vw_sp(58);
+										}
+										@include tab-pc {
+											width: vw_tab(58);
+										}
+									}
+								}
+								&::after {
+									@include tab-pc {
+										background-color: #957b67;
+										right: calc(100% + vw_tab(20));
+									}
+								}
+								&::before {
+									@include tab-pc {
+										background-color: #957b67;
+										right: calc( 100% + (vw_tab(20) + vw_tab(70)) );
+										transform: translateY(-50%)rotate(30deg);
+										transform-origin: right;
+									}
+								}
+							}
+						}
+						&:not(:last-child) {
+							@include sp {
+								margin-bottom: vw_sp(25);
+							}
+							@include tab-pc {
+								margin-bottom: vw_tab(50);
+							}
+						}
+					}
+					&--right {
+						.programslist-element {
+							@include tab-pc {
+								margin-left: auto;
+							}
+							.programslist-banner {
+								@include tab-pc {
+									flex-direction: row-reverse;
+								}
+							}
+						}
+					}
+				}
+			}
+		}
+	}
+	&.contact-confirmation {
+		background-color: #dddddd;
+		.formarea {
+			@include sp {
+				padding-top: vw_sp(160);
+			}
+			@include tab-pc {
+				padding-top: vw_tab(160);
+				min-height: calc(100vh - vw_tab(390));//100vh - フッター縦幅
+				display: grid;
+				place-items: center;
+			}
+			.formcontents {
+				background-color: #dddddd;
+				@include sp {
+					padding-bottom: vw_sp(100);
+				}
+				@include tab-pc {
+					padding-bottom: vw_tab(100);
+				}
+				.form-titleline {
+					@include sp {
+						margin-bottom: vw_sp(30);
+					}
+					@include tab-pc {
+						margin-bottom: vw_tab(30);
+					}
+					h1 {
+						text-align: center;
+						font-family: $font-yumincho;
+						@include sp {
+							font-size: vw_sp(36);
+						}
+						@include tab-pc {
+							font-size: vw_tab(18);
+						}
+					}
+				}
+				.formread {
+					@include sp {
+						margin-bottom: vw_sp(60);
+					}
+					@include tab-pc {
+						margin-bottom: vw_tab(40);
+					}
+					p {
+						font-family: $font-yumincho;
+						text-align: center;
+						@include sp {
+							line-height: 1.6;
+							font-size: vw_sp(28);
+						}
+						@include tab-pc {
+							line-height: 1;
+							font-size: vw_tab(14);
+						}
+					}
+				}
+				.contact-body {
+					margin: 0 auto;
+					@include sp {
+						width: vw_sp(700);
+					}
+					@include tab-pc {
+						width: vw_tab(800);
+					}
+					form {
+						width: 100%;
+						.form-line {
+							@include sp {
+								border-bottom-style: solid;
+								border-bottom-color: #b9b9b9;
+								border-bottom-width: vw_sp(2);
+								padding: vw_sp(10) 0;
+							}
+							@include tab-pc {
+								margin-bottom: vw_tab(20);
+							}
+							.form-line-core {
+								@include tab-pc {
+									display: flex;
+									flex-wrap: wrap;
+									align-items: center;
+								}
+								.form-heading {
+									display: flex;
+									flex-wrap: wrap;
+									align-items: center;
+									@include sp {
+										width: 100%;
+										margin-bottom: vw_sp(10);
+										column-gap: vw_sp(20);
+										align-items: center;
+									}
+									@include tab-pc {
+										justify-content: flex-end;
+										width: vw_tab(300);
+										padding-right: vw_tab(30);
+									}
+									&__title {
+										font-weight: bold;
+										line-height: 1.4;
+										color: #3F3C44;
+										white-space: nowrap;
+										font-feature-settings: 'palt';
+										@include sp {
+											font-size: vw_sp(32);
+										}
+										@include tab-pc {
+											font-size: vw_tab(18);
+											padding-right: vw_tab(5);
+										}
+									}
+									&__required {
+										line-height: 1;
+										display: grid;
+										place-content: center;
+										font-weight: bold;
+										color: #9c0000;
+										font-feature-settings: 'palt';
+										@include sp {
+											font-size: vw_sp(24);
+											width: vw_sp(100);
+											height: vw_sp(40);
+										}
+										@include tab-pc {
+											font-size: vw_tab(14);
+											width: vw_tab(60);
+											height: vw_tab(24);
+										}
+									}
+								}
+								.form-input {
+									@include sp {
+										width: 100%;
+									}
+									@include tab-pc {
+										width: calc(100% - vw_tab(300));//100% - head横幅
+									}
+									.form-input-core {
+										width: 100%;
+										p {
+											line-height: 1.6;
+											@include sp {
+												font-size: vw_sp(36);
+											}
+											@include tab-pc {
+												font-size: vw_tab(14);
+											}
+										}
+									}
+								}
+							}
+							&--consultation {
+								.form-line-core {
+									align-items: start;
+									.form-input {
+										.form-input-core {
+											.radio-other {
+												@include sp {
+													padding-top: vw_sp(32);
+												}
+												@include tab-pc {
+													padding-top: vw_tab(16);
+												}
+												p {
+													&:first-child {
+														font-weight: bold;
+														@include sp {
+															margin-bottom: vw_sp(10);
+															font-size: vw_sp(28);
+														}
+														@include tab-pc {
+															margin-bottom: vw_tab(5);
+															font-size: vw_tab(14);
+														}
+													}
+												}
+											}
+										}
+									}
+								}
+							}
+							&:first-of-type {
+								@include sp {
+									border-top-style: solid;
+									border-top-color: #b9b9b9;
+									border-top-width: vw_sp(2);
+								}
+							}
+						}
+						.buttonarea {
+							display: flex;
+							flex-wrap: wrap;
+							justify-content: center;
+							@include sp {
+								padding-top: vw_sp(60);
+								column-gap: vw_sp(30);
+							}
+							@include tab-pc {
+								padding-top: vw_tab(40);
+								width: vw_tab(800);
+								column-gap: vw_tab(30);
+							}
+							&__button {
+								display: flex;
+								flex-wrap: wrap;
+								align-items: center;
+								background-color: #231815;
+								justify-content: center;
+								@include sp {
+									width: vw_sp(300);
+									height: vw_sp(70);
+									column-gap: vw_sp(10);
+								}
+								@include tab-pc {
+									width: vw_tab(350);
+									height: vw_tab(70);
+									column-gap: vw_tab(10);
+								}
+								.txt {
+									color: #fff;
+									font-weight: bold;
+									@include sp {
+										font-size: vw_sp(28);
+									}
+									@include tab-pc {
+										font-size: vw_tab(23);
+									}
+								}
+								.arrowicon {
+									position: relative;
+									display: block;
+									@include sp {
+										width: vw_sp(83);
+									}
+									@include tab-pc {
+										width: vw_tab(85);
+									}
+									&__circle {
+										border-style: solid;
+										border-color: #fff;
+										border-radius: 50%;
+										margin-left: auto;
+										transition: 0.3s;
+										display: block;
+										@include sp {
+											width: vw_sp(51);
+											height: vw_sp(51);
+											border-width: vw_sp(2);
+										}
+										@include tab-pc {
+											width: vw_tab(51);
+											height: vw_tab(51);
+											border-width: vw_tab(1);
+										}
+									}
+									&__arrow {
+										background-color: #fff;
+										position: absolute;
+										left: 0;
+										top: 50%;
+										transform: translateY(-50%);
+										transition: 0.3s;
+										display: block;
+										@include sp {
+											width: vw_sp(58);
+											height: vw_sp(2);
+										}
+										@include tab-pc {
+											width: vw_tab(58);
+											height: vw_tab(1);
+										}
+										&:after {
+											content: '';
+											display: block;
+											background-color: #fff;
+											transform-origin: right center;
+											transform: rotate(45deg);
+											position: absolute;
+											right: 0;
+											top: 0;
+											@include sp {
+												height: vw_sp(2);
+												width: vw_sp(16);
+											}
+											@include tab-pc {
+												height: vw_tab(1);
+												width: vw_tab(8);
+											}
+										}
+									}
+								}
+								&:hover {
+									.arrowicon {
+										&__circle {
+											@include tab-pc {
+												transform: scale(1.2);
+											}
+										}
+										&__arrow {
+											@include tab-pc {
+												transform: translateX(vw_tab(10)); 
+											}
+										}
+									}
+								}
+							}
+						}
+					}
+				}
+			}
+		}
+	}
+	&.contact-thanks {
+		background-color: #dddddd;
+		@include sp {
+			padding-top: vw_sp(125);//ヘッダー高さ
+		}
+		@include tab-pc {
+			padding-top: vw_tab(135);//ヘッダー高さ
+		}
+		.thanksmessage {
+			@include sp {
+				padding: vw_sp(150) 0;
+			}
+			@include tab-pc {
+				padding: vw_tab(60) 0 vw_tab(120);
+				min-height: calc(100vh - vw_tab(390));//100vh - フッター縦幅
+				display: grid;
+				place-items: center;
+			}
+			.message-wrap {
+				.message-logo {
+					margin: 0 auto;
+					@include sp {
+						width: vw_sp(400);
+						margin-bottom: vw_sp(60);
+					}
+					@include tab-pc {
+						width: vw_tab(300);
+						margin-bottom: vw_tab(30);
+					}
+				}
+				.message-read {
+					p {
+						text-align: center;
+						line-height: 1.6;
+						font-weight: bold;
+						@include sp {
+							font-size: vw_sp(26);
+						}
+						@include tab-pc {
+							line-height: 1.6;
+							font-size: vw_tab(12);
+						}
+					}
+				}
+			}
+		}
+	}
+}

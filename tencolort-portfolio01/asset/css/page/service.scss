@@ -1,0 +1,3262 @@
+@use "../global" as *;
+
+body {
+	.section-title {
+		h2 {
+			line-height: 1.4;
+			font-weight: bold;
+			text-align: center;
+			position: relative;
+			border-radius: 50%;
+			border-style: solid;
+			border-color: #000;
+			display: grid;
+			place-items: center;
+			@include sp {
+				width: vw_sp(277);
+				height: vw_sp(277);
+				border-width: vw_sp(2);
+				font-size: vw_sp(32);
+			}
+			@include tab-pc {
+				width: vw_tab(277);
+				height: vw_tab(277);
+				border-width: vw_tab(1);
+				font-size: vw_tab(32);
+			}
+		}
+	}
+	.common-mv {
+		@include sp {
+			background-image: url(../../img/service/mv_sp.jpg);
+		}
+		@include tab-pc {
+			background-image: url(../../img/service/mv_pc.jpg);
+		}
+		.maintitle {
+			@include sp {
+				padding-top: vw_sp(200);
+			}
+			@include tab-pc {
+				padding-top: vw_tab(60);
+			}
+		}
+	}
+	.submenu {
+		width: 100%;
+		.submenu-list {
+			width: 100%;
+			// display: flex;
+			// flex-wrap: nowrap;
+			// justify-content: center;
+			border-bottom-style: solid;
+			border-bottom-color: #000;
+			overflow: hidden;
+			@include sp {
+				border-bottom-width: vw_sp(2);
+				height: vw_sp(140);
+			}
+			@include tab-pc {
+				border-bottom-width: vw_tab(1);
+				height: vw_tab(250);
+			}
+			.slide-arrow {
+				top: 50%;
+				transform: translateY(-50%);
+				background-color: #000;
+					@include sp {
+						width: vw_sp(75);
+						height: vw_sp(75);
+					}
+					@include tab-pc {
+						width: vw_tab(50);
+						height: vw_tab(50);
+					}
+					.triangle {
+						background-color: #fff;
+						@include sp {
+							width: vw_sp(11);
+							height: vw_sp(13);
+						}
+						@include tab-pc {
+							width: vw_tab(8);
+							height: vw_tab(9);
+						}
+						span {
+							content: '';
+							background-color: #000;
+						}
+					}
+				&--prev {
+					@include sp {
+						left: vw_sp(30);
+					}
+					@include tab-pc {
+						left: vw_tab(80);
+					}
+				}
+				&--next {
+					@include sp {
+						right: vw_sp(30);
+					}
+					@include tab-pc {
+						right: vw_tab(80);
+					}
+				}
+				&:hover {
+					@include tab-pc {
+						transform: translateY(-50%)scale(1.2);
+					}
+				}
+			}
+			.submenu-element {
+				display: flex;
+				flex-wrap: nowrap;
+				align-items: center;
+				border-right-style: solid;
+				border-inline-color: #000;
+				transition: 0.3s;
+				background-color: #fff;
+				overflow: hidden;
+				position: relative;
+				@include sp {
+					border-bottom-width: vw_sp(2);
+					border-right-width: vw_sp(2);
+					width: vw_sp(450);
+					height: vw_sp(140);
+				}
+				@include tab-pc {
+					border-bottom-width: vw_tab(1);
+					border-right-width: vw_tab(1);
+					width: vw_tab(800);
+					height: vw_tab(250);
+				}
+				.submenu-index {
+					text-align: center;
+					color: #b0b0b0;
+					transition: inherit;
+					position: relative;
+					z-index: 1;
+					line-height: 1;
+					font-weight: normal;
+					@include sp {
+						font-size: vw_sp(80);
+						width: vw_sp(80);
+					}
+					@include tab-pc {
+						font-size: vw_tab(140);
+						width: vw_tab(160);
+					}
+				}
+				.submenu-title {
+					font-weight: bold;
+					white-space: nowrap;
+					color: #b0b0b0;
+					transition: inherit;
+					position: relative;
+					z-index: 1;
+					line-height: 1;
+					@include sp {
+						font-size: vw_sp(28);
+						width: calc(100% - vw_sp(80))//100% - index横幅
+					}
+					@include tab-pc {
+						font-size: vw_tab(50);
+						width: calc(100% - vw_tab(160));//100% - index横幅
+					}
+				}
+				&::after {
+					content: '';
+					display: block;
+					position: absolute;
+					top: 0;
+					left: 0;
+					width: 100%;
+					height: 100%;
+					transition: inherit;
+					z-index: 0;
+					background-color: #ebebea;
+					transform: translateX(0%);
+				}
+				&:hover {
+					.submenu-index {
+						color: #000;
+					}
+					.submenu-title {
+						color: #000;
+					}
+					&::after {
+						transform: translateX(100%);
+					}
+				}
+			}
+		}
+	}
+	.intro {
+		background-size: cover;
+		@include sp {
+			// background-image: url(../../img/service/interviews/intro_bk_sp.jpg);
+			padding: vw_sp(60) 0 vw_sp(80);
+			background-position: center;
+		}
+		@include tab-pc {
+			// background-image: url(../../img/service/interviews/intro_bk_pc.jpg);
+			padding: vw_tab(90) 0 vw_tab(110);
+		}
+		.mainread {
+			@include sp {
+				margin-bottom: vw_sp(60);
+			}
+			@include tab-pc {
+				display: flex;
+				flex-wrap: nowrap;
+				align-items: center;
+				margin-bottom: vw_tab(40);
+			}
+			.mainread-txt {
+				@include sp {
+					width: 100%;
+					padding: 0 vw_sp(60);
+					margin-bottom: vw_sp(60);
+				}
+				@include tab-pc {
+					order: 2;
+					width: calc(100% - vw_tab(730));//100% - img横幅
+				}
+				p {
+					font-family: $font-yumincho;
+					@include sp {
+						line-height: 2.4;
+						font-size: vw_sp(28);
+					}
+					@include tab-pc {
+						line-height: 2.6;
+						font-size: vw_tab(22);
+					}
+				}
+			}
+			.mainread-img {
+				@include sp {
+					width: 100%;
+				}
+				@include tab-pc {
+					order: 1;
+					width: vw_tab(730);
+					display: grid;
+					place-items: center;
+				}
+				figure {
+					overflow: hidden;
+					@include sp {
+						width: vw_sp(600);
+						height: vw_sp(450);
+						border-radius: vw_sp(20);
+						margin: 0 auto;
+					}
+					@include tab-pc {
+						width: vw_tab(600);
+						height: vw_tab(450);
+						border-radius: vw_tab(10);
+					}
+					img {
+						height: 100%;
+						object-fit: cover;
+					}
+				}
+			}
+		}
+		// .intro-content {
+		// 	.intro-content-wrap {
+		// 		position: relative;
+		// 		z-index: 1;
+		// 		width: 100%;
+		// 		@include tab-pc {
+		// 			// display: flex;
+		// 			// flex-wrap: nowrap;
+		// 			// align-items: center;
+		// 		}
+		// 		.intro-content-listline {
+		// 			position: relative;
+		// 			@include sp {
+		// 				// margin-bottom: vw_sp(80);
+		// 			}
+		// 			@include tab-pc {
+		// 				// width: vw_tab(660);
+		// 			}
+		// 			// .intro-content-listtitle {
+		// 			// 	position: absolute;
+		// 			// 	top: 0;
+		// 			// 	z-index: 0;
+		// 			// 	@include sp {
+		// 			// 		right: 0;
+		// 			// 	}
+		// 			// 	@include tab-pc {
+		// 			// 		left: 100%;
+		// 			// 	}
+		// 			// 	figure {
+		// 			// 		@include sp {
+		// 			// 			width: vw_sp(120);
+		// 			// 		}
+		// 			// 		@include tab-pc {
+		// 			// 			width: vw_tab(120);
+		// 			// 		}
+		// 			// 	}
+		// 			// }
+		// 			.intro-content-list {
+		// 				position: relative;
+		// 				z-index: 1;
+		// 				@include sp {
+		// 					// width: vw_sp(700);
+		// 				}
+		// 				@include tab-pc {
+		// 					// width: 100%;
+		// 				}
+		// 				.intro-content-list-element {
+		// 					background-color: #231815;
+		// 					display: flex;
+		// 					flex-wrap: nowrap;
+		// 					width: 100%;
+		// 					@include sp {
+		// 						// height: vw_sp(50);
+		// 					}
+		// 					@include tab-pc {
+		// 						// width: 100%;
+		// 						// height: vw_tab(35);
+		// 					}
+		// 					.intro-content-list-arrow {
+		// 						height: 100%;
+		// 						display: grid;
+		// 						place-items: center;
+		// 						@include sp {
+		// 							// width: vw_sp(80);
+		// 						}
+		// 						@include  tab-pc {
+		// 							// width: vw_tab(58);
+		// 						}
+		// 						&__icon {
+		// 							width: 100%;
+		// 							background-color: #fff;
+		// 							position: relative;
+		// 							@include sp {
+		// 								height: vw_sp(2);
+		// 							}
+		// 							@include tab-pc {
+		// 								height: vw_tab(1);
+		// 							}
+		// 							&:after {
+		// 								content: '';
+		// 								display: block;
+		// 								position: absolute;
+		// 								right: 0;
+		// 								top: 50%;
+		// 								transform: translateY(-50%)rotate(40deg);
+		// 								background-color: #fff;
+		// 								transform-origin: right;
+		// 								@include sp {
+		// 									width: vw_sp(20);
+		// 									height: vw_sp(2);
+		// 								}
+		// 								@include tab-pc {
+		// 									width: vw_tab(10);
+		// 									height: vw_tab(1);
+		// 								}
+		// 							}
+		// 						}
+		// 					}
+		// 					.intro-content-list-details {
+		// 						@include sp {
+		// 							// width: calc(100% - vw_sp(80));
+		// 						}
+		// 						@include tab-pc {
+		// 							// width: calc(100% - vw_tab(58));//100% - arro横幅
+		// 						}
+		// 						// .intro-content-list-titleline {
+		// 						// 	height: 100%;
+		// 						// 	display: grid;
+		// 						// 	place-items: center end;
+		// 						// 	@include sp {
+		// 						// 		padding-right: vw_sp(30);
+		// 						// 	}
+		// 						// 	@include tab-pc {
+		// 						// 		padding-right: vw_tab(20);
+		// 						// 	}
+		// 						// 	&__title {
+		// 						// 		color: #fff;
+		// 						// 		@include sp {
+		// 						// 			font-size: vw_sp(28);
+		// 						// 		}
+		// 						// 	}
+		// 						// }
+		// 					}
+		// 					&:not(:last-of-type) {
+		// 						@include sp {
+		// 							margin-bottom: vw_sp(10);
+		// 						}
+		// 						@include tab-pc {
+		// 							margin-bottom: vw_tab(5);
+		// 						}
+		// 					}
+		// 				}
+		// 			}
+		// 		}
+		// 		// .intro-content-logo {
+		// 		// 	@include sp {
+		// 		// 		width: 100%;
+		// 		// 	}
+		// 		// 	@include tab-pc {
+		// 		// 		display: grid;
+		// 		// 		place-items: center;
+		// 		// 		width: calc(100% - vw_tab(660));
+		// 		// 	}
+		// 		// 	figure {
+		// 		// 		@include sp {
+		// 		// 			width: vw_sp(311);
+		// 		// 			margin: 0 auto;
+		// 		// 		}
+		// 		// 		@include tab-pc {
+		// 		// 			width: vw_tab(311);
+		// 		// 		}
+		// 		// 	}
+		// 		// }
+		// 	}
+		// }
+	}
+	.profile {
+		background-size: cover;
+		width: 100%;
+		overflow: hidden;
+		@include sp {
+			background-image: url(../../img/service/profile_sp.jpg);
+			height: vw_sp(1400);
+		}
+		@include tab-pc {
+			background-image: url(../../img/service/profile_pc.jpg);
+			height: vw_tab(790);
+		}
+		.profile-details {
+			background-color: rgba(255, 255, 255, 0.7);
+			margin-left: auto;
+			height: 100%;
+			@include sp {
+				width: vw_sp(550);
+				padding: vw_sp(70) vw_sp(40) 0 vw_sp(50);
+			}
+			@include tab-pc {
+				width: 50%;
+				padding: vw_tab(90) 0 0 vw_tab(50);
+			}
+			.profile-head {
+				position: relative;
+				@include sp {
+					margin-bottom: vw_sp(50);
+				}
+				@include tab-pc {
+					display: flex;
+					flex-wrap: nowrap;
+					align-items: center;
+					column-gap: vw_tab(30);
+					margin-bottom: vw_tab(40);
+				}
+				.profile-name {
+					display: flex;
+					flex-wrap: nowrap;
+					@include sp {
+						column-gap: vw_sp(10);
+						width: 100%;
+						margin-bottom: vw_sp(40);
+					}
+					@include tab-pc {
+						column-gap: vw_tab(5);
+						width: vw_tab(55);
+					}
+					h2 {
+						-ms-writing-mode: tb-rl;
+						writing-mode: vertical-rl;
+						font-weight: bold;
+						line-height: 1;
+						white-space: nowrap;
+						@include sp {
+							font-size: vw_sp(41);
+						}
+						@include tab-pc {
+							font-size: vw_tab(32);
+						}
+					}
+					p {
+						font-family: $font-futura_pt_bold;
+						-ms-writing-mode: tb-rl;
+						writing-mode: vertical-rl;
+						white-space: nowrap;
+						@include sp {
+							font-size: vw_sp(16);
+						}
+						@include tab-pc {
+							font-size: vw_tab(12);
+						}
+					}
+				}
+				.profile-position {
+					@include tab-pc {
+						width: calc(100% - (vw_tab(30) + vw_tab(55)) );
+					}
+					.profile-position-element {
+						p {
+							line-height: 1;
+							font-weight: bold;
+							@include sp {
+								font-size: vw_sp(28);
+							}
+							@include tab-pc {
+								font-size: vw_tab(20);
+							}
+						}
+						&:not(:last-of-type) {
+							@include sp {
+								margin-bottom: vw_sp(10);
+							}
+							@include tab-pc {
+								margin-bottom: vw_tab(10);
+							}
+						}
+					}
+				}
+				&::after {
+					content: '';
+					display: block;
+					position: absolute;
+					border-top-style: solid;
+					border-top-color: #fff;
+					border-left-style: solid;
+					border-left-color: #fff;
+					@include sp {
+						border-width: vw_sp(2);
+						width: vw_sp(166);
+						height: vw_sp(248);
+						top: vw_sp(90);
+						left: vw_sp(-180);
+					}
+					@include tab-pc {
+						border-width: vw_tab(1);
+						width: vw_tab(345);
+						height: vw_tab(60);
+						top: vw_tab(70);
+						left: vw_tab(-360);
+					}
+				}
+			}
+			.profile-body {
+				p {
+					font-weight: bold;
+					@include sp {
+						line-height: 1.6;
+						font-size: vw_sp(26);
+					}
+					@include tab-pc {
+						line-height: 2;
+						font-size: vw_tab(17);
+					}
+				}
+			}
+		}
+	}
+	&.interviews-comments {
+		.submenu {
+			.submenu-list {
+				.submenu-element {
+					&--interviews {
+						pointer-events: none;
+						.submenu-index {
+							color: #000;
+						}
+						.submenu-title {
+							color: #000;
+						}
+						&::after {
+							transform: translateX(-100%);
+						}
+					}
+				}
+			}
+		}
+		.intro {
+			background-size: cover;
+			@include sp {
+				background-image: url(../../img/service/interviews/intro_bk_sp.jpg);
+				padding: vw_sp(60) 0 vw_sp(80);
+				background-position: center;
+			}
+			@include tab-pc {
+				background-image: url(../../img/service/interviews/intro_bk_pc.jpg);
+				padding: vw_tab(90) 0 vw_tab(110);
+			}
+			// .mainread {
+			// 	@include sp {
+			// 		margin-bottom: vw_sp(180);
+			// 	}
+			// 	@include tab-pc {
+			// 		display: flex;
+			// 		flex-wrap: nowrap;
+			// 		align-items: center;
+			// 		margin-bottom: vw_tab(160);
+			// 	}
+			// 	.mainread-txt {
+			// 		@include sp {
+			// 			width: 100%;
+			// 			padding: 0 vw_sp(60);
+			// 			margin-bottom: vw_sp(60);
+			// 		}
+			// 		@include tab-pc {
+			// 			order: 2;
+			// 			width: calc(100% - vw_tab(730));//100% - img横幅
+			// 		}
+			// 		p {
+			// 			font-family: $font-yumincho;
+			// 			@include sp {
+			// 				line-height: 2.4;
+			// 				font-size: vw_sp(28);
+			// 			}
+			// 			@include tab-pc {
+			// 				line-height: 2.6;
+			// 				font-size: vw_tab(22);
+			// 			}
+			// 		}
+			// 	}
+			// 	.mainread-img {
+			// 		@include sp {
+			// 			width: 100%;
+			// 		}
+			// 		@include tab-pc {
+			// 			order: 1;
+			// 			width: vw_tab(730);
+			// 			display: grid;
+			// 			place-items: center;
+			// 		}
+			// 		figure {
+			// 			overflow: hidden;
+			// 			@include sp {
+			// 				width: vw_sp(600);
+			// 				height: vw_sp(450);
+			// 				border-radius: vw_sp(20);
+			// 				margin: 0 auto;
+			// 			}
+			// 			@include tab-pc {
+			// 				width: vw_tab(600);
+			// 				height: vw_tab(450);
+			// 				border-radius: vw_tab(10);
+			// 			}
+			// 			img {
+			// 				height: 100%;
+			// 				object-fit: cover;
+			// 			}
+			// 		}
+			// 	}
+			// }
+			.intro-content {
+				.section-title {
+					h2 {
+						margin: 0 auto;
+					}
+				}
+				.intro-content-wrap {
+					position: relative;
+					z-index: 1;
+					width: 100%;
+					@include sp {
+						margin-top: vw_sp(-80);
+					}
+					@include tab-pc {
+						display: flex;
+						flex-wrap: nowrap;
+						align-items: center;
+						margin-top: vw_tab(-80);
+					}
+					.intro-content-listline {
+						position: relative;
+						@include sp {
+							margin-bottom: vw_sp(80);
+						}
+						@include tab-pc {
+							width: vw_tab(660);
+						}
+						.intro-content-listtitle {
+							position: absolute;
+							top: 0;
+							z-index: 0;
+							@include sp {
+								right: 0;
+							}
+							@include tab-pc {
+								left: 100%;
+							}
+							figure {
+								@include sp {
+									width: vw_sp(120);
+								}
+								@include tab-pc {
+									width: vw_tab(120);
+								}
+							}
+						}
+						.intro-content-list {
+							position: relative;
+							z-index: 1;
+							overflow: hidden;
+							@include sp {
+								width: vw_sp(700);
+							}
+							@include tab-pc {
+								width: 100%;
+							}
+							.intro-content-list-element {
+								background-color: #231815;
+								display: flex;
+								flex-wrap: nowrap;
+								width: 100%;
+								@include sp {
+									height: vw_sp(50);
+								}
+								@include tab-pc {
+									width: 100%;
+									height: vw_tab(35);
+								}
+								.intro-content-list-arrow {
+									height: 100%;
+									display: grid;
+									place-items: center;
+									@include sp {
+										width: vw_sp(80);
+									}
+									@include  tab-pc {
+										width: vw_tab(58);
+									}
+									&__icon {
+										width: 100%;
+										background-color: #fff;
+										position: relative;
+										@include sp {
+											height: vw_sp(2);
+										}
+										@include tab-pc {
+											height: vw_tab(1);
+										}
+										&:after {
+											content: '';
+											display: block;
+											position: absolute;
+											right: 0;
+											top: 50%;
+											transform: translateY(-50%)rotate(40deg);
+											background-color: #fff;
+											transform-origin: right;
+											@include sp {
+												width: vw_sp(20);
+												height: vw_sp(2);
+											}
+											@include tab-pc {
+												width: vw_tab(10);
+												height: vw_tab(1);
+											}
+										}
+									}
+								}
+								.intro-content-list-details {
+									@include sp {
+										width: calc(100% - vw_sp(80));
+									}
+									@include tab-pc {
+										width: calc(100% - vw_tab(58));//100% - arro横幅
+									}
+									.intro-content-list-titleline {
+										height: 100%;
+										display: grid;
+										place-items: center end;
+										@include sp {
+											padding-right: vw_sp(30);
+										}
+										@include tab-pc {
+											padding-right: vw_tab(20);
+										}
+										&__title {
+											color: #fff;
+											@include sp {
+												font-size: vw_sp(28);
+											}
+											@include tab-pc {
+												font-size: vw_tab(17);
+											}
+										}
+									}
+								}
+								&:not(:last-of-type) {
+									@include sp {
+										margin-bottom: vw_sp(10);
+									}
+									@include tab-pc {
+										margin-bottom: vw_tab(5);
+									}
+								}
+							}
+						}
+					}
+					.intro-content-logo {
+						@include sp {
+							width: 100%;
+						}
+						@include tab-pc {
+							display: grid;
+							place-items: center;
+							width: calc(100% - vw_tab(660));
+						}
+						figure {
+							@include sp {
+								width: vw_sp(311);
+								margin: 0 auto;
+							}
+							@include tab-pc {
+								width: vw_tab(311);
+							}
+						}
+					}
+				}
+			}
+		}
+		.stance {
+			@include sp {
+				padding: vw_sp(70) 0 vw_sp(90);
+			}
+			@include tab-pc {
+				padding: vw_tab(60) 0 vw_tab(80);
+			}
+			.section-title {
+				@include sp {
+					margin-bottom: vw_sp(30);
+				}
+				@include tab-pc {
+					margin-bottom: vw_tab(30);
+				}
+				h2 {
+					margin: 0 auto;
+				}
+			}
+			.stance-read {
+				p {
+					font-family: $font-yumincho;
+					text-align: center;
+					@include sp {
+						line-height: 2;
+						font-size: vw_sp(28);
+					}
+					@include tab-pc {
+						line-height: 2.4;
+						font-size: vw_tab(22);
+					}
+				}
+				&:not(:last-of-type) {
+					@include sp {
+						margin-bottom: vw_sp(30);
+					}
+					@include tab-pc {
+						margin-bottom: vw_tab(30);
+					}
+				}
+			}
+			.stance-list {
+				margin: 0 auto;
+				@include sp {
+					width: vw_sp(400);
+					margin-bottom: vw_sp(30);
+				}
+				@include tab-pc {
+					display: flex;
+					flex-wrap: nowrap;
+					justify-content: space-between;
+					width: vw_tab(1240);
+					margin-bottom: vw_tab(30);
+				}
+				.stance-list-element {
+					overflow: hidden;
+					@include sp {
+						width: 100%;
+						height: vw_sp(140);
+					}
+					@include tab-pc {
+						width: vw_tab(400);
+						height: vw_tab(140);
+					}
+					p {
+						background-color: #221714;
+						display: grid;
+						place-items: center;
+						color: #fff;
+						text-align: center;
+						line-height: 1.6;
+						width: 100%;
+						height: 100%;
+						@include sp {
+							font-size: vw_sp(28);
+							border-radius: vw_sp(10);
+						}
+						@include tab-pc {
+							font-size: vw_tab(25);
+							border-radius: vw_tab(10);
+						}
+					}
+					&:not(:last-of-type) {
+						@include sp {
+							margin-bottom: vw_sp(20);
+						}
+					}
+				}
+			}
+		}
+		.assumption {
+			overflow: hidden;
+			@include sp {
+				padding-bottom: vw_sp(200);
+			}
+			@include tab-pc {
+				padding: vw_tab(60) 0 vw_tab(180);
+			}
+			.section-title {
+				h2 {
+					margin: 0 auto;
+				}
+			}
+			.table {
+				margin: 0 auto;
+				@include sp {
+					margin-top: vw_sp(-30);
+					width: vw_sp(750);
+				}
+				@include tab-pc {
+					margin-top: vw_tab(-60);
+					width: vw_tab(1320);
+				}
+				.tableline {
+					display: flex;
+					flex-wrap: nowrap;
+					justify-content: center;
+					position: relative;
+					@include sp {
+						width: vw_sp(700);
+					}
+					@include tab-pc {
+						width: vw_tab(1120);
+					}
+					.table-element {
+						position: relative;
+						z-index: 2;
+						@include sp {
+							width: vw_sp(230);
+						}
+						@include tab-pc {
+							width: vw_tab(272);
+						}
+						.paperimg {
+							width: 100%;
+							position: relative;
+							z-index: 1;
+						}
+						.papertitle {
+							position: absolute;
+							font-weight: bold;
+							white-space: nowrap;
+							font-feature-settings: 'palt';
+							text-align: center;
+							transform: rotate(-10deg);
+							z-index: 2;
+							@include sp {
+								line-height: 1.4;
+								font-size: vw_sp(26);
+								top: vw_sp(50);
+								left: vw_sp(50);
+							}
+							@include tab-pc {
+								line-height: 1.4;
+								font-size: vw_tab(29);
+								top: vw_tab(80);
+								left: vw_tab(60);
+							}
+						}
+						&::after {
+							content: '';
+							display: block;
+							position: absolute;
+							width: 50%;
+							height: 60%;
+							bottom: 0;
+							z-index: 0;
+							transform: rotate(-25deg);
+							transform-origin: bottom left;
+							background-image: linear-gradient(0deg, rgba(0, 0, 0, 1), rgba(0, 0, 0, 0));
+							opacity: 0.4;
+							will-change: filter;
+							@include sp {
+								left: vw_sp(50);
+								filter: blur(vw_sp(4));
+							}
+							@include tab-pc {
+								left: vw_tab(50);
+								filter: blur(vw_tab(2));
+							}
+						}
+						&--02 {
+							.papertitle {
+								@include sp {
+									left: vw_sp(60);
+								}
+								@include tab-pc {
+									left: vw_tab(70);
+								}
+							}
+						}
+						&--03 {
+							.papertitle {
+								@include sp {
+									left: vw_sp(35);
+								}
+								@include tab-pc {
+									left: vw_tab(45);
+								}
+							}
+						}
+						&--04 {
+							.papertitle {
+								@include sp {
+									left: vw_sp(55);
+								}
+								@include tab-pc {
+									top: vw_tab(60);
+									left: vw_tab(70);
+								}
+							}
+						}
+						&--05 {
+							.papertitle {
+								@include sp {
+									top: vw_sp(80);
+									left: vw_sp(55);
+								}
+								@include tab-pc {
+									top: vw_tab(100);
+									left: vw_tab(70);
+								}
+							}
+						}
+						&--06 {
+							.papertitle {
+								@include sp {
+									top: vw_sp(60);
+									left: vw_sp(40);
+								}
+								@include tab-pc {
+									top: vw_tab(70);
+									left: vw_tab(50);
+								}
+							}
+						}
+					}
+					.tableimg {
+						position: absolute;
+						left: 50%;
+						transform: translateX(-50%);
+						z-index: 0;
+						@include sp {
+							width: 120%;
+							bottom: vw_sp(-30);
+						}
+						@include tab-pc {
+							width: 100%;
+							bottom: vw_tab(-50);
+						}
+						&:after {
+							content: '';
+							display: block;
+							position: absolute;
+							left: 50%;
+							transform: translateX(-50%);
+							background-image: linear-gradient(180deg, rgba(0, 0, 0, 1), rgba(0, 0, 0, 0));
+							will-change: filter;
+							opacity: 0.1;
+							clip-path: polygon(8% 0%, 92% 0%, 100% 100%, 0% 100%);
+							z-index: -1;
+							top: 0;
+							width: 100%;
+							height: 160%;
+							@include sp {
+								filter: blur(vw_sp(20));
+							}
+							@include tab-pc {
+								filter: blur(vw_tab(20));
+							}
+						}
+					}
+					&--top {
+						z-index: 1;
+						@include sp {
+							margin-left: vw_sp(-10);
+						}
+						.speaker {
+							@include sp {
+								position: absolute;
+								z-index: 1;
+								width: vw_sp(202);
+								bottom: vw_sp(-20);
+								right: vw_sp(-70);
+							}
+						}
+					}
+					&--bottom {
+						z-index: 2;
+						margin-left: auto;
+						@include sp {
+							margin-top: vw_sp(-60);
+							margin-right: vw_sp(-30);
+						}
+						@include tab-pc {
+							margin-top: vw_tab(-60);
+						}
+						.speaker {
+							@include tab-pc {
+								position: absolute;
+								z-index: 1;
+								width: vw_tab(269);
+								bottom: vw_tab(-20);
+								right: vw_tab(50);
+							}
+						}
+					}
+				}
+			}
+		}
+	}
+	&.lecture-seminar {
+		.submenu {
+			.submenu-list {
+				.submenu-element {
+					&--lecture {
+						pointer-events: none;
+						.submenu-index {
+							color: #000;
+						}
+						.submenu-title {
+							color: #000;
+						}
+						&::after {
+							transform: translateX(-100%);
+						}
+					}
+				}
+			}
+		}
+		.intro {
+			background-size: cover;
+			@include sp {
+				background-image: url(../../img/service/interviews/intro_bk_sp.jpg);
+				padding: vw_sp(60) 0 vw_sp(80);
+				background-position: center;
+			}
+			@include tab-pc {
+				background-image: url(../../img/service/interviews/intro_bk_pc.jpg);
+				padding: vw_tab(90) 0 vw_tab(110);
+			}
+			.intro-content {
+				.section-title {
+					h2 {
+						margin: 0 auto;
+					}
+				}
+				.intro-content-wrap {
+					position: relative;
+					z-index: 1;
+					width: 100%;
+					@include sp {
+						margin-top: vw_sp(-60);
+					}
+					@include tab-pc {
+						display: flex;
+						flex-wrap: nowrap;
+						align-items: center;
+						flex-direction: row-reverse;
+						margin-top: vw_tab(-60);
+					}
+					.intro-content-listline {
+						position: relative;
+						@include sp {
+							margin-bottom: vw_sp(80);
+						}
+						@include tab-pc {
+							width: vw_tab(880);
+						}
+						.intro-content-listtitle {
+							position: absolute;
+							z-index: 0;
+							@include sp {
+								top: vw_sp(-66);
+								right: vw_sp(40);
+							}
+							@include tab-pc {
+								top: vw_tab(-120);
+								right: vw_tab(145);
+							}
+							figure {
+								@include sp {
+									width: vw_sp(216);
+								}
+								@include tab-pc {
+									width: vw_tab(392);
+								}
+							}
+						}
+						.intro-content-list {
+							position: relative;
+							z-index: 1;
+							overflow: hidden;
+							@include sp {
+								width: vw_sp(700);
+								margin: 0 auto;
+							}
+							@include tab-pc {
+								width: 100%;
+							}
+							.intro-content-list-element {
+								background-color: #231815;
+								display: flex;
+								flex-wrap: nowrap;
+								width: 100%;
+								@include sp {
+									height: vw_sp(150);
+								}
+								@include tab-pc {
+									height: vw_tab(85);
+								}
+								.intro-content-list-arrow {
+									height: 100%;
+									display: grid;
+									place-items: center;
+									@include sp {
+										width: vw_sp(58);
+									}
+									@include  tab-pc {
+										width: vw_tab(58);
+									}
+									&__icon {
+										width: 100%;
+										background-color: #fff;
+										position: relative;
+										@include sp {
+											height: vw_sp(2);
+										}
+										@include tab-pc {
+											height: vw_tab(1);
+										}
+										&:after {
+											content: '';
+											display: block;
+											position: absolute;
+											right: 0;
+											top: 50%;
+											transform: translateY(-50%)rotate(40deg);
+											background-color: #fff;
+											transform-origin: right;
+											@include sp {
+												width: vw_sp(20);
+												height: vw_sp(2);
+											}
+											@include tab-pc {
+												width: vw_tab(10);
+												height: vw_tab(1);
+											}
+										}
+									}
+								}
+								.intro-content-list-details {
+									display: grid;
+									place-items: center start;
+									@include sp {
+										width: calc(100% - vw_sp(58));//100% - arro横幅
+									}
+									@include tab-pc {
+										width: calc(100% - vw_tab(58));//100% - arro横幅
+									}
+									.intro-content-list-details-wrap {
+										@include sp {
+											padding-right: vw_sp(30);
+										}
+										@include tab-pc {
+											padding-right: vw_tab(20);
+										}
+										.intro-content-list-titleline {
+											width: 100%;
+											display: flex;
+											flex-wrap: nowrap;
+											align-items: center;
+											@include sp {
+												margin-bottom: vw_sp(5);
+											}
+											@include tab-pc {
+												margin-bottom: vw_tab(5);
+											}
+											&__index {
+												line-height: 1;
+												display: grid;
+												place-items: center;
+												color: #dcc77e;
+												@include sp {
+													font-size: vw_sp(28);
+													width: vw_sp(70);
+												}
+												@include tab-pc {
+													font-size: vw_tab(22);
+													width: vw_tab(40);
+												}
+											}
+											&__title {
+												color: #dcc77e;
+												@include sp {
+													font-size: vw_sp(28);
+													width: calc(100% - vw_sp(70));//100% - index横幅
+												}
+												@include tab-pc {
+													font-size: vw_tab(22);
+													width: calc(100% - vw_tab(40));//100% - index横幅
+												}
+											}
+										}
+										.intro-content-list-readline {
+											@include sp {
+												padding-left: vw_sp(20);
+											}
+											@include tab-pc {
+												padding-left: vw_tab(40);
+											}
+											p {
+												color: #fff;
+												font-feature-settings: 'palt';
+												@include sp {
+													line-height: 1.4;
+													font-size: vw_sp(26);
+												}
+												@include tab-pc {
+													line-height: 1;
+													font-size: vw_tab(17);
+												}
+											}
+										}
+									}
+								}
+								&:not(:last-of-type) {
+									@include sp {
+										margin-bottom: vw_sp(10);
+									}
+									@include tab-pc {
+										margin-bottom: vw_tab(5);
+									}
+								}
+							}
+						}
+					}
+					.intro-content-logo {
+						@include sp {
+							width: 100%;
+						}
+						@include tab-pc {
+							display: grid;
+							place-items: center;
+							width: calc(100% - vw_tab(880));
+						}
+						figure {
+							@include sp {
+								width: vw_sp(311);
+								margin: 0 auto;
+							}
+							@include tab-pc {
+								width: vw_tab(311);
+							}
+						}
+					}
+				}
+			}
+		}
+		.subject {
+			@include sp {
+				padding: vw_sp(80) 0 vw_sp(110);
+			}
+			@include tab-pc {
+				padding-bottom: vw_tab(120);
+			}
+			.section-title {
+				@include tab-pc {
+					margin-top: vw_tab(-45);
+				}
+				h2 {
+					margin: 0 auto;
+					background-color: #fff;
+				}
+			}
+			.subject-list {
+				position: relative;
+				@include sp {
+					width: 100%;
+					margin-top: vw_sp(-60);
+				}
+				@include tab-pc {
+					margin: vw_tab(-100) auto 0;
+					width: vw_tab(1240);
+					display: flex;
+					flex-wrap: nowrap;
+					justify-content: space-between;
+				}
+				.slide-arrow {
+					@include sp {
+						width: vw_sp(75);
+						height: vw_sp(75);
+						top: vw_sp(100);
+					}
+					@include tab-pc {
+						display: none;
+					}
+					.triangle {
+						@include sp {
+							width: vw_sp(11);
+							height: vw_sp(13);
+						}
+						span {
+							background-color: #fff;
+						}
+					}
+					&--prev {
+						@include sp {
+							left: vw_sp(30);
+						}
+					}
+					&--next {
+						@include sp {
+							right: vw_sp(30);
+						}
+					}
+				}
+				.subject-list-element {
+					@include sp {
+						padding: 0 vw_sp(10);
+						width: calc(vw_sp(238) + vw_sp(20));//デザインサイズ + padding両サイド
+					}
+					@include tab-pc {
+						width: vw_tab(238);
+					}
+					&__person {
+						display: grid;
+						place-items: center bottom;
+						width: 100%;
+						@include sp {
+							height: vw_sp(300);
+						}
+						@include tab-pc {
+							height: vw_tab(310);
+						}
+						figure {
+							margin: 0 auto;
+							display: grid;
+							place-items: end;
+							@include sp {
+								margin-bottom: vw_sp(-10);
+							}
+							@include tab-pc {
+								margin-bottom: vw_tab(-10);
+							}
+						}
+					}
+					&__title {
+						display: grid;
+						place-items: center;
+						background-color: #221714;
+						width: 100%;
+						@include sp {
+							height: vw_sp(140);
+							border-radius: vw_sp(10);
+						}
+						@include tab-pc {
+							height: vw_tab(169);
+							border-radius: vw_tab(10);
+						}
+						p {
+							font-weight: bold;
+							text-align: center;
+							color: #fff;
+							@include sp {
+								line-height: 1.4;
+								font-size: vw_sp(26);
+							}
+							@include tab-pc {
+								line-height: 1.4;
+								font-size: vw_tab(25);
+							}
+						}
+					}
+					&--01 {
+						.subject-list-element__person {
+							figure {
+								@include sp {
+									width: vw_sp(95);
+								}
+								@include tab-pc {
+									width: vw_tab(95);
+								}
+							}
+						}
+					}
+					&--02 {
+						.subject-list-element__person {
+							figure {
+								@include sp {
+									width: vw_sp(95);
+								}
+								@include tab-pc {
+									width: vw_tab(90);
+								}
+							}
+						}
+					}
+					&--03 {
+						.subject-list-element__person {
+							figure {
+								@include sp {
+									width: vw_sp(116);
+								}
+								@include tab-pc {
+									width: vw_tab(116);
+								}
+							}
+						}
+					}
+					&--04 {
+						.subject-list-element__person {
+							figure {
+								@include sp {
+									width: vw_sp(87);
+								}
+								@include tab-pc {
+									width: vw_tab(87);
+								}
+							}
+						}
+					}
+					&--05 {
+						.subject-list-element__person {
+							figure {
+								@include sp {
+									width: vw_sp(95);
+								}
+								@include tab-pc {
+									width: vw_tab(95);
+								}
+							}
+						}
+					}
+				}
+			}
+		}
+		.format {
+			position: relative;
+			overflow: hidden;
+			background: linear-gradient(0deg, #d7d7d7 0%, #d7d7d7 13.4%, #f2f2f2 13.4%, #f2f2f2 100%);
+			@include sp {
+				padding: vw_sp(60) 0 vw_sp(150);
+			}
+			@include tab-pc {
+				padding: vw_tab(60) 0 vw_tab(90);
+			}
+			.format-graph {
+				margin: 0 auto;
+				position: relative;
+				@include sp {
+					width: vw_sp(741);
+					z-index: 2;
+				}
+				@include tab-pc {
+					width: vw_tab(868);
+				}
+				.format-title {
+					position: absolute;
+					top: 50%;
+					left: 50%;
+					transform: translate(-50%,-50%);
+					border-radius: 50%;
+					background-color: #fff;
+					will-change: filter;
+					display: grid;
+					place-items: center;
+					@include sp {
+						width: vw_sp(316);
+						height: vw_sp(316);
+						filter: drop-shadow(vw_sp(5) vw_sp(5) vw_sp(5) rgba(0,0,0,0.3));
+
+					}
+					@include tab-pc {
+						width: vw_tab(316);
+						height: vw_tab(316);
+						filter: drop-shadow(vw_tab(5) vw_tab(5) vw_tab(5) rgba(0,0,0,0.3));
+					}
+					h2 {
+						line-height: 1;
+						@include sp {
+							font-size: vw_sp(32);
+						}
+						@include tab-pc {
+							font-size: vw_tab(32);
+						}
+					}
+					&::after {
+						content: '';
+						display: block;
+						position: absolute;
+						border-color: #000;
+						border-style: solid;
+						top: 50%;
+						left: 50%;
+						transform: translate(-50%,-50%);
+						border-radius: 50%;
+						@include sp {
+							width: vw_sp(277);
+							height: vw_sp(277);
+							border-width: vw_sp(2);
+						}
+						@include tab-pc {
+							width: vw_tab(277);
+							height: vw_tab(277);
+							border-width: vw_tab(1);
+						}
+					}
+				}
+				&__bk {
+					width: 100%;
+					will-change: filter;
+					filter: drop-shadow(vw_tab(5) vw_tab(5) vw_tab(5) rgba(0,0,0,0.3));
+				}
+				.format-list {
+					position: absolute;
+					left: 50%;
+					top: 50%;
+					transform: translate(-50%,-50%);
+					z-index: 2;
+					@include sp {
+						width: vw_sp(741);
+						height: vw_sp(739);
+					}
+					@include tab-pc {
+						width: vw_tab(844);
+						height: vw_tab(841);
+					}
+					.format-list-element {
+						position: absolute;
+						@include sp {
+							width: vw_sp(200);
+						}
+						@include tab-pc {
+							width: vw_tab(200);
+						}
+						&__icon {
+							display: grid;
+							place-items: center end;
+							margin: 0 auto;
+							@include sp {
+								margin-bottom: vw_sp(10);
+								height: vw_sp(60);
+							}
+							@include tab-pc {
+								margin-bottom: vw_tab(20);
+								height: vw_tab(70);
+							}
+							figure {
+								margin: 0 auto;
+							}
+						}
+						&__title {
+							p {
+								font-weight: bold;
+								text-align: center;
+								color: #fff;
+								white-space: nowrap;
+								font-feature-settings: 'palt';
+								@include sp {
+									line-height: 1.4;
+									font-size: vw_sp(26);
+								}
+								@include tab-pc {
+									line-height: 1.2;
+									font-size: vw_tab(25);
+								}
+							}
+						}
+						&--01 {
+							@include sp {
+								top: vw_sp(70);
+								right: vw_sp(80);
+							}
+							@include tab-pc {
+								top: vw_tab(80);
+								right: vw_tab(110);
+							}
+							.format-list-element__icon {
+								figure {
+									@include sp {
+										width: vw_sp(63);
+									}
+									@include tab-pc {
+										width: vw_tab(72);
+									}
+								}
+							}
+						}
+						&--02 {
+							@include sp {
+								top: vw_sp(380);
+								right: vw_sp(20);
+							}
+							@include tab-pc {
+								top: vw_tab(430);
+								right: vw_tab(40);
+							}
+							.format-list-element__icon {
+								figure {
+									@include sp {
+										width: vw_sp(54);
+									}
+									@include tab-pc {
+										width: vw_tab(61);
+									}
+								}
+							}
+						}
+						&--03 {
+							left: 50%;
+							transform: translateX(-50%);
+							@include sp {
+								top: vw_sp(570);
+							}
+							@include tab-pc {
+								top: vw_tab(660);
+								
+							}
+							.format-list-element__icon {
+								figure {
+									@include sp {
+										width: vw_sp(61);
+									}
+									@include tab-pc {
+										width: vw_tab(73);
+									}
+								}
+							}
+							.format-list-element__title {
+								p {
+									color: #221714;
+								}
+							}
+						}
+						&--04 {
+							@include sp {
+								top: vw_sp(380);
+								left: vw_sp(30);
+							}
+							@include tab-pc {
+								top: vw_tab(430);
+								left: vw_tab(40);
+							}
+							.format-list-element__icon {
+								figure {
+									@include sp {
+										width: vw_sp(64);
+									}
+									@include tab-pc {
+										width: vw_tab(73);
+									}
+								}
+							}
+						}
+						&--05 {
+							@include sp {
+								top: vw_sp(70);
+								left: vw_sp(100);
+							}
+							@include tab-pc {
+								top: vw_tab(80);
+								left: vw_tab(130);
+							}
+							.format-list-element__icon {
+								figure {
+									@include sp {
+										width: vw_sp(53);
+									}
+									@include tab-pc {
+										width: vw_tab(60);
+									}
+								}
+							}
+						}
+					}
+				}
+			}
+			.speaker {
+				position: absolute;
+				bottom: 0;
+				@include sp {
+					z-index: 0;
+					width: vw_sp(380);
+					right: vw_sp(-160);
+				}
+				@include tab-pc {
+					z-index: 2;
+					width: vw_tab(314);
+					right: vw_tab(40);
+				}
+			}
+		}
+		.features {
+			@include sp {
+				padding: vw_sp(170) 0 vw_sp(270);
+				background-image: url(../../img/service/features_sp.jpg);
+			}
+			@include tab-pc {
+				padding: vw_tab(60) 0 vw_tab(70);
+				background-image: url(../../img/service/features_pc.jpg);
+			}
+			.section-title {
+				h2 {
+					margin: 0 auto;
+					background-color: #000;
+					border-style: solid;
+					border-color: #fff;
+					color: #fff;
+					@include tab-pc {
+						border-width: vw_tab(1);
+					}
+				}
+			}
+			.features-list {
+				position: relative;
+				z-index: 1;
+				overflow: hidden;
+				@include sp {
+					width: vw_sp(700);
+					margin-top: vw_sp(-50);
+				}
+				@include tab-pc {
+					width: vw_tab(660);
+					margin-top: vw_tab(-60);
+				}
+				.features-list-element {
+					background-color: #fff;
+					display: flex;
+					flex-wrap: nowrap;
+					width: 100%;
+					@include sp {
+						height: vw_sp(50);
+					}
+					@include tab-pc {
+						width: 100%;
+						height: vw_tab(35);
+					}
+					.features-list-arrow {
+						@include  tab-pc {
+							height: 100%;
+							display: grid;
+							place-items: center;
+							width: vw_tab(58);
+						}
+						&__icon {
+							@include tab-pc {
+								width: 100%;
+								background-color: #000;
+								position: relative;
+								height: vw_tab(1);
+							}
+							&:after {
+								@include tab-pc {
+									content: '';
+									display: block;
+									position: absolute;
+									right: 0;
+									top: 50%;
+									transform: translateY(-50%)rotate(40deg);
+									background-color: #000;
+									transform-origin: right;
+									width: vw_tab(10);
+									height: vw_tab(1);
+								}
+							}
+						}
+					}
+					.features-list-details {
+						@include sp {
+							width: 100%;
+						}
+						@include tab-pc {
+							width: calc(100% - vw_tab(58));//100% - arro横幅
+						}
+						.features-list-titleline {
+							height: 100%;
+							display: grid;
+							place-items: center end;
+							@include sp {
+								padding-right: vw_sp(30);
+							}
+							@include tab-pc {
+								padding-right: vw_tab(20);
+							}
+							&__title {
+								@include sp {
+									font-size: vw_sp(28);
+								}
+								@include tab-pc {
+									font-size: vw_tab(17);
+								}
+							}
+						}
+					}
+					&:not(:last-of-type) {
+						@include sp {
+							margin-bottom: vw_sp(10);
+						}
+						@include tab-pc {
+							margin-bottom: vw_tab(5);
+						}
+					}
+				}
+			}
+		}
+	}
+	&.management-branding {
+		.submenu {
+			.submenu-list {
+				.submenu-element {
+					&--management {
+						pointer-events: none;
+						.submenu-index {
+							color: #000;
+						}
+						.submenu-title {
+							color: #000;
+						}
+						&::after {
+							transform: translateX(-100%);
+						}
+					}
+				}
+			}
+		}
+		.intro {
+			// background-size: cover;
+			@include sp {
+				background-image: url(../../img/service/management/intro_bk_sp.jpg);
+				padding: vw_sp(60) 0 vw_sp(80);
+				background-size: 125% auto;
+				background-position: top center;
+				//   background-image: linear-gradient(90deg, rgba(255, 255, 255, 1), rgba(227, 227, 227, 1) 85%, rgba(250, 250, 250, 1));
+				background-color: #fafafa;
+			}
+			@include tab-pc {
+				background-image: url(../../img/service/management/intro_bk_pc.jpg);
+				padding: vw_tab(90) 0 vw_tab(110);
+				background-size: auto 66%;
+			}
+			.mainread {
+				@include sp {
+					margin-bottom: vw_sp(60);
+				}
+				@include tab-pc {
+					margin-bottom: vw_tab(80);
+				}
+			}
+			.subread {
+				@include sp {
+					margin-bottom: vw_sp(90);
+				}
+				@include tab-pc {
+					display: flex;
+					flex-wrap: nowrap;
+					align-items: flex-end;
+					margin-bottom: vw_tab(30);
+				}
+				.subread-txt {
+					@include sp {
+						width: 100%;
+						padding: 0 vw_sp(60);
+						margin-bottom: vw_sp(60);
+					}
+					@include tab-pc {
+						width: calc(100% - vw_tab(730));//100% - img横幅
+					}
+					p {
+						font-family: $font-yumincho;
+						@include sp {
+							line-height: 2.4;
+							font-size: vw_sp(28);
+						}
+						@include tab-pc {
+							line-height: 2.6;
+							font-size: vw_tab(22);
+						}
+					}
+				}
+				.subread-img {
+					@include sp {
+						width: 100%;
+					}
+					@include tab-pc {
+						width: vw_tab(730);
+						display: grid;
+						place-items: center;
+					}
+					figure {
+						@include sp {
+							width: vw_sp(600);
+						}
+						@include tab-pc {
+							width: vw_tab(311);
+						}
+					}
+				}
+			}
+			.intro-content {
+				.section-title {
+					h2 {
+						margin: 0 auto;
+					}
+				}
+				.intro-content-wrap {
+					position: relative;
+					z-index: 1;
+					width: 100%;
+					@include sp {
+						margin-top: vw_sp(-70);
+					}
+					@include tab-pc {
+						margin-top: vw_tab(-40);
+					}
+					.intro-content-listline {
+						position: relative;
+						margin: 0 auto;
+						@include sp {
+							margin-bottom: vw_sp(80);
+						}
+						@include tab-pc {
+							width: vw_tab(1240);
+						}
+						.intro-content-listwrap {
+							.intro-content-list {
+								position: relative;
+								z-index: 1;
+								@include sp {
+									width: vw_sp(700);
+									margin: 0 auto;
+								}
+								@include tab-pc {
+									width: 100%;
+									display: flex;
+									flex-wrap: wrap;
+									justify-content: space-between;
+									@include tab-pc {
+										row-gap: vw_tab(30);
+									}
+								}
+								.intro-content-list-element {
+									background-color: #231815;
+									display: flex;
+									flex-wrap: nowrap;
+									width: 100%;
+									@include sp {
+										padding: vw_sp(30) 0 vw_sp(40);
+									}
+									@include tab-pc {
+										width: vw_tab(600);
+									}
+									.intro-content-list-arrow {
+										height: 100%;
+										@include sp {
+											width: vw_sp(64);
+											padding-top: vw_sp(20);
+										}
+										@include  tab-pc {
+											width: vw_tab(58);
+											padding-top: vw_tab(40);
+										}
+										&__icon {
+											width: 100%;
+											background-color: #fff;
+											position: relative;
+											@include sp {
+												height: vw_sp(2);
+											}
+											@include tab-pc {
+												height: vw_tab(1);
+											}
+											&:after {
+												content: '';
+												display: block;
+												position: absolute;
+												right: 0;
+												top: 50%;
+												transform: translateY(-50%)rotate(40deg);
+												background-color: #fff;
+												transform-origin: right;
+												@include sp {
+													width: vw_sp(20);
+													height: vw_sp(2);
+												}
+												@include tab-pc {
+													width: vw_tab(10);
+													height: vw_tab(1);
+												}
+											}
+										}
+									}
+									.intro-content-list-details {
+										@include sp {
+											width: calc(100% - vw_sp(64));//100% - arrow横幅
+											padding-left: vw_sp(10);
+										}
+										@include tab-pc {
+											width: calc(100% - vw_tab(58));//100% - arrow横幅
+										}
+										.intro-content-list-details-wrap {
+											@include sp {
+												padding-right: vw_sp(30);
+											}
+											@include tab-pc {
+												padding: vw_tab(25) vw_tab(20) 0 0;
+											}
+											.intro-content-list-titleline {
+												width: 100%;
+												display: flex;
+												flex-wrap: nowrap;
+												@include sp {
+													margin-bottom: vw_sp(20);
+												}
+												@include tab-pc {
+													margin-bottom: vw_tab(20);
+												}
+												&__index {
+													color: #dcc77e;
+													text-align: center;
+													@include sp {
+														line-height: 1.4;
+														font-size: vw_sp(28);
+														width: vw_sp(40);
+													}
+													@include tab-pc {
+														line-height: 1.6;
+														font-size: vw_tab(22);
+														width: vw_tab(40);
+													}
+												}
+												&__title {
+													color: #dcc77e;
+													@include sp {
+														line-height: 1.6;
+														font-size: vw_sp(28);
+														width: calc(100% - vw_sp(40));//100% - index横幅
+													}
+													@include tab-pc {
+														line-height: 1.4;
+														font-size: vw_tab(22);
+														width: calc(100% - vw_tab(40));//100% - index横幅
+													}
+												}
+											}
+											.intro-content-list-readline {
+												p {
+													color: #fff;
+													font-feature-settings: 'palt';
+													@include sp {
+														line-height: 1.6;
+														font-size: vw_sp(28);
+													}
+													@include tab-pc {
+														line-height: 1.6;
+														font-size: vw_tab(17);
+													}
+													span {
+														color: #dcc77e;
+													}
+													&:not(:last-of-type) {
+														@include tab-pc {
+															margin-bottom: vw_tab(5);
+														}
+													}
+												}
+											}
+										}
+									}
+									&:not(:last-of-type) {
+										@include sp {
+											margin-bottom: vw_sp(10);
+										}
+									}
+								}
+								&--top {
+									@include sp {
+										margin-bottom: vw_sp(10);
+									}
+									@include tab-pc {
+										margin-bottom: vw_tab(30);
+									}
+									.intro-content-list-element {
+										@include tab-pc {
+											height: vw_tab(250);
+										}
+									}
+								}
+								&--middle {
+									@include sp {
+										margin-bottom: vw_sp(10);
+									}
+									@include tab-pc {
+										margin-bottom: vw_tab(30);
+										display: grid;
+										row-gap: vw_tab(30);
+										// grid-template-columns: vw_tab(250) 1fr;
+									}
+									.intro-content-list-element {
+										.intro-content-list-details {
+											.intro-content-list-details-wrap {
+												.intro-content-list-readline {
+													p {
+														&:not(:last-child) {
+															@include sp {
+																margin-bottom: vw_sp(10);
+															}
+														}
+													}
+													ul {
+														@include sp {
+															padding-left: vw_sp(40);
+															margin-bottom: vw_sp(10);
+														}
+														@include tab-pc {
+															padding-left: vw_tab(24);
+															margin-bottom: vw_tab(5);
+														}
+														li {
+															color: #dcc77e;
+															list-style: disc;
+															font-feature-settings: 'palt';
+															@include sp {
+																line-height: 1.6;
+																font-size: vw_sp(28);
+															}
+															@include tab-pc {
+																line-height: 1.6;
+																font-size: vw_tab(17);
+															}
+														}
+													}
+												}
+											}
+										}
+										&--05 {
+											@include tab-pc {
+												height: auto;
+												// height: vw_tab(250);
+												grid-row: 1 / 2;
+												grid-column: 1 / 2;
+											}
+										}
+										&--06 {
+											@include tab-pc {
+												height: vw_tab(447);
+												grid-row: 1 / 3;
+												grid-column: 2 / 3;
+											}
+										}
+										&--07 {
+											@include tab-pc {
+												// height: vw_tab(165);
+												height: auto;
+												grid-row: 2 / 3;
+												grid-column: 1 / 2;
+											}
+										}
+										&:not(:last-of-type) {
+											@include sp {
+												margin-bottom: vw_sp(10);
+											}
+										}
+									}
+								}
+								&--bottom {
+									.intro-content-list-element {
+										@include tab-pc {
+											height: vw_tab(165);
+										}
+									}
+								}
+							}
+						}
+					}
+				}
+				.moreline {
+					@include sp {
+						margin-bottom: vw_sp(80);
+					}
+					.linkbtn {
+						@include sp {
+							display: flex;
+							flex-wrap: nowrap;
+							align-items: center;
+							justify-content: center;
+							column-gap: vw_sp(20);
+						}
+					}
+				}
+			}
+			.logoline {
+				figure {
+					@include sp {
+						margin: 0 auto;
+						width: vw_sp(311);
+					}
+				}
+			}
+		}
+		.progress {
+			background-color: #f5f5f5;
+			position: relative;
+			@include sp {
+				padding: vw_sp(100) 0 vw_sp(120);
+			}
+			@include tab-pc {
+				padding: vw_tab(90) 0 vw_tab(100);
+			}
+			.section-title {
+				h2 {
+					margin: 0 auto;
+					background-color: #fff;
+				}
+			}
+			.speaker {
+				position: absolute;
+				@include sp {
+					width: vw_sp(243);
+					top: vw_sp(-210);
+					right: vw_sp(10);
+				}
+				@include tab-pc {
+					width: vw_tab(269);
+					top: vw_tab(-270);
+					right: vw_tab(90);
+				}
+			}
+			.progress-slide {
+				width: 100%;
+				@include sp {
+					overflow: scroll;
+				}
+				.progress-list {
+					display: flex;
+					flex-wrap: nowrap;
+					margin: 0 auto;
+					@include sp {
+						width: vw_sp(1250);
+						padding-right: vw_sp(86);
+					}
+					@include tab-pc {
+						width: vw_tab(1250);
+						padding-right: vw_tab(86);
+					}
+					.progress-list-element {
+						position: relative;
+						@include sp {
+							width: vw_sp(293);
+							height: vw_sp(426);
+							padding-top: vw_sp(80);
+						}
+						@include tab-pc {
+							width: vw_tab(290);
+							height: vw_tab(426);
+							padding-top: vw_tab(70);
+						}
+						&__index {
+							width: 100%;
+							clip-path: polygon(0 0, 90% 0, 100% 100%, 0% 100%);
+							display: grid;
+							place-items: center;
+							@include sp {
+								height: vw_sp(52);
+							}
+							@include tab-pc {
+								height: vw_tab(52);
+							}
+							p {
+								line-height: 1;
+								font-weight: bold;
+								font-family: $font-futura_pt_cond;
+								color: #fff;
+								@include sp {
+									font-size: vw_sp(45);
+								}
+								@include tab-pc {
+									font-size: vw_tab(45);
+								}
+							}
+						}
+						&__icon {
+							width: 100%;
+							display: grid;
+							place-items: end center;
+							@include sp {
+								height: vw_sp(100);
+								margin-bottom: vw_sp(20);
+								padding-right: vw_sp(20);
+							}
+							@include tab-pc {
+								height: vw_tab(90);
+								margin-bottom: vw_tab(30);
+								padding-right: vw_tab(30);
+							}
+							figure {
+								margin-left: auto;
+							}
+						}
+						&__read {
+							display: grid;
+							place-items: start end;
+							@include sp {
+								padding-right: vw_sp(20);
+							}
+							@include tab-pc {
+								padding-right: vw_tab(30);
+							}
+							p {
+								font-feature-settings: 'palt';
+								font-weight: bold;
+								line-height: 1.4;
+								@include sp {
+									font-size: vw_sp(24);
+								}
+								@include tab-pc {
+									font-size: vw_tab(22);
+								}
+							}
+						}
+						.partition {
+							position: absolute;
+							top: 0;
+							top: 0;
+							height: 100%;
+							overflow: hidden;
+							@include sp {
+								width: vw_sp(126);
+							}
+							@include tab-pc {
+								width: vw_tab(126);
+							}
+							figure {
+								width: 100%;
+								height: 100%;
+								@include sp {
+									padding-right: vw_sp(20);
+									filter: drop-shadow(vw_sp(10) 0 vw_sp(6) rgba(0,0,0,0.2));
+								}
+								@include tab-pc {
+									padding-right: vw_tab(10);
+									filter: drop-shadow(vw_tab(5) 0 vw_tab(3) rgba(0,0,0,0.2));
+								}
+								img {
+									width: 100%;
+									height: 100%;
+								}
+							}
+							&--left {
+								left: 0;
+							}
+							&--right {
+								@include sp {
+									right: vw_sp(-130);
+								}
+								@include tab-pc {
+									right: vw_tab(-130);
+								}
+							}
+						}
+						&--01 {
+							.progress-list-element__index {
+								background-color: #717071;
+							}
+							.progress-list-element__icon {
+								figure {
+									@include sp {
+										width: vw_sp(83);
+									}
+									@include tab-pc {
+										width: vw_tab(83);
+									}
+								}
+							}
+						}
+						&--02 {
+							.progress-list-element__index {
+								background-color: #471c0c;
+							}
+							.progress-list-element__icon {
+								figure {
+									@include sp {
+										width: vw_sp(87);
+									}
+									@include tab-pc {
+										width: vw_tab(87);
+									}
+								}
+							}
+						}
+						&--03 {
+							.progress-list-element__index {
+								background-color: #94a1a7;
+							}
+							.progress-list-element__icon {
+								figure {
+									@include sp {
+										width: vw_sp(79);
+									}
+									@include tab-pc {
+										width: vw_tab(79);
+									}
+								}
+							}
+						}
+						&--04 {
+							.progress-list-element__index {
+								background-color: #000;
+							}
+							.progress-list-element__icon {
+								figure {
+									@include sp {
+										width: vw_sp(82);
+									}
+									@include tab-pc {
+										width: vw_tab(82);
+									}
+								}
+							}
+						}
+					}
+				}
+			}
+		}
+		.subject {
+			@include sp {
+				padding: vw_sp(140) 0 vw_sp(110);
+			}
+			@include tab-pc {
+				padding: vw_tab(40) 0 vw_tab(120);
+			}
+			.section-title {
+				h2 {
+					margin: 0 auto;
+					background-color: #fff;
+				}
+			}
+			.subject-list {
+				position: relative;
+				@include sp {
+					width: 100%;
+					margin-top: vw_sp(-100);
+				}
+				@include tab-pc {
+					margin: vw_tab(-100) auto 0;
+					width: vw_tab(1240);
+					display: flex;
+					flex-wrap: nowrap;
+					justify-content: space-between;
+				}
+				.slide-arrow {
+					@include sp {
+						width: vw_sp(75);
+						height: vw_sp(75);
+						top: vw_sp(100);
+					}
+					@include tab-pc {
+						display: none;
+					}
+					.triangle {
+						@include sp {
+							width: vw_sp(11);
+							height: vw_sp(13);
+						}
+						span {
+							background-color: #fff;
+						}
+					}
+					&--prev {
+						@include sp {
+							left: vw_sp(30);
+						}
+					}
+					&--next {
+						@include sp {
+							right: vw_sp(30);
+						}
+					}
+				}
+				.subject-list-element {
+					@include sp {
+						padding: 0 vw_sp(10);
+						width: calc(vw_sp(238) + vw_sp(20));//デザインサイズ + padding両サイド
+					}
+					@include tab-pc {
+						width: vw_tab(238);
+					}
+					&__person {
+						display: grid;
+						place-items: center bottom;
+						width: 100%;
+						@include sp {
+							height: vw_sp(300);
+						}
+						@include tab-pc {
+							height: vw_tab(310);
+						}
+						figure {
+							margin: 0 auto;
+							display: grid;
+							place-items: end;
+							@include sp {
+								margin-bottom: vw_sp(-10);
+							}
+							@include tab-pc {
+								margin-bottom: vw_tab(-10);
+							}
+						}
+					}
+					&__title {
+						display: grid;
+						place-items: center;
+						background-color: #221714;
+						width: 100%;
+						@include sp {
+							height: vw_sp(140);
+							border-radius: vw_sp(10);
+						}
+						@include tab-pc {
+							height: vw_tab(169);
+							border-radius: vw_tab(10);
+						}
+						p {
+							font-weight: bold;
+							text-align: center;
+							color: #fff;
+							@include sp {
+								line-height: 1.4;
+								font-size: vw_sp(26);
+							}
+							@include tab-pc {
+								line-height: 1.4;
+								font-size: vw_tab(25);
+							}
+						}
+					}
+					&--01 {
+						.subject-list-element__person {
+							figure {
+								@include sp {
+									width: vw_sp(116);
+								}
+								@include tab-pc {
+									width: vw_tab(116);
+								}
+							}
+						}
+					}
+					&--02 {
+						.subject-list-element__person {
+							figure {
+								@include sp {
+									width: vw_sp(95);
+								}
+								@include tab-pc {
+									width: vw_tab(95);
+								}
+							}
+						}
+					}
+					&--03 {
+						.subject-list-element__person {
+							figure {
+								@include sp {
+									width: vw_sp(95);
+								}
+								@include tab-pc {
+									width: vw_tab(95);
+								}
+							}
+						}
+					}
+					&--04 {
+						.subject-list-element__person {
+							figure {
+								@include sp {
+									width: vw_sp(87);
+								}
+								@include tab-pc {
+									width: vw_tab(87);
+								}
+							}
+						}
+					}
+					&--05 {
+						.subject-list-element__person {
+							figure {
+								@include sp {
+									width: vw_sp(90);
+								}
+								@include tab-pc {
+									width: vw_tab(90);
+								}
+							}
+						}
+					}
+				}
+			}
+		}
+	}
+	&.training-development {
+		.submenu {
+			.submenu-list {
+				.submenu-element {
+					&--training {
+						pointer-events: none;
+						.submenu-index {
+							color: #000;
+						}
+						.submenu-title {
+							color: #000;
+						}
+						&::after {
+							transform: translateX(-100%);
+						}
+					}
+				}
+			}
+		}
+		.intro {
+			background-size: cover;
+			@include sp {
+				background-image: url(../../img/service/training/intro_bk_sp.jpg);
+				padding: vw_sp(60) 0 vw_sp(80);
+				background-position: center;
+			}
+			@include tab-pc {
+				background-image: url(../../img/service/training/intro_bk_pc.jpg);
+				padding: vw_tab(90) 0 vw_tab(110);
+			}
+			.intro-content {
+				.section-title {
+					h2 {
+						margin: 0 auto;
+					}
+				}
+				.intro-content-wrap {
+					position: relative;
+					z-index: 1;
+					width: 100%;
+					@include sp {
+						margin-top: vw_sp(-60);
+					}
+					@include tab-pc {
+						display: flex;
+						flex-wrap: nowrap;
+						align-items: center;
+						flex-direction: row-reverse;
+						margin-top: vw_tab(-60);
+					}
+					.intro-content-listline {
+						position: relative;
+						@include sp {
+							margin-bottom: vw_sp(80);
+						}
+						@include tab-pc {
+							width: vw_tab(880);
+						}
+						.intro-content-listtitle {
+							position: absolute;
+							z-index: 0;
+							@include sp {
+								top: vw_sp(-66);
+								right: vw_sp(40);
+							}
+							@include tab-pc {
+								top: vw_tab(-95);
+								right: vw_tab(145);
+							}
+							figure {
+								@include sp {
+									width: vw_sp(216);
+								}
+								@include tab-pc {
+									width: vw_tab(392);
+								}
+							}
+						}
+						.intro-content-list {
+							position: relative;
+							z-index: 1;
+							overflow: hidden;
+							@include sp {
+								width: vw_sp(700);
+								margin: 0 auto;
+							}
+							@include tab-pc {
+								width: 100%;
+							}
+							.intro-content-list-element {
+								background-color: #231815;
+								display: flex;
+								flex-wrap: nowrap;
+								width: 100%;
+								@include sp {
+									height: vw_sp(150);
+								}
+								@include tab-pc {
+									height: vw_tab(85);
+								}
+								.intro-content-list-arrow {
+									height: 100%;
+									display: grid;
+									place-items: center;
+									@include sp {
+										width: vw_sp(58);
+									}
+									@include  tab-pc {
+										width: vw_tab(58);
+									}
+									&__icon {
+										width: 100%;
+										background-color: #fff;
+										position: relative;
+										@include sp {
+											height: vw_sp(2);
+										}
+										@include tab-pc {
+											height: vw_tab(1);
+										}
+										&:after {
+											content: '';
+											display: block;
+											position: absolute;
+											right: 0;
+											top: 50%;
+											transform: translateY(-50%)rotate(40deg);
+											background-color: #fff;
+											transform-origin: right;
+											@include sp {
+												width: vw_sp(20);
+												height: vw_sp(2);
+											}
+											@include tab-pc {
+												width: vw_tab(10);
+												height: vw_tab(1);
+											}
+										}
+									}
+								}
+								.intro-content-list-details {
+									display: grid;
+									place-items: center start;
+									@include sp {
+										width: calc(100% - vw_sp(58));//100% - arro横幅
+									}
+									@include tab-pc {
+										width: calc(100% - vw_tab(58));//100% - arro横幅
+									}
+									.intro-content-list-details-wrap {
+										@include sp {
+											padding-right: vw_sp(30);
+										}
+										@include tab-pc {
+											padding-right: vw_tab(20);
+										}
+										.intro-content-list-titleline {
+											width: 100%;
+											display: flex;
+											flex-wrap: nowrap;
+											align-items: center;
+											@include sp {
+												margin-bottom: vw_sp(5);
+											}
+											@include tab-pc {
+												margin-bottom: vw_tab(5);
+											}
+											&__index {
+												line-height: 1;
+												display: grid;
+												place-items: center;
+												color: #dcc77e;
+												@include sp {
+													font-size: vw_sp(28);
+													width: vw_sp(70);
+												}
+												@include tab-pc {
+													font-size: vw_tab(22);
+													width: vw_tab(40);
+												}
+											}
+											&__title {
+												color: #dcc77e;
+												@include sp {
+													font-size: vw_sp(28);
+													width: calc(100% - vw_sp(70));//100% - index横幅
+												}
+												@include tab-pc {
+													font-size: vw_tab(22);
+													width: calc(100% - vw_tab(40));//100% - index横幅
+												}
+											}
+										}
+										.intro-content-list-readline {
+											@include sp {
+												padding-left: vw_sp(20);
+											}
+											@include tab-pc {
+												padding-left: vw_tab(40);
+											}
+											p {
+												color: #fff;
+												font-feature-settings: 'palt';
+												@include sp {
+													line-height: 1.4;
+													font-size: vw_sp(26);
+												}
+												@include tab-pc {
+													line-height: 1;
+													font-size: vw_tab(17);
+												}
+											}
+										}
+									}
+								}
+								&:not(:last-of-type) {
+									@include sp {
+										margin-bottom: vw_sp(10);
+									}
+									@include tab-pc {
+										margin-bottom: vw_tab(5);
+									}
+								}
+							}
+						}
+					}
+					.intro-content-logo {
+						@include sp {
+							width: 100%;
+						}
+						@include tab-pc {
+							display: grid;
+							place-items: center;
+							width: calc(100% - vw_tab(880));
+						}
+						figure {
+							@include sp {
+								width: vw_sp(311);
+								margin: 0 auto;
+							}
+							@include tab-pc {
+								width: vw_tab(311);
+							}
+						}
+					}
+				}
+			}
+		}
+		.subject {
+			@include sp {
+				padding: vw_sp(80) 0 vw_sp(110);
+			}
+			@include tab-pc {
+				padding-bottom: vw_tab(120);
+			}
+			.section-title {
+				@include tab-pc {
+					margin-top: vw_tab(-45);
+				}
+				h2 {
+					margin: 0 auto;
+					background-color: #fff;
+				}
+			}
+			.subject-list {
+				position: relative;
+				@include sp {
+					width: 100%;
+					margin-top: vw_sp(-60);
+				}
+				@include tab-pc {
+					margin: vw_tab(-100) auto 0;
+					width: vw_tab(1240);
+					display: flex;
+					flex-wrap: nowrap;
+					justify-content: space-between;
+				}
+				.slide-arrow {
+					@include sp {
+						width: vw_sp(75);
+						height: vw_sp(75);
+						top: vw_sp(100);
+					}
+					@include tab-pc {
+						display: none;
+					}
+					.triangle {
+						@include sp {
+							width: vw_sp(11);
+							height: vw_sp(13);
+						}
+						span {
+							background-color: #fff;
+						}
+					}
+					&--prev {
+						@include sp {
+							left: vw_sp(30);
+						}
+					}
+					&--next {
+						@include sp {
+							right: vw_sp(30);
+						}
+					}
+				}
+				.subject-list-element {
+					@include sp {
+						padding: 0 vw_sp(10);
+						width: calc(vw_sp(238) + vw_sp(20));//デザインサイズ + padding両サイド
+					}
+					@include tab-pc {
+						width: vw_tab(238);
+					}
+					&__person {
+						display: grid;
+						place-items: center bottom;
+						width: 100%;
+						@include sp {
+							height: vw_sp(300);
+						}
+						@include tab-pc {
+							height: vw_tab(310);
+						}
+						figure {
+							margin: 0 auto;
+							display: grid;
+							place-items: end;
+							@include sp {
+								margin-bottom: vw_sp(-10);
+							}
+							@include tab-pc {
+								margin-bottom: vw_tab(-10);
+							}
+						}
+					}
+					&__title {
+						display: grid;
+						place-items: center;
+						background-color: #221714;
+						width: 100%;
+						@include sp {
+							height: vw_sp(140);
+							border-radius: vw_sp(10);
+						}
+						@include tab-pc {
+							height: vw_tab(169);
+							border-radius: vw_tab(10);
+						}
+						p {
+							font-weight: bold;
+							text-align: center;
+							color: #fff;
+							@include sp {
+								line-height: 1.4;
+								font-size: vw_sp(26);
+							}
+							@include tab-pc {
+								line-height: 1.4;
+								font-size: vw_tab(25);
+							}
+						}
+					}
+					&--01 {
+						.subject-list-element__person {
+							figure {
+								@include sp {
+									width: vw_sp(95);
+								}
+								@include tab-pc {
+									width: vw_tab(95);
+								}
+							}
+						}
+					}
+					&--02 {
+						.subject-list-element__person {
+							figure {
+								@include sp {
+									width: vw_sp(95);
+								}
+								@include tab-pc {
+									width: vw_tab(90);
+								}
+							}
+						}
+					}
+					&--03 {
+						.subject-list-element__person {
+							figure {
+								@include sp {
+									width: vw_sp(116);
+								}
+								@include tab-pc {
+									width: vw_tab(116);
+								}
+							}
+						}
+					}
+					&--04 {
+						.subject-list-element__person {
+							figure {
+								@include sp {
+									width: vw_sp(87);
+								}
+								@include tab-pc {
+									width: vw_tab(87);
+								}
+							}
+						}
+					}
+					&--05 {
+						.subject-list-element__person {
+							figure {
+								@include sp {
+									width: vw_sp(95);
+								}
+								@include tab-pc {
+									width: vw_tab(95);
+								}
+							}
+						}
+					}
+				}
+			}
+		}
+		.features {
+			@include sp {
+				padding: vw_sp(170) 0 vw_sp(270);
+				background-image: url(../../img/service/features_sp.jpg);
+			}
+			@include tab-pc {
+				padding: vw_tab(60) 0 vw_tab(70);
+				background-image: url(../../img/service/features_pc.jpg);
+			}
+			.section-title {
+				h2 {
+					margin: 0 auto;
+					background-color: #000;
+					border-style: solid;
+					border-color: #fff;
+					color: #fff;
+					@include tab-pc {
+						border-width: vw_tab(1);
+					}
+				}
+			}
+			.features-list {
+				position: relative;
+				z-index: 1;
+				overflow: hidden;
+				@include sp {
+					width: vw_sp(700);
+					margin-top: vw_sp(-50);
+				}
+				@include tab-pc {
+					width: vw_tab(660);
+					margin-top: vw_tab(-60);
+				}
+				.features-list-element {
+					background-color: #fff;
+					display: flex;
+					flex-wrap: nowrap;
+					width: 100%;
+					@include sp {
+						height: vw_sp(50);
+					}
+					@include tab-pc {
+						width: 100%;
+						height: vw_tab(35);
+					}
+					.features-list-arrow {
+						@include  tab-pc {
+							height: 100%;
+							display: grid;
+							place-items: center;
+							width: vw_tab(58);
+						}
+						&__icon {
+							@include tab-pc {
+								width: 100%;
+								background-color: #000;
+								position: relative;
+								height: vw_tab(1);
+							}
+							&:after {
+								@include tab-pc {
+									content: '';
+									display: block;
+									position: absolute;
+									right: 0;
+									top: 50%;
+									transform: translateY(-50%)rotate(40deg);
+									background-color: #000;
+									transform-origin: right;
+									width: vw_tab(10);
+									height: vw_tab(1);
+								}
+							}
+						}
+					}
+					.features-list-details {
+						@include sp {
+							width: 100%;
+						}
+						@include tab-pc {
+							width: calc(100% - vw_tab(58));//100% - arro横幅
+						}
+						.features-list-titleline {
+							height: 100%;
+							display: grid;
+							place-items: center end;
+							@include sp {
+								padding-right: vw_sp(30);
+							}
+							@include tab-pc {
+								padding-right: vw_tab(20);
+							}
+							&__title {
+								@include sp {
+									font-size: vw_sp(28);
+								}
+								@include tab-pc {
+									font-size: vw_tab(17);
+								}
+							}
+						}
+					}
+					&:not(:last-of-type) {
+						@include sp {
+							margin-bottom: vw_sp(10);
+						}
+						@include tab-pc {
+							margin-bottom: vw_tab(5);
+						}
+					}
+				}
+			}
+		}
+	}
+}

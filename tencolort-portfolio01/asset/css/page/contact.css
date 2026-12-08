@@ -1,0 +1,915 @@
+@charset "UTF-8";
+.mainnav .mainmenu .mainmenu-element--contact a {
+  pointer-events: none;
+}
+.mainnav .mainmenu .mainmenu-element--contact a .jp {
+  color: #fdc030;
+}
+.mainnav .mainmenu .mainmenu-element--contact a .en {
+  color: #fdc030;
+}
+
+.fixbanner-project {
+  visibility: hidden;
+}
+
+@media (max-width: 767px) {
+  footer .footer-menuline .footer-menuline-banner {
+    display: none;
+  }
+}
+@media (min-width: 768px) {
+  footer .footer-menuline .footer-menuline-banner {
+    visibility: hidden;
+  }
+}
+
+@media (max-width: 767px) {
+  body .common-mv {
+    background-image: url(../../img/contact/mv_sp.jpg);
+  }
+}
+@media (min-width: 768px) {
+  body .common-mv {
+    background-image: url(../../img/contact/mv_pc.jpg);
+  }
+}
+@media (max-width: 767px) {
+  body.contact .intro {
+    padding: 7.5vw 0 15vw;
+  }
+}
+@media (min-width: 768px) {
+  body.contact .intro {
+    display: flex;
+    flex-wrap: nowrap;
+    padding: 3.5714285714vw 0 7.1428571429vw;
+  }
+}
+@media (max-width: 767px) {
+  body.contact .intro .readline {
+    margin: 0 auto 7.5vw;
+    width: 75vw;
+  }
+}
+@media (min-width: 768px) {
+  body.contact .intro .readline {
+    order: 2;
+    width: calc(100% - 43.5714285714vw);
+    padding-left: 7.1428571429vw;
+  }
+}
+@media (max-width: 767px) {
+  body.contact .intro .readline .titleline {
+    margin-bottom: 7.5vw;
+  }
+}
+@media (min-width: 768px) {
+  body.contact .intro .readline .titleline {
+    margin-bottom: 3.5714285714vw;
+  }
+}
+body.contact .intro .readline .titleline h2 {
+  font-family: "游明朝体", "Yu Mincho", YuMincho, fot-udmincho-pr6n, "ヒラギノ明朝 Pro", "Hiragino Mincho Pro", "MS P明朝", "MS PMincho", serif;
+}
+@media (max-width: 767px) {
+  body.contact .intro .readline .titleline h2 {
+    line-height: 1.1;
+    font-size: 11.75vw;
+  }
+}
+@media (min-width: 768px) {
+  body.contact .intro .readline .titleline h2 {
+    line-height: 1.2;
+    font-size: 6.7142857143vw;
+  }
+}
+body.contact .intro .readline .titleline h2 span {
+  color: #957b67;
+}
+body.contact .intro .readline .txtline p {
+  font-family: "游明朝体", "Yu Mincho", YuMincho, fot-udmincho-pr6n, "ヒラギノ明朝 Pro", "Hiragino Mincho Pro", "MS P明朝", "MS PMincho", serif;
+  white-space: nowrap;
+}
+@media (max-width: 767px) {
+  body.contact .intro .readline .txtline p {
+    line-height: 2;
+    font-size: 3.5vw;
+  }
+}
+@media (min-width: 768px) {
+  body.contact .intro .readline .txtline p {
+    line-height: 2;
+    font-size: 1.7857142857vw;
+  }
+}
+body.contact .intro .readline .txtline p span {
+  color: #957b67;
+}
+@media (max-width: 767px) {
+  body.contact .intro .imgline {
+    margin: 0 auto;
+    width: 75vw;
+  }
+}
+@media (min-width: 768px) {
+  body.contact .intro .imgline {
+    order: 1;
+    width: 43.5714285714vw;
+  }
+}
+body.contact .intro .imgline figure {
+  width: 100%;
+}
+body.contact .programs {
+  position: relative;
+  width: 100%;
+}
+@media (max-width: 767px) {
+  body.contact .programs {
+    padding-bottom: 18.75vw;
+  }
+}
+@media (min-width: 768px) {
+  body.contact .programs {
+    padding-bottom: 5.7142857143vw;
+  }
+}
+body.contact .programs .programs-title h3 {
+  font-family: "游明朝体", "Yu Mincho", YuMincho, fot-udmincho-pr6n, "ヒラギノ明朝 Pro", "Hiragino Mincho Pro", "MS P明朝", "MS PMincho", serif;
+  text-align: center;
+}
+@media (max-width: 767px) {
+  body.contact .programs .programs-title h3 {
+    line-height: 1.4;
+    font-size: 3.5vw;
+    margin-bottom: 6.25vw;
+  }
+}
+@media (min-width: 768px) {
+  body.contact .programs .programs-title h3 {
+    line-height: 1.4;
+    font-size: 1.7857142857vw;
+    margin-bottom: 4.2857142857vw;
+  }
+}
+@media (max-width: 767px) {
+  body.contact .programs .programsimage {
+    width: 42.5vw;
+    margin: 0 auto 5vw;
+    box-shadow: 0.75vw 0.75vw 1.375vw 0 rgba(0, 0, 0, 0.2);
+  }
+}
+@media (min-width: 768px) {
+  body.contact .programs .programsimage {
+    position: absolute;
+    left: 50%;
+    top: 50%;
+    transform: translate(-50%, -50%);
+    width: 24.2857142857vw;
+    box-shadow: 0.4285714286vw 0.4285714286vw 0.7857142857vw 0 rgba(0, 0, 0, 0.2);
+  }
+}
+body.contact .programs .programsimage figure {
+  width: 100%;
+}
+body.contact .programs .programslist {
+  margin: 0 auto;
+  display: flex;
+  flex-wrap: wrap;
+}
+@media (max-width: 767px) {
+  body.contact .programs .programslist {
+    width: 84vw;
+  }
+}
+@media (min-width: 768px) {
+  body.contact .programs .programslist {
+    width: 85.7142857143vw;
+  }
+}
+body.contact .programs .programslist .programslist-line {
+  width: 50%;
+}
+@media (max-width: 767px) {
+  body.contact .programs .programslist .programslist-line .programslist-element {
+    width: 39.375vw;
+  }
+}
+@media (min-width: 768px) {
+  body.contact .programs .programslist .programslist-line .programslist-element {
+    width: 25.7142857143vw;
+  }
+}
+body.contact .programs .programslist .programslist-line .programslist-element .programslist-banner {
+  display: flex;
+  flex-wrap: nowrap;
+  align-items: center;
+  margin: 0 auto;
+  position: relative;
+}
+@media (max-width: 767px) {
+  body.contact .programs .programslist .programslist-line .programslist-element .programslist-banner {
+    width: 100%;
+    height: 14.625vw;
+    margin-bottom: 2.5vw;
+  }
+}
+@media (min-width: 768px) {
+  body.contact .programs .programslist .programslist-line .programslist-element .programslist-banner {
+    width: 22.5vw;
+    height: 8.3571428571vw;
+    margin-bottom: 1.4285714286vw;
+  }
+}
+@media (max-width: 767px) {
+  body.contact .programs .programslist .programslist-line .programslist-element .programslist-banner .programslist-banner-icon {
+    width: 13.75vw;
+  }
+}
+@media (min-width: 768px) {
+  body.contact .programs .programslist .programslist-line .programslist-element .programslist-banner .programslist-banner-icon {
+    width: 6.0714285714vw;
+  }
+}
+body.contact .programs .programslist .programslist-line .programslist-element .programslist-banner .programslist-banner-icon figure {
+  margin: 0 auto;
+}
+@media (max-width: 767px) {
+  body.contact .programs .programslist .programslist-line .programslist-element .programslist-banner .programslist-banner-title {
+    width: calc(100% - 13.75vw);
+  }
+}
+@media (min-width: 768px) {
+  body.contact .programs .programslist .programslist-line .programslist-element .programslist-banner .programslist-banner-title {
+    width: calc(100% - 6.0714285714vw);
+  }
+}
+body.contact .programs .programslist .programslist-line .programslist-element .programslist-banner .programslist-banner-title p {
+  font-family: "futura-pt", sans-serif;
+  color: #fff;
+  text-align: center;
+  font-weight: bold;
+  white-space: nowrap;
+}
+@media (max-width: 767px) {
+  body.contact .programs .programslist .programslist-line .programslist-element .programslist-banner .programslist-banner-title p {
+    line-height: 1.2;
+    font-size: 4vw;
+  }
+}
+@media (min-width: 768px) {
+  body.contact .programs .programslist .programslist-line .programslist-element .programslist-banner .programslist-banner-title p {
+    line-height: 1;
+    font-size: 2.5vw;
+  }
+}
+@media (min-width: 768px) {
+  body.contact .programs .programslist .programslist-line .programslist-element .programslist-banner::after {
+    content: "";
+    display: block;
+    position: absolute;
+    top: 50%;
+    transform: translateY(-50%);
+    height: 0.1428571429vw;
+    width: 5vw;
+  }
+}
+@media (min-width: 768px) {
+  body.contact .programs .programslist .programslist-line .programslist-element .programslist-banner::before {
+    content: "";
+    display: block;
+    position: absolute;
+    top: 50%;
+    height: 0.1428571429vw;
+    width: 5.7142857143vw;
+  }
+}
+body.contact .programs .programslist .programslist-line .programslist-element .programslist-read p {
+  text-align: center;
+  white-space: nowrap;
+  font-weight: bold;
+}
+@media (max-width: 767px) {
+  body.contact .programs .programslist .programslist-line .programslist-element .programslist-read p {
+    line-height: 1.4;
+    font-size: 3.25vw;
+  }
+}
+@media (min-width: 768px) {
+  body.contact .programs .programslist .programslist-line .programslist-element .programslist-read p {
+    line-height: 1;
+    font-size: 1.5714285714vw;
+  }
+}
+body.contact .programs .programslist .programslist-line .programslist-element--01 .programslist-banner {
+  background-color: #0b6e88;
+}
+@media (max-width: 767px) {
+  body.contact .programs .programslist .programslist-line .programslist-element--01 .programslist-banner .programslist-banner-icon figure {
+    width: 6.625vw;
+  }
+}
+@media (min-width: 768px) {
+  body.contact .programs .programslist .programslist-line .programslist-element--01 .programslist-banner .programslist-banner-icon figure {
+    width: 3.7857142857vw;
+  }
+}
+@media (min-width: 768px) {
+  body.contact .programs .programslist .programslist-line .programslist-element--01 .programslist-banner::after {
+    background-color: #0b6e88;
+    left: calc(100% + 1.4285714286vw);
+  }
+}
+@media (min-width: 768px) {
+  body.contact .programs .programslist .programslist-line .programslist-element--01 .programslist-banner::before {
+    background-color: #0b6e88;
+    left: calc(100% + 6.4285714286vw);
+    transform: translateY(-50%) rotate(30deg);
+    transform-origin: left;
+  }
+}
+body.contact .programs .programslist .programslist-line .programslist-element--02 .programslist-banner {
+  background-color: #807f80;
+}
+@media (max-width: 767px) {
+  body.contact .programs .programslist .programslist-line .programslist-element--02 .programslist-banner .programslist-banner-icon figure {
+    width: 8vw;
+  }
+}
+@media (min-width: 768px) {
+  body.contact .programs .programslist .programslist-line .programslist-element--02 .programslist-banner .programslist-banner-icon figure {
+    width: 3.4285714286vw;
+  }
+}
+@media (min-width: 768px) {
+  body.contact .programs .programslist .programslist-line .programslist-element--02 .programslist-banner::after {
+    background-color: #807f80;
+    left: calc(100% + 1.4285714286vw);
+  }
+}
+@media (min-width: 768px) {
+  body.contact .programs .programslist .programslist-line .programslist-element--02 .programslist-banner::before {
+    display: none;
+  }
+}
+body.contact .programs .programslist .programslist-line .programslist-element--03 .programslist-banner {
+  background-color: #c5b29a;
+}
+@media (max-width: 767px) {
+  body.contact .programs .programslist .programslist-line .programslist-element--03 .programslist-banner .programslist-banner-icon figure {
+    width: 8.125vw;
+  }
+}
+@media (min-width: 768px) {
+  body.contact .programs .programslist .programslist-line .programslist-element--03 .programslist-banner .programslist-banner-icon figure {
+    width: 4.6428571429vw;
+  }
+}
+@media (min-width: 768px) {
+  body.contact .programs .programslist .programslist-line .programslist-element--03 .programslist-banner::after {
+    background-color: #c5b29a;
+    left: calc(100% + 1.4285714286vw);
+  }
+}
+@media (min-width: 768px) {
+  body.contact .programs .programslist .programslist-line .programslist-element--03 .programslist-banner::before {
+    background-color: #c5b29a;
+    left: calc(100% + 6.4285714286vw);
+    transform: translateY(-50%) rotate(-30deg);
+    transform-origin: left;
+  }
+}
+body.contact .programs .programslist .programslist-line .programslist-element--04 .programslist-banner {
+  background-color: #000;
+}
+@media (max-width: 767px) {
+  body.contact .programs .programslist .programslist-line .programslist-element--04 .programslist-banner .programslist-banner-icon figure {
+    width: 6vw;
+  }
+}
+@media (min-width: 768px) {
+  body.contact .programs .programslist .programslist-line .programslist-element--04 .programslist-banner .programslist-banner-icon figure {
+    width: 3.4285714286vw;
+  }
+}
+@media (min-width: 768px) {
+  body.contact .programs .programslist .programslist-line .programslist-element--04 .programslist-banner::after {
+    background-color: #000;
+    right: calc(100% + 1.4285714286vw);
+  }
+}
+@media (min-width: 768px) {
+  body.contact .programs .programslist .programslist-line .programslist-element--04 .programslist-banner::before {
+    background-color: #000;
+    right: calc(100% + 6.4285714286vw);
+    transform: translateY(-50%) rotate(-30deg);
+    transform-origin: right;
+  }
+}
+body.contact .programs .programslist .programslist-line .programslist-element--05 .programslist-banner {
+  background-color: #656e70;
+}
+@media (max-width: 767px) {
+  body.contact .programs .programslist .programslist-line .programslist-element--05 .programslist-banner .programslist-banner-icon figure {
+    width: 7.25vw;
+  }
+}
+@media (min-width: 768px) {
+  body.contact .programs .programslist .programslist-line .programslist-element--05 .programslist-banner .programslist-banner-icon figure {
+    width: 4.1428571429vw;
+  }
+}
+@media (min-width: 768px) {
+  body.contact .programs .programslist .programslist-line .programslist-element--05 .programslist-banner::after {
+    background-color: #656e70;
+    right: calc(100% + 1.4285714286vw);
+  }
+}
+@media (min-width: 768px) {
+  body.contact .programs .programslist .programslist-line .programslist-element--05 .programslist-banner::before {
+    display: none;
+  }
+}
+body.contact .programs .programslist .programslist-line .programslist-element--06 .programslist-banner {
+  background-color: #957b67;
+}
+@media (max-width: 767px) {
+  body.contact .programs .programslist .programslist-line .programslist-element--06 .programslist-banner .programslist-banner-icon figure {
+    width: 7.25vw;
+  }
+}
+@media (min-width: 768px) {
+  body.contact .programs .programslist .programslist-line .programslist-element--06 .programslist-banner .programslist-banner-icon figure {
+    width: 4.1428571429vw;
+  }
+}
+@media (min-width: 768px) {
+  body.contact .programs .programslist .programslist-line .programslist-element--06 .programslist-banner::after {
+    background-color: #957b67;
+    right: calc(100% + 1.4285714286vw);
+  }
+}
+@media (min-width: 768px) {
+  body.contact .programs .programslist .programslist-line .programslist-element--06 .programslist-banner::before {
+    background-color: #957b67;
+    right: calc(100% + 6.4285714286vw);
+    transform: translateY(-50%) rotate(30deg);
+    transform-origin: right;
+  }
+}
+@media (max-width: 767px) {
+  body.contact .programs .programslist .programslist-line .programslist-element:not(:last-child) {
+    margin-bottom: 3.125vw;
+  }
+}
+@media (min-width: 768px) {
+  body.contact .programs .programslist .programslist-line .programslist-element:not(:last-child) {
+    margin-bottom: 3.5714285714vw;
+  }
+}
+@media (min-width: 768px) {
+  body.contact .programs .programslist .programslist-line--right .programslist-element {
+    margin-left: auto;
+  }
+}
+@media (min-width: 768px) {
+  body.contact .programs .programslist .programslist-line--right .programslist-element .programslist-banner {
+    flex-direction: row-reverse;
+  }
+}
+body.contact-confirmation {
+  background-color: #dddddd;
+}
+@media (max-width: 767px) {
+  body.contact-confirmation .formarea {
+    padding-top: 20vw;
+  }
+}
+@media (min-width: 768px) {
+  body.contact-confirmation .formarea {
+    padding-top: 11.4285714286vw;
+    min-height: calc(100vh - 27.8571428571vw);
+    display: grid;
+    place-items: center;
+  }
+}
+body.contact-confirmation .formarea .formcontents {
+  background-color: #dddddd;
+}
+@media (max-width: 767px) {
+  body.contact-confirmation .formarea .formcontents {
+    padding-bottom: 12.5vw;
+  }
+}
+@media (min-width: 768px) {
+  body.contact-confirmation .formarea .formcontents {
+    padding-bottom: 7.1428571429vw;
+  }
+}
+@media (max-width: 767px) {
+  body.contact-confirmation .formarea .formcontents .form-titleline {
+    margin-bottom: 3.75vw;
+  }
+}
+@media (min-width: 768px) {
+  body.contact-confirmation .formarea .formcontents .form-titleline {
+    margin-bottom: 2.1428571429vw;
+  }
+}
+body.contact-confirmation .formarea .formcontents .form-titleline h1 {
+  text-align: center;
+  font-family: "游明朝体", "Yu Mincho", YuMincho, fot-udmincho-pr6n, "ヒラギノ明朝 Pro", "Hiragino Mincho Pro", "MS P明朝", "MS PMincho", serif;
+}
+@media (max-width: 767px) {
+  body.contact-confirmation .formarea .formcontents .form-titleline h1 {
+    font-size: 4.5vw;
+  }
+}
+@media (min-width: 768px) {
+  body.contact-confirmation .formarea .formcontents .form-titleline h1 {
+    font-size: 1.2857142857vw;
+  }
+}
+@media (max-width: 767px) {
+  body.contact-confirmation .formarea .formcontents .formread {
+    margin-bottom: 7.5vw;
+  }
+}
+@media (min-width: 768px) {
+  body.contact-confirmation .formarea .formcontents .formread {
+    margin-bottom: 2.8571428571vw;
+  }
+}
+body.contact-confirmation .formarea .formcontents .formread p {
+  font-family: "游明朝体", "Yu Mincho", YuMincho, fot-udmincho-pr6n, "ヒラギノ明朝 Pro", "Hiragino Mincho Pro", "MS P明朝", "MS PMincho", serif;
+  text-align: center;
+}
+@media (max-width: 767px) {
+  body.contact-confirmation .formarea .formcontents .formread p {
+    line-height: 1.6;
+    font-size: 3.5vw;
+  }
+}
+@media (min-width: 768px) {
+  body.contact-confirmation .formarea .formcontents .formread p {
+    line-height: 1;
+    font-size: 1vw;
+  }
+}
+body.contact-confirmation .formarea .formcontents .contact-body {
+  margin: 0 auto;
+}
+@media (max-width: 767px) {
+  body.contact-confirmation .formarea .formcontents .contact-body {
+    width: 87.5vw;
+  }
+}
+@media (min-width: 768px) {
+  body.contact-confirmation .formarea .formcontents .contact-body {
+    width: 57.1428571429vw;
+  }
+}
+body.contact-confirmation .formarea .formcontents .contact-body form {
+  width: 100%;
+}
+@media (max-width: 767px) {
+  body.contact-confirmation .formarea .formcontents .contact-body form .form-line {
+    border-bottom-style: solid;
+    border-bottom-color: #b9b9b9;
+    border-bottom-width: 0.25vw;
+    padding: 1.25vw 0;
+  }
+}
+@media (min-width: 768px) {
+  body.contact-confirmation .formarea .formcontents .contact-body form .form-line {
+    margin-bottom: 1.4285714286vw;
+  }
+}
+@media (min-width: 768px) {
+  body.contact-confirmation .formarea .formcontents .contact-body form .form-line .form-line-core {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+  }
+}
+body.contact-confirmation .formarea .formcontents .contact-body form .form-line .form-line-core .form-heading {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+}
+@media (max-width: 767px) {
+  body.contact-confirmation .formarea .formcontents .contact-body form .form-line .form-line-core .form-heading {
+    width: 100%;
+    margin-bottom: 1.25vw;
+    column-gap: 2.5vw;
+    align-items: center;
+  }
+}
+@media (min-width: 768px) {
+  body.contact-confirmation .formarea .formcontents .contact-body form .form-line .form-line-core .form-heading {
+    justify-content: flex-end;
+    width: 21.4285714286vw;
+    padding-right: 2.1428571429vw;
+  }
+}
+body.contact-confirmation .formarea .formcontents .contact-body form .form-line .form-line-core .form-heading__title {
+  font-weight: bold;
+  line-height: 1.4;
+  color: #3F3C44;
+  white-space: nowrap;
+  font-feature-settings: "palt";
+}
+@media (max-width: 767px) {
+  body.contact-confirmation .formarea .formcontents .contact-body form .form-line .form-line-core .form-heading__title {
+    font-size: 4vw;
+  }
+}
+@media (min-width: 768px) {
+  body.contact-confirmation .formarea .formcontents .contact-body form .form-line .form-line-core .form-heading__title {
+    font-size: 1.2857142857vw;
+    padding-right: 0.3571428571vw;
+  }
+}
+body.contact-confirmation .formarea .formcontents .contact-body form .form-line .form-line-core .form-heading__required {
+  line-height: 1;
+  display: grid;
+  place-content: center;
+  font-weight: bold;
+  color: #9c0000;
+  font-feature-settings: "palt";
+}
+@media (max-width: 767px) {
+  body.contact-confirmation .formarea .formcontents .contact-body form .form-line .form-line-core .form-heading__required {
+    font-size: 3vw;
+    width: 12.5vw;
+    height: 5vw;
+  }
+}
+@media (min-width: 768px) {
+  body.contact-confirmation .formarea .formcontents .contact-body form .form-line .form-line-core .form-heading__required {
+    font-size: 1vw;
+    width: 4.2857142857vw;
+    height: 1.7142857143vw;
+  }
+}
+@media (max-width: 767px) {
+  body.contact-confirmation .formarea .formcontents .contact-body form .form-line .form-line-core .form-input {
+    width: 100%;
+  }
+}
+@media (min-width: 768px) {
+  body.contact-confirmation .formarea .formcontents .contact-body form .form-line .form-line-core .form-input {
+    width: calc(100% - 21.4285714286vw);
+  }
+}
+body.contact-confirmation .formarea .formcontents .contact-body form .form-line .form-line-core .form-input .form-input-core {
+  width: 100%;
+}
+body.contact-confirmation .formarea .formcontents .contact-body form .form-line .form-line-core .form-input .form-input-core p {
+  line-height: 1.6;
+}
+@media (max-width: 767px) {
+  body.contact-confirmation .formarea .formcontents .contact-body form .form-line .form-line-core .form-input .form-input-core p {
+    font-size: 4.5vw;
+  }
+}
+@media (min-width: 768px) {
+  body.contact-confirmation .formarea .formcontents .contact-body form .form-line .form-line-core .form-input .form-input-core p {
+    font-size: 1vw;
+  }
+}
+body.contact-confirmation .formarea .formcontents .contact-body form .form-line--consultation .form-line-core {
+  align-items: start;
+}
+@media (max-width: 767px) {
+  body.contact-confirmation .formarea .formcontents .contact-body form .form-line--consultation .form-line-core .form-input .form-input-core .radio-other {
+    padding-top: 4vw;
+  }
+}
+@media (min-width: 768px) {
+  body.contact-confirmation .formarea .formcontents .contact-body form .form-line--consultation .form-line-core .form-input .form-input-core .radio-other {
+    padding-top: 1.1428571429vw;
+  }
+}
+body.contact-confirmation .formarea .formcontents .contact-body form .form-line--consultation .form-line-core .form-input .form-input-core .radio-other p:first-child {
+  font-weight: bold;
+}
+@media (max-width: 767px) {
+  body.contact-confirmation .formarea .formcontents .contact-body form .form-line--consultation .form-line-core .form-input .form-input-core .radio-other p:first-child {
+    margin-bottom: 1.25vw;
+    font-size: 3.5vw;
+  }
+}
+@media (min-width: 768px) {
+  body.contact-confirmation .formarea .formcontents .contact-body form .form-line--consultation .form-line-core .form-input .form-input-core .radio-other p:first-child {
+    margin-bottom: 0.3571428571vw;
+    font-size: 1vw;
+  }
+}
+@media (max-width: 767px) {
+  body.contact-confirmation .formarea .formcontents .contact-body form .form-line:first-of-type {
+    border-top-style: solid;
+    border-top-color: #b9b9b9;
+    border-top-width: 0.25vw;
+  }
+}
+body.contact-confirmation .formarea .formcontents .contact-body form .buttonarea {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+}
+@media (max-width: 767px) {
+  body.contact-confirmation .formarea .formcontents .contact-body form .buttonarea {
+    padding-top: 7.5vw;
+    column-gap: 3.75vw;
+  }
+}
+@media (min-width: 768px) {
+  body.contact-confirmation .formarea .formcontents .contact-body form .buttonarea {
+    padding-top: 2.8571428571vw;
+    width: 57.1428571429vw;
+    column-gap: 2.1428571429vw;
+  }
+}
+body.contact-confirmation .formarea .formcontents .contact-body form .buttonarea__button {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  background-color: #231815;
+  justify-content: center;
+}
+@media (max-width: 767px) {
+  body.contact-confirmation .formarea .formcontents .contact-body form .buttonarea__button {
+    width: 37.5vw;
+    height: 8.75vw;
+    column-gap: 1.25vw;
+  }
+}
+@media (min-width: 768px) {
+  body.contact-confirmation .formarea .formcontents .contact-body form .buttonarea__button {
+    width: 25vw;
+    height: 5vw;
+    column-gap: 0.7142857143vw;
+  }
+}
+body.contact-confirmation .formarea .formcontents .contact-body form .buttonarea__button .txt {
+  color: #fff;
+  font-weight: bold;
+}
+@media (max-width: 767px) {
+  body.contact-confirmation .formarea .formcontents .contact-body form .buttonarea__button .txt {
+    font-size: 3.5vw;
+  }
+}
+@media (min-width: 768px) {
+  body.contact-confirmation .formarea .formcontents .contact-body form .buttonarea__button .txt {
+    font-size: 1.6428571429vw;
+  }
+}
+body.contact-confirmation .formarea .formcontents .contact-body form .buttonarea__button .arrowicon {
+  position: relative;
+  display: block;
+}
+@media (max-width: 767px) {
+  body.contact-confirmation .formarea .formcontents .contact-body form .buttonarea__button .arrowicon {
+    width: 10.375vw;
+  }
+}
+@media (min-width: 768px) {
+  body.contact-confirmation .formarea .formcontents .contact-body form .buttonarea__button .arrowicon {
+    width: 6.0714285714vw;
+  }
+}
+body.contact-confirmation .formarea .formcontents .contact-body form .buttonarea__button .arrowicon__circle {
+  border-style: solid;
+  border-color: #fff;
+  border-radius: 50%;
+  margin-left: auto;
+  transition: 0.3s;
+  display: block;
+}
+@media (max-width: 767px) {
+  body.contact-confirmation .formarea .formcontents .contact-body form .buttonarea__button .arrowicon__circle {
+    width: 6.375vw;
+    height: 6.375vw;
+    border-width: 0.25vw;
+  }
+}
+@media (min-width: 768px) {
+  body.contact-confirmation .formarea .formcontents .contact-body form .buttonarea__button .arrowicon__circle {
+    width: 3.6428571429vw;
+    height: 3.6428571429vw;
+    border-width: 0.0714285714vw;
+  }
+}
+body.contact-confirmation .formarea .formcontents .contact-body form .buttonarea__button .arrowicon__arrow {
+  background-color: #fff;
+  position: absolute;
+  left: 0;
+  top: 50%;
+  transform: translateY(-50%);
+  transition: 0.3s;
+  display: block;
+}
+@media (max-width: 767px) {
+  body.contact-confirmation .formarea .formcontents .contact-body form .buttonarea__button .arrowicon__arrow {
+    width: 7.25vw;
+    height: 0.25vw;
+  }
+}
+@media (min-width: 768px) {
+  body.contact-confirmation .formarea .formcontents .contact-body form .buttonarea__button .arrowicon__arrow {
+    width: 4.1428571429vw;
+    height: 0.0714285714vw;
+  }
+}
+body.contact-confirmation .formarea .formcontents .contact-body form .buttonarea__button .arrowicon__arrow:after {
+  content: "";
+  display: block;
+  background-color: #fff;
+  transform-origin: right center;
+  transform: rotate(45deg);
+  position: absolute;
+  right: 0;
+  top: 0;
+}
+@media (max-width: 767px) {
+  body.contact-confirmation .formarea .formcontents .contact-body form .buttonarea__button .arrowicon__arrow:after {
+    height: 0.25vw;
+    width: 2vw;
+  }
+}
+@media (min-width: 768px) {
+  body.contact-confirmation .formarea .formcontents .contact-body form .buttonarea__button .arrowicon__arrow:after {
+    height: 0.0714285714vw;
+    width: 0.5714285714vw;
+  }
+}
+@media (min-width: 768px) {
+  body.contact-confirmation .formarea .formcontents .contact-body form .buttonarea__button:hover .arrowicon__circle {
+    transform: scale(1.2);
+  }
+}
+@media (min-width: 768px) {
+  body.contact-confirmation .formarea .formcontents .contact-body form .buttonarea__button:hover .arrowicon__arrow {
+    transform: translateX(0.7142857143vw);
+  }
+}
+body.contact-thanks {
+  background-color: #dddddd;
+}
+@media (max-width: 767px) {
+  body.contact-thanks {
+    padding-top: 15.625vw;
+  }
+}
+@media (min-width: 768px) {
+  body.contact-thanks {
+    padding-top: 9.6428571429vw;
+  }
+}
+@media (max-width: 767px) {
+  body.contact-thanks .thanksmessage {
+    padding: 18.75vw 0;
+  }
+}
+@media (min-width: 768px) {
+  body.contact-thanks .thanksmessage {
+    padding: 4.2857142857vw 0 8.5714285714vw;
+    min-height: calc(100vh - 27.8571428571vw);
+    display: grid;
+    place-items: center;
+  }
+}
+body.contact-thanks .thanksmessage .message-wrap .message-logo {
+  margin: 0 auto;
+}
+@media (max-width: 767px) {
+  body.contact-thanks .thanksmessage .message-wrap .message-logo {
+    width: 50vw;
+    margin-bottom: 7.5vw;
+  }
+}
+@media (min-width: 768px) {
+  body.contact-thanks .thanksmessage .message-wrap .message-logo {
+    width: 21.4285714286vw;
+    margin-bottom: 2.1428571429vw;
+  }
+}
+body.contact-thanks .thanksmessage .message-wrap .message-read p {
+  text-align: center;
+  line-height: 1.6;
+  font-weight: bold;
+}
+@media (max-width: 767px) {
+  body.contact-thanks .thanksmessage .message-wrap .message-read p {
+    font-size: 3.25vw;
+  }
+}
+@media (min-width: 768px) {
+  body.contact-thanks .thanksmessage .message-wrap .message-read p {
+    line-height: 1.6;
+    font-size: 0.8571428571vw;
+  }
+}
